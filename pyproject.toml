@@ -1,0 +1,18 @@
+[project]
+name = "1000_euros_transcript"
+version = "0.1.0"
+description = "Automates the transcription and extraction of questions from \"Le Jeu des 1000 euros\" and syncs them to Notion"
+requires-python = ">=3.10"
+dependencies = [
+    "openai>=1.0.0",
+    "notion-client>=2.7.0",
+    "feedparser>=6.0.0",
+    "requests>=2.31.0",
+    "openai-whisper",
+]
+
+[project.scripts]
+1000-euros-transcript = "mille_euros_transcript.main:run"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
