@@ -5,7 +5,7 @@ The tool uses RSS feeds, Whisper/OpenAI for speech-to-text and NLP, and the Noti
 ## ✨ Features
 - 🔄 Fetches the latest episode of "Le Jeu des 1000 euros" from a configurable RSS feed.
 - 🎧 Downloads the audio, transcribes it using OpenAI Whisper.
-- 🤖 Extracts questions, answers and types (Bleu, Blanche, Rouge, Repêchage, Banco, Super Banco) with GPT-4o via OpenAI API.
+- 🤖 Extracts questions, answers and types (Bleu, Blanche, Rouge, Repêchage, Banco, Super Banco) with GPT via OpenAI API.
 - 🗂️ Stores data into Notion (location, date, question, answer, type).
 
 ## 📁 Project Structure
