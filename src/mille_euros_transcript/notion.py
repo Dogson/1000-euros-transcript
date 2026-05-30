@@ -1,0 +1,75 @@
+from __future__ import annotations
+
+import datetime as dt
+import logging
+from typing import Any
+
+from notion_client import Client
+
+from .config import NotionProperties
+
+
+def create_notion_client(notion_key: str) -> Client:
+    return Client(auth=notion_key)
+
+
+def get_latest_database_entry(client: Client, database_id: str, properties: NotionProperties) -> Any | None:
+    response = client.databases.query(
+        database_id=database_id,
+        sorts=[{"property": properties.date, "direction": "descending"}],
+        page_size=1,
+    )
+
+    results = response.get("results", [])
+
+    if not results:
+        logging.info("No entries found in the Notion database.")
+        return None
+
+    return results[0]
+
+
+def get_entry_date(entry: Any, properties: NotionProperties) -> dt.date | None:
+    notion_date = entry["properties"].get(properties.date, {}).get("date", {})
+    start_date = notion_date.get("start")
+
+    if not start_date:
+        return None
+
+    return dt.date.fromisoformat(start_date[:10])
+
+
+def send_questions_to_notion(
+    client: Client,
+    database_id: str,
+    extracted_data: dict[str, Any],
+    location: str,
+    published_at: dt.datetime,
+    properties: NotionProperties,
+) -> None:
+    for item in extracted_data["questions"]:
+        client.pages.create(
+            parent={"database_id": database_id},
+            properties={
+                properties.location: {
+                    "title": [{"text": {"content": location}}],
+                },
+                properties.date: {
+                    "date": {"start": published_at.date().isoformat()},
+                },
+                properties.question: {
+                    "rich_text": [{"text": {"content": item["question"]}}],
+                },
+                properties.answer: {
+                    "rich_text": [{"text": {"content": item["answer"]}}],
+                },
+                properties.question_type: {
+                    "select": {"name": item["type"]},
+                },
+                properties.already_asked: {
+                    "checkbox": False,
+                },
+            },
+        )
+
+    logging.info("Sent %s questions to Notion.", len(extracted_data["questions"]))

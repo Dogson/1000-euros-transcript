@@ -1,77 +1,103 @@
-# 🎙️ Jeu des 1000€ Transcript
-A Python automation tool to fetch, transcribe, and structure the radio show "Le Jeu des 1000 euros", extract all questions/answers, and synchronize them in a Notion database.
-The tool uses RSS feeds, Whisper/OpenAI for speech-to-text and NLP, and the Notion API for seamless data integration.
+# Mille Euros Transcript
 
-## ✨ Features
-- 🔄 Fetches the latest episode of "Le Jeu des 1000 euros" from a configurable RSS feed.
-- 🎧 Downloads the audio, transcribes it using OpenAI Whisper.
-- 🤖 Extracts questions, answers and types (Bleu, Blanche, Rouge, Repêchage, Banco, Super Banco) with GPT-4o via OpenAI API.
-- 🗂️ Stores data into Notion (location, date, question, answer, type).
+Python automation for "Le Jeu des 1000 euros".
 
-## 📁 Project Structure
+The project fetches the latest RSS episode, downloads the audio, transcribes it with Whisper, extracts questions and answers with OpenAI, then syncs the structured data to a Notion database.
+
+## Requirements
+
+- Python 3.10 or newer
+- `ffmpeg` available in your `PATH` for Whisper
+- A Notion integration token and database
+- An OpenAI API key available to the OpenAI SDK, usually through `OPENAI_API_KEY`
+
+## Setup
+
+Create and activate a virtual environment:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
-.
-├── config/
-│   └── config.json           # Configuration file (API keys, model names, etc.)
-├── logs/                     # Logs of each run
-├── out/                      # Temporary output files (audio)
-├── main.py                   # Main script
-├── launch.bat                # Windows launcher
-└── .gitignore
+
+Copy the sample configuration and fill the required values:
+
+```powershell
+Copy-Item config\config.sample.json config\config.json
 ```
 
-## ⚙️ Configuration
-Create a file `config/config.json` :
-```json
-{
-    "rss_url": "https://radiofrance-podcast.net/podcast09/rss_10206.xml",
-    "notion_key": "NOTION_KEY_HERE",
-    "database_id": "DATABASE_ID_HERE",
-    "whisper_model": "WHISPER_MODEL_HERE",
-    "openai_model": "OPENAI_MODEL_HERE"
-}
-```
-- `rss_url`: RSS feed of the show
-- `notion_key`: Your Notion integration secret
-- `database_id`: The Notion database where data is stored
-- `whisper_model`: Whisper model tu use (`base`, `small`, `medium`, `large`, etc.)
-- `openai_model`: OpenAI model for extraction
+On macOS or Linux:
 
-## 🚀 Usage
 ```bash
-python main.py
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+cp config/config.sample.json config/config.json
 ```
-Or with the batch file on Windows:
+
+## Configuration
+
+Runtime settings live in `config/config.json`. The code should not be changed to point to another Notion schema, output directory, model, or RSS feed.
+
+Important keys:
+
+- `rss_url`: show RSS feed URL
+- `notion_key`: Notion integration secret
+- `database_id`: target Notion database ID
+- `whisper_model`: local Whisper model name, such as `base`, `small`, or `medium`
+- `openai_model`: OpenAI model used for structured extraction
+- `question_types`: allowed question type labels
+- `paths`: log and temporary output directories
+- `notion_properties`: target Notion property names
+
+## Run
+
+With the installed console script:
+
+```powershell
+mille-euros-transcript
+```
+
+Or with the launch script:
+
+```powershell
+scripts\launch.bat
+```
+
+On macOS or Linux:
+
 ```bash
-launch.bat
+./scripts/launch.sh
 ```
 
-## 🛠️ How it works
-1. 🔍 Checks Notion for the latest processed episode (via `Date` property)
-2. 📡 Loads RSS feed and find the most recent episode
-3. 💽 Downloads the episode audio and stores it in `out/`
-4. 📝 Transcribes the audio with Whisper.
-5. 🧠 Uses OpenAI GPT to extract all questions/answers/types from the transcript, returning them as JSON.
-6. 📤 Pushes the results to Notion, mapping to properties:
-   - Location
-   - Date
-   - Question
-   - Answer
-   - Type (select)
-   - Déjà posée (always `False`)
-7. 🧹 Cleans up temporary files and logs every step.
+Use a custom configuration file:
 
- ## 🗃️ Notion Schema
- Your Notion database should contain at least these properties:
- - Lieu (Title)
- - Date (Date)
- - Question (Rich Text)
- - Réponse (Rich Text)
- - Type (Select: Bleu, Blanche, Rouge, Repêchage, Banco, Super Banco)
- - Déjà posée (CheckBox)
+```powershell
+mille-euros-transcript --config path\to\config.json
+```
 
-## 📜 Logs
-All logs of each run are saved in the `logs/` folder, named after the current date.
+## Project Structure
 
-## ⚖️ License
-This project is distribued under the [GPL-3.0 license](https://github.com/ilo80/1000_euros_transcript?tab=GPL-3.0-1-ov-file).
+```text
+config/                         Sample runtime configuration
+scripts/                        Launch scripts
+src/mille_euros_transcript/     Application package
+  audio.py                      Audio download and transcription
+  config.py                     Configuration loading and validation
+  extraction.py                 OpenAI structured extraction
+  logging_config.py             Logging setup
+  main.py                       CLI entry point
+  notion.py                     Notion read/write operations
+  rss.py                        RSS parsing helpers
+  workflow.py                   Application orchestration
+```
+
+## Development Rules
+
+- Code, identifiers, comments, and logs are written in English.
+- Configuration changes belong in `config/config.json`, not in source code.
+- Commits follow Conventional Commits.
+- The virtual environment, logs, temporary audio, and local config are not committed.

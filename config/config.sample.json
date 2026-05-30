@@ -1,7 +1,28 @@
 {
-    "rss_url": "RSS_URL_HERE",
-    "notion_key": "NOTION_KEY_HERE",
-    "database_id": "DATABASE_ID_HERE",
-    "whisper_model": "WHISPER_MODEL_HERE",
-    "openai_model": "OPENAI_MODEL_HERE"
+  "rss_url": "https://radiofrance-podcast.net/podcast09/rss_10206.xml",
+  "notion_key": "NOTION_KEY_HERE",
+  "database_id": "DATABASE_ID_HERE",
+  "whisper_model": "base",
+  "openai_model": "gpt-4o-mini",
+  "request_timeout_seconds": 60,
+  "question_types": [
+    "Bleu",
+    "Blanche",
+    "Rouge",
+    "Repêchage",
+    "Banco",
+    "Super Banco"
+  ],
+  "paths": {
+    "log_dir": "logs",
+    "output_dir": "out"
+  },
+  "notion_properties": {
+    "location": "Lieu",
+    "date": "Date",
+    "question": "Question",
+    "answer": "Réponse",
+    "question_type": "Type",
+    "already_asked": "Déjà posée"
+  }
 }
