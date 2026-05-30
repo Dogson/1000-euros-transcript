@@ -17,6 +17,11 @@ dependencies = [
     "requests>=2.31.0",
 ]
 
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
 [project.scripts]
 mille-euros-transcript = "mille_euros_transcript.main:main"
 
@@ -25,3 +30,6 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 mille_euros_transcript = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

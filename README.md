@@ -101,3 +101,17 @@ src/mille_euros_transcript/     Application package
 - Configuration changes belong in `config/config.json`, not in source code.
 - Commits follow Conventional Commits.
 - The virtual environment, logs, temporary audio, and local config are not committed.
+
+## Tests
+
+Install development dependencies:
+
+```powershell
+python -m pip install -r requirements-dev.txt
+```
+
+Run the test suite:
+
+```powershell
+python -m pytest
+```
