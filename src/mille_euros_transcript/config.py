@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
+import os
+from collections.abc import Mapping
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -9,6 +11,12 @@ from typing import Any
 DEFAULT_CONFIG_PATH = Path("config/config.json")
 PLACEHOLDER_SUFFIX = "_HERE"
 TRANSCRIPTION_PROVIDERS = {"local", "openai"}
+REQUIRED_SECRET_NAMES = ("NOTION_TOKEN", "OPENAI_API_KEY")
+FORBIDDEN_CONFIG_SECRET_KEYS = {
+    "notion_key",
+    "notion_token",
+    "openai_api_key",
+}
 
 
 @dataclass(frozen=True)
@@ -30,7 +38,8 @@ class NotionProperties:
 @dataclass(frozen=True)
 class AppConfig:
     rss_url: str
-    notion_key: str
+    notion_token: str = field(repr=False)
+    openai_api_key: str = field(repr=False)
     notion_data_source_id: str
     transcription_provider: str
     whisper_model: str
@@ -42,7 +51,10 @@ class AppConfig:
     notion_properties: NotionProperties
 
 
-def load_config(config_path: Path = DEFAULT_CONFIG_PATH) -> AppConfig:
+def load_config(
+    config_path: Path = DEFAULT_CONFIG_PATH,
+    environ: Mapping[str, str] | None = None,
+) -> AppConfig:
     if not config_path.exists():
         raise FileNotFoundError(
             f"Configuration file not found at {config_path}. "
@@ -52,6 +64,13 @@ def load_config(config_path: Path = DEFAULT_CONFIG_PATH) -> AppConfig:
     with config_path.open(encoding="utf-8") as config_file:
         raw_config: dict[str, Any] = json.load(config_file)
 
+    _reject_config_secrets(raw_config)
+    environment = os.environ if environ is None else environ
+    secrets = {
+        name: _required_environment_string(environment, name)
+        for name in REQUIRED_SECRET_NAMES
+    }
+
     request_timeout_seconds = int(raw_config.get("request_timeout_seconds", 60))
 
     if request_timeout_seconds <= 0:
@@ -59,7 +78,8 @@ def load_config(config_path: Path = DEFAULT_CONFIG_PATH) -> AppConfig:
 
     config = AppConfig(
         rss_url=_required_string(raw_config, "rss_url"),
-        notion_key=_required_string(raw_config, "notion_key"),
+        notion_token=secrets["NOTION_TOKEN"],
+        openai_api_key=secrets["OPENAI_API_KEY"],
         notion_data_source_id=_notion_data_source_id(raw_config),
         transcription_provider=_transcription_provider(raw_config),
         whisper_model=_required_string(raw_config, "whisper_model"),
@@ -76,6 +96,29 @@ def load_config(config_path: Path = DEFAULT_CONFIG_PATH) -> AppConfig:
     )
 
     return config
+
+
+def _reject_config_secrets(raw_config: dict[str, Any]) -> None:
+    forbidden_keys = sorted(FORBIDDEN_CONFIG_SECRET_KEYS.intersection(raw_config))
+
+    if forbidden_keys:
+        formatted_keys = ", ".join(forbidden_keys)
+        raise ValueError(
+            f"Secrets must not be stored in the configuration file: {formatted_keys}. "
+            "Use NOTION_TOKEN and OPENAI_API_KEY environment variables instead."
+        )
+
+
+def _required_environment_string(environ: Mapping[str, str], name: str) -> str:
+    value = environ.get(name)
+
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"Missing required environment variable: {name}")
+
+    if value.endswith(PLACEHOLDER_SUFFIX):
+        raise ValueError(f"Environment variable still uses a placeholder: {name}")
+
+    return value.strip()
 
 
 def _load_runtime_paths(raw_paths: dict[str, Any]) -> RuntimePaths:

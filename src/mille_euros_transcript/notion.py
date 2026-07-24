@@ -9,8 +9,8 @@ from notion_client import Client
 from .config import NotionProperties
 
 
-def create_notion_client(notion_key: str) -> Client:
-    return Client(auth=notion_key)
+def create_notion_client(notion_token: str) -> Client:
+    return Client(auth=notion_token)
 
 
 def get_latest_database_entry(client: Client, data_source_id: str, properties: NotionProperties) -> Any | None:

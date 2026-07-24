@@ -53,6 +53,32 @@ For local Whisper transcription on macOS or Linux, also run:
 python -m pip install -e ".[local]"
 ```
 
+## Secrets
+
+Secrets must be provided through environment variables and must not be added to
+`config/config.json`:
+
+- `NOTION_TOKEN`: Notion integration token
+- `OPENAI_API_KEY`: OpenAI API key used for extraction and, when selected, transcription
+
+For the current PowerShell session:
+
+```powershell
+$env:NOTION_TOKEN = "your-notion-token"
+$env:OPENAI_API_KEY = "your-openai-api-key"
+```
+
+On macOS or Linux:
+
+```bash
+export NOTION_TOKEN="your-notion-token"
+export OPENAI_API_KEY="your-openai-api-key"
+```
+
+In production, inject these variables through the platform's secret manager or
+service configuration. Local `.env` files are ignored by Git, but the application
+does not load them automatically.
+
 ## Configuration
 
 Runtime settings live in `config/config.json`. The code should not be changed to point to another Notion schema, output directory, model, or RSS feed.
@@ -60,7 +86,6 @@ Runtime settings live in `config/config.json`. The code should not be changed to
 Important keys:
 
 - `rss_url`: show RSS feed URL
-- `notion_key`: Notion integration secret
 - `notion_data_source_id`: target Notion data source ID
 - `transcription_provider`: `local` for local Whisper or `openai` for the OpenAI API
 - `whisper_model`: local Whisper model name, such as `base`, `small`, or `medium`
@@ -77,13 +102,6 @@ To transcribe directly with the OpenAI API, set:
   "transcription_provider": "openai",
   "openai_transcription_model": "gpt-4o-transcribe"
 }
-```
-
-The OpenAI SDK reads the API key from `OPENAI_API_KEY`. For example, in PowerShell:
-
-```powershell
-$env:OPENAI_API_KEY = "your-api-key"
-mille-euros-transcript
 ```
 
 ## Run
@@ -131,7 +149,8 @@ src/mille_euros_transcript/     Application package
 ## Development Rules
 
 - Code, identifiers, comments, and logs are written in English.
-- Configuration changes belong in `config/config.json`, not in source code.
+- Non-secret configuration changes belong in `config/config.json`, not in source code.
+- Secrets belong in environment variables and must never be committed.
 - Commits follow Conventional Commits.
 - The virtual environment, logs, temporary audio, and local config are not committed.
 

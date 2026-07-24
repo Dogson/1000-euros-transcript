@@ -3,6 +3,8 @@ from __future__ import annotations
 import logging
 from pathlib import Path
 
+from openai import OpenAI
+
 from .audio import (
     download_audio_file,
     get_audio_file_suffix,
@@ -28,7 +30,8 @@ def run(config_path: Path = DEFAULT_CONFIG_PATH) -> None:
 
     logging.info("Configuration loaded from %s.", config_path)
 
-    notion_client = create_notion_client(config.notion_key)
+    notion_client = create_notion_client(config.notion_token)
+    openai_client = OpenAI(api_key=config.openai_api_key)
     latest_notion_entry = get_latest_database_entry(
         notion_client,
         config.notion_data_source_id,
@@ -67,6 +70,7 @@ def run(config_path: Path = DEFAULT_CONFIG_PATH) -> None:
             transcription = transcribe_audio_file_with_openai(
                 audio_path,
                 config.openai_transcription_model,
+                openai_client,
             )
         else:
             logging.info(
@@ -80,6 +84,7 @@ def run(config_path: Path = DEFAULT_CONFIG_PATH) -> None:
             transcription,
             config.openai_model,
             config.question_types,
+            openai_client,
         )
 
         logging.info("Sending extracted questions to Notion.")

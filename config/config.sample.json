@@ -1,6 +1,5 @@
 {
   "rss_url": "https://radiofrance-podcast.net/podcast09/rss_10206.xml",
-  "notion_key": "NOTION_KEY_HERE",
   "notion_data_source_id": "NOTION_DATA_SOURCE_ID_HERE",
   "transcription_provider": "local",
   "whisper_model": "base",
