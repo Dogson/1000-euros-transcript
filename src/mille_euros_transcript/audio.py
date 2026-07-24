@@ -1,12 +1,12 @@
 from __future__ import annotations
 
+import importlib
 import logging
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
 import requests
-import whisper
 from openai import OpenAI
 
 
@@ -43,6 +43,7 @@ def download_audio_file(audio_url: str, output_path: Path, timeout_seconds: int)
 
 
 def transcribe_audio_file(audio_path: Path, model_name: str) -> str:
+    whisper = _load_whisper()
     model = whisper.load_model(model_name)
     result = model.transcribe(str(audio_path))
     transcription = result.get("text")
@@ -53,6 +54,19 @@ def transcribe_audio_file(audio_path: Path, model_name: str) -> str:
     logging.info("Audio transcription completed.")
 
     return transcription
+
+
+def _load_whisper() -> Any:
+    try:
+        return importlib.import_module("whisper")
+    except ModuleNotFoundError as exc:
+        if exc.name != "whisper":
+            raise
+
+        raise RuntimeError(
+            "Local Whisper transcription requires the optional dependency. "
+            'Install it with: python -m pip install -e ".[local]"'
+        ) from exc
 
 
 def transcribe_audio_file_with_openai(

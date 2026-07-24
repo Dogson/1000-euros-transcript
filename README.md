@@ -9,7 +9,7 @@ syncs the structured data to a Notion database.
 ## Requirements
 
 - Python 3.10 or newer
-- `ffmpeg` available in your `PATH` when using local Whisper
+- The optional `local` dependency and `ffmpeg` available in your `PATH` when using local Whisper
 - A Notion integration token and database
 - An OpenAI API key available to the OpenAI SDK, usually through `OPENAI_API_KEY`
 
@@ -22,6 +22,13 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
+```
+
+The base installation supports transcription with the OpenAI API without installing
+Whisper or PyTorch. To enable local Whisper transcription, install the `local` extra:
+
+```powershell
+python -m pip install -e ".[local]"
 ```
 
 Copy the sample configuration and fill the required values:
@@ -38,6 +45,12 @@ python3 -m venv .venv
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 cp config/config.sample.json config/config.json
+```
+
+For local Whisper transcription on macOS or Linux, also run:
+
+```bash
+python -m pip install -e ".[local]"
 ```
 
 ## Configuration

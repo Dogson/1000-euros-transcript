@@ -1,12 +1,16 @@
 from __future__ import annotations
 
+import subprocess
+import sys
 from types import SimpleNamespace
 from typing import Any
 
 import pytest
 
+import mille_euros_transcript.audio as audio_module
 from mille_euros_transcript.audio import (
     get_audio_file_suffix,
+    transcribe_audio_file,
     transcribe_audio_file_with_openai,
 )
 
@@ -38,6 +42,46 @@ def test_get_audio_file_suffix_preserves_rss_media_format():
 def test_get_audio_file_suffix_rejects_unsupported_format():
     with pytest.raises(ValueError, match="Unsupported audio file extension"):
         get_audio_file_suffix("https://example.com/episodes/latest.bin")
+
+
+def test_audio_module_import_does_not_require_whisper():
+    subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            (
+                "import sys; "
+                "sys.modules['whisper'] = None; "
+                "import mille_euros_transcript.audio"
+            ),
+        ],
+        check=True,
+    )
+
+
+def test_transcribe_audio_file_loads_optional_whisper(monkeypatch, tmp_path):
+    audio_path = tmp_path / "episode.mp3"
+    audio_path.write_bytes(b"audio data")
+    model = SimpleNamespace(transcribe=lambda path: {"text": f"Transcribed {path}"})
+    whisper = SimpleNamespace(load_model=lambda model_name: model)
+    monkeypatch.setattr(audio_module.importlib, "import_module", lambda name: whisper)
+
+    transcription = transcribe_audio_file(audio_path, "base")
+
+    assert transcription == f"Transcribed {audio_path}"
+
+
+def test_transcribe_audio_file_explains_missing_local_extra(monkeypatch, tmp_path):
+    def raise_missing_whisper(name):
+        raise ModuleNotFoundError(
+            "No module named 'whisper'",
+            name="whisper",
+        )
+
+    monkeypatch.setattr(audio_module.importlib, "import_module", raise_missing_whisper)
+
+    with pytest.raises(RuntimeError, match=r"\.\[local\]"):
+        transcribe_audio_file(tmp_path / "episode.mp3", "base")
 
 
 def test_transcribe_audio_file_with_openai(tmp_path):
