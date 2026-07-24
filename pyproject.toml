@@ -12,7 +12,7 @@ license = { text = "GPL-3.0-only" }
 dependencies = [
     "feedparser>=6.0.0",
     "notion-client>=2.7.0",
-    "openai>=1.0.0",
+    "openai>=2.38.0",
     "openai-whisper",
     "requests>=2.31.0",
 ]

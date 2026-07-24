@@ -1,8 +1,10 @@
 {
   "rss_url": "https://radiofrance-podcast.net/podcast09/rss_10206.xml",
   "notion_key": "NOTION_KEY_HERE",
-  "database_id": "DATABASE_ID_HERE",
+  "notion_data_source_id": "NOTION_DATA_SOURCE_ID_HERE",
+  "transcription_provider": "local",
   "whisper_model": "base",
+  "openai_transcription_model": "gpt-4o-transcribe",
   "openai_model": "gpt-4o-mini",
   "request_timeout_seconds": 60,
   "question_types": [

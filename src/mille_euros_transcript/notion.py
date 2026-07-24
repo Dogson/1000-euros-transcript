@@ -13,9 +13,10 @@ def create_notion_client(notion_key: str) -> Client:
     return Client(auth=notion_key)
 
 
-def get_latest_database_entry(client: Client, database_id: str, properties: NotionProperties) -> Any | None:
-    response = client.databases.query(
-        database_id=database_id,
+def get_latest_database_entry(client: Client, data_source_id: str, properties: NotionProperties) -> Any | None:
+    response = _query_data_source(
+        client,
+        data_source_id=data_source_id,
         sorts=[{"property": properties.date, "direction": "descending"}],
         page_size=1,
     )
@@ -41,7 +42,7 @@ def get_entry_date(entry: Any, properties: NotionProperties) -> dt.date | None:
 
 def send_questions_to_notion(
     client: Client,
-    database_id: str,
+    data_source_id: str,
     extracted_data: dict[str, Any],
     location: str,
     published_at: dt.datetime,
@@ -49,7 +50,7 @@ def send_questions_to_notion(
 ) -> None:
     for item in extracted_data["questions"]:
         client.pages.create(
-            parent={"database_id": database_id},
+            parent=_page_parent(client, data_source_id),
             properties={
                 properties.location: {
                     "title": [{"text": {"content": location}}],
@@ -73,3 +74,21 @@ def send_questions_to_notion(
         )
 
     logging.info("Sent %s questions to Notion.", len(extracted_data["questions"]))
+
+
+def _query_data_source(client: Client, data_source_id: str, **kwargs: Any) -> Any:
+    if _supports_data_source_api(client):
+        return client.data_sources.query(data_source_id=data_source_id, **kwargs)
+
+    return client.databases.query(database_id=data_source_id, **kwargs)
+
+
+def _page_parent(client: Client, data_source_id: str) -> dict[str, str]:
+    if _supports_data_source_api(client):
+        return {"data_source_id": data_source_id}
+
+    return {"database_id": data_source_id}
+
+
+def _supports_data_source_api(client: Client) -> bool:
+    return hasattr(client, "data_sources") and hasattr(client.data_sources, "query")

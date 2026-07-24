@@ -8,6 +8,7 @@ from typing import Any
 
 DEFAULT_CONFIG_PATH = Path("config/config.json")
 PLACEHOLDER_SUFFIX = "_HERE"
+TRANSCRIPTION_PROVIDERS = {"local", "openai"}
 
 
 @dataclass(frozen=True)
@@ -30,8 +31,10 @@ class NotionProperties:
 class AppConfig:
     rss_url: str
     notion_key: str
-    database_id: str
+    notion_data_source_id: str
+    transcription_provider: str
     whisper_model: str
+    openai_transcription_model: str
     openai_model: str
     request_timeout_seconds: int
     question_types: list[str]
@@ -57,8 +60,14 @@ def load_config(config_path: Path = DEFAULT_CONFIG_PATH) -> AppConfig:
     config = AppConfig(
         rss_url=_required_string(raw_config, "rss_url"),
         notion_key=_required_string(raw_config, "notion_key"),
-        database_id=_required_string(raw_config, "database_id"),
+        notion_data_source_id=_notion_data_source_id(raw_config),
+        transcription_provider=_transcription_provider(raw_config),
         whisper_model=_required_string(raw_config, "whisper_model"),
+        openai_transcription_model=_optional_string(
+            raw_config,
+            "openai_transcription_model",
+            "gpt-4o-transcribe",
+        ),
         openai_model=_required_string(raw_config, "openai_model"),
         request_timeout_seconds=request_timeout_seconds,
         question_types=_load_question_types(raw_config),
@@ -110,6 +119,42 @@ def _load_question_types(raw_config: dict[str, Any]) -> list[str]:
         raise ValueError("Configuration value question_types cannot contain empty values.")
 
     return question_types
+
+
+def _transcription_provider(raw_config: dict[str, Any]) -> str:
+    provider = _optional_string(raw_config, "transcription_provider", "local").lower()
+
+    if provider not in TRANSCRIPTION_PROVIDERS:
+        allowed_providers = ", ".join(sorted(TRANSCRIPTION_PROVIDERS))
+        raise ValueError(
+            f"Configuration value transcription_provider must be one of: {allowed_providers}."
+        )
+
+    return provider
+
+
+def _notion_data_source_id(raw_config: dict[str, Any]) -> str:
+    value = raw_config.get("notion_data_source_id")
+
+    if isinstance(value, str) and value.strip():
+        if value.endswith(PLACEHOLDER_SUFFIX):
+            raise ValueError("Configuration value still uses a placeholder: notion_data_source_id")
+
+        return value.strip()
+
+    return _required_string(raw_config, "database_id")
+
+
+def _optional_string(raw_config: dict[str, Any], key: str, default: str) -> str:
+    value = raw_config.get(key, default)
+
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"Configuration value {key} must be a non-empty string.")
+
+    if value.endswith(PLACEHOLDER_SUFFIX):
+        raise ValueError(f"Configuration value still uses a placeholder: {key}")
+
+    return value.strip()
 
 
 def _required_string(raw_config: dict[str, Any], key: str) -> str:

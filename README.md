@@ -2,12 +2,14 @@
 
 Python automation for "Le Jeu des 1000 euros".
 
-The project fetches the latest RSS episode, downloads the audio, transcribes it with Whisper, extracts questions and answers with OpenAI, then syncs the structured data to a Notion database.
+The project fetches the latest RSS episode, downloads the audio, transcribes it with
+local Whisper or the OpenAI API, extracts questions and answers with OpenAI, then
+syncs the structured data to a Notion database.
 
 ## Requirements
 
 - Python 3.10 or newer
-- `ffmpeg` available in your `PATH` for Whisper
+- `ffmpeg` available in your `PATH` when using local Whisper
 - A Notion integration token and database
 - An OpenAI API key available to the OpenAI SDK, usually through `OPENAI_API_KEY`
 
@@ -46,12 +48,30 @@ Important keys:
 
 - `rss_url`: show RSS feed URL
 - `notion_key`: Notion integration secret
-- `database_id`: target Notion database ID
+- `notion_data_source_id`: target Notion data source ID
+- `transcription_provider`: `local` for local Whisper or `openai` for the OpenAI API
 - `whisper_model`: local Whisper model name, such as `base`, `small`, or `medium`
+- `openai_transcription_model`: OpenAI speech-to-text model (default: `gpt-4o-transcribe`)
 - `openai_model`: OpenAI model used for structured extraction
 - `question_types`: allowed question type labels
 - `paths`: log and temporary output directories
 - `notion_properties`: target Notion property names
+
+To transcribe directly with the OpenAI API, set:
+
+```json
+{
+  "transcription_provider": "openai",
+  "openai_transcription_model": "gpt-4o-transcribe"
+}
+```
+
+The OpenAI SDK reads the API key from `OPENAI_API_KEY`. For example, in PowerShell:
+
+```powershell
+$env:OPENAI_API_KEY = "your-api-key"
+mille-euros-transcript
+```
 
 ## Run
 
