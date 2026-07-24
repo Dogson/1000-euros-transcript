@@ -11,8 +11,9 @@ def extract_questions_and_answers(
     transcription: str,
     model: str,
     question_types: list[str],
+    client: Any | None = None,
 ) -> dict[str, Any]:
-    openai_client = OpenAI()
+    openai_client = client or OpenAI()
 
     response = openai_client.chat.completions.create(
         model=model,
@@ -21,9 +22,14 @@ def extract_questions_and_answers(
                 "role": "system",
                 "content": (
                     "Extract questions, answers, and question types from a French radio show "
-                    "transcription. Do not answer the questions yourself. Do not challenge the "
-                    "answers given in the show. Correct obvious transcription, grammar, and syntax "
-                    "issues. If an answer is repeated, keep it only once. Return only structured JSON."
+                    "transcription. Read the entire transcription through to the end before "
+                    "returning the result. The show may continue after the blue, white, and red "
+                    "questions with Repêchage, Banco, and Super Banco questions; include every "
+                    "question that was actually asked in all those stages. Do not invent a stage "
+                    "that did not occur. Do not answer the questions yourself. Do not challenge "
+                    "the answers given in the show. Correct obvious transcription, grammar, and "
+                    "syntax issues. If an answer is repeated, keep it only once. Return only "
+                    "structured JSON."
                 ),
             },
             {
