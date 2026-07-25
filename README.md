@@ -136,6 +136,59 @@ Use a custom configuration file:
 mille-euros-transcript --config path\to\config.json
 ```
 
+## Docker
+
+The container is designed as a one-shot task: it starts the workflow, returns the
+application exit code, and stops. Logs, temporary output, configuration, secrets,
+and the optional Whisper model cache stay on the host through bind mounts.
+
+Prepare the host files and directories:
+
+```bash
+cp config/config.sample.json config/config.json
+cp .env.example .env
+mkdir -p logs out .docker-cache
+```
+
+Fill `config/config.json` and `.env`, then set `DOCKER_UID` and `DOCKER_GID` in
+`.env` to the result of `id -u` and `id -g`. This lets the container write files
+as the host account instead of creating root-owned files.
+
+The default `runtime-api` image is optimized for
+`"transcription_provider": "openai"`:
+
+```bash
+docker compose build task
+docker compose run --rm task
+```
+
+For `"transcription_provider": "local"`, set
+`DOCKER_TARGET=runtime-local` in `.env` before building. That target also installs
+OpenAI Whisper, a CPU-only PyTorch runtime, and `ffmpeg`. Downloaded Whisper
+models are retained in `.docker-cache` between runs.
+
+Rebuild the image whenever dependencies or application source files change:
+
+```bash
+docker compose build --pull task
+```
+
+### Host cron
+
+Build the image once before enabling cron. The following crontab entry runs at
+07:00 from Monday through Friday. It uses only absolute executable and project
+paths, disables TTY allocation, removes the stopped container, and prevents
+overlapping runs with a non-blocking `flock` lock:
+
+```cron
+0 7 * * 1-5 /usr/bin/flock -n /opt/mille-euros-transcript/.cron.lock /usr/bin/docker compose --project-directory /opt/mille-euros-transcript --file /opt/mille-euros-transcript/compose.yaml run --rm -T task >> /opt/mille-euros-transcript/logs/cron.log 2>&1
+```
+
+Replace `/opt/mille-euros-transcript` with the absolute path to the checkout and
+confirm the executable locations with `command -v docker` and
+`command -v flock`. The cron account must be allowed to use Docker and must own
+the mounted directories and lock file location.
+
 ## Project Structure
 
 ```text

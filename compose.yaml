@@ -1,0 +1,33 @@
+x-task: &task
+  build:
+    context: .
+    target: ${DOCKER_TARGET:-runtime-api}
+  image: mille-euros-transcript:local
+  init: true
+  user: "${DOCKER_UID:-1000}:${DOCKER_GID:-1000}"
+  env_file:
+    - .env
+  environment:
+    HOME: /cache
+  read_only: true
+  tmpfs:
+    - /tmp
+  volumes:
+    - type: bind
+      source: ./config/config.json
+      target: /app/config/config.json
+      read_only: true
+    - type: bind
+      source: ./logs
+      target: /app/logs
+    - type: bind
+      source: ./out
+      target: /app/out
+    - type: bind
+      source: ./.docker-cache
+      target: /cache
+  restart: "no"
+
+services:
+  task:
+    <<: *task
