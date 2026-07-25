@@ -42,6 +42,6 @@ def get_entry_audio_url(entry: Any) -> str:
     audio_url = getattr(entry.enclosures[0], "href", None)
 
     if not audio_url:
-        raise ValueError("RSS entry audio enclosure does not contain an URL.")
+        raise ValueError("RSS entry audio enclosure does not contain a URL.")
 
     return str(audio_url)
