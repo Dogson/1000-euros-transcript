@@ -36,7 +36,7 @@ def test_load_config_applies_defaults(tmp_path):
     assert "notion-secret" not in repr(config)
     assert "openai-secret" not in repr(config)
     assert config.request_timeout_seconds == 60
-    assert config.transcription_provider == "local"
+    assert config.transcription_provider == "openai"
     assert config.openai_transcription_model == "gpt-4o-transcribe"
     assert config.notion_properties.answer == "Réponse"
     assert "Banco" in config.question_types
@@ -80,6 +80,26 @@ def test_load_config_accepts_openai_transcription(tmp_path):
 
     assert config.transcription_provider == "openai"
     assert config.openai_transcription_model == "gpt-4o-mini-transcribe"
+
+
+def test_openai_transcription_does_not_require_whisper_model(tmp_path):
+    config_path = tmp_path / "config.json"
+    config_path.write_text(
+        json.dumps(
+            {
+                "rss_url": "https://example.com/rss.xml",
+                "notion_data_source_id": "data-source",
+                "transcription_provider": "openai",
+                "openai_model": "gpt-4o-mini",
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    config = load_config(config_path, REQUIRED_ENV)
+
+    assert config.transcription_provider == "openai"
+    assert config.whisper_model == "base"
 
 
 def test_load_config_rejects_unknown_transcription_provider(tmp_path):

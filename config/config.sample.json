@@ -1,7 +1,7 @@
 {
   "rss_url": "https://radiofrance-podcast.net/podcast09/rss_10206.xml",
   "notion_data_source_id": "NOTION_DATA_SOURCE_ID_HERE",
-  "transcription_provider": "local",
+  "transcription_provider": "openai",
   "whisper_model": "base",
   "openai_transcription_model": "gpt-4o-transcribe",
   "openai_model": "gpt-4o-mini",

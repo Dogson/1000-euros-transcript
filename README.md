@@ -24,8 +24,9 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-The base installation supports transcription with the OpenAI API without installing
-Whisper or PyTorch. To enable local Whisper transcription, install the `local` extra:
+The base installation uses transcription with the OpenAI API by default, without
+installing Whisper or PyTorch. To enable local Whisper transcription, install the
+`local` extra:
 
 ```powershell
 python -m pip install -e ".[local]"
@@ -93,7 +94,7 @@ Important keys:
 
 - `rss_url`: show RSS feed URL
 - `notion_data_source_id`: target Notion data source ID
-- `transcription_provider`: `local` for local Whisper or `openai` for the OpenAI API
+- `transcription_provider`: `openai` by default, or `local` for local Whisper
 - `whisper_model`: local Whisper model name, such as `base`, `small`, or `medium`
 - `openai_transcription_model`: OpenAI speech-to-text model (default: `gpt-4o-transcribe`)
 - `openai_model`: OpenAI model used for structured extraction

@@ -86,7 +86,7 @@ def load_config(
         openai_api_key=secrets["OPENAI_API_KEY"],
         notion_data_source_id=_notion_data_source_id(raw_config),
         transcription_provider=_transcription_provider(raw_config),
-        whisper_model=_required_string(raw_config, "whisper_model"),
+        whisper_model=_optional_string(raw_config, "whisper_model", "base"),
         openai_transcription_model=_optional_string(
             raw_config,
             "openai_transcription_model",
@@ -184,7 +184,7 @@ def _load_question_types(raw_config: dict[str, Any]) -> list[str]:
 
 
 def _transcription_provider(raw_config: dict[str, Any]) -> str:
-    provider = _optional_string(raw_config, "transcription_provider", "local").lower()
+    provider = _optional_string(raw_config, "transcription_provider", "openai").lower()
 
     if provider not in TRANSCRIPTION_PROVIDERS:
         allowed_providers = ", ".join(sorted(TRANSCRIPTION_PROVIDERS))
