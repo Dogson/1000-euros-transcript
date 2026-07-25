@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mille-euros-transcript"
+version = "0.1.0"
+description = "Fetches, transcribes, extracts, and syncs Le Jeu des 1000 euros questions to Notion."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "GPL-3.0-only" }
+dependencies = [
+    "feedparser>=6.0.0",
+    "notion-client>=2.7.0",
+    "openai>=2.38.0",
+    "python-dotenv>=1.0.0",
+    "requests>=2.31.0",
+]
+
+[project.optional-dependencies]
+local = [
+    "openai-whisper",
+]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+mille-euros-transcript = "mille_euros_transcript.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+mille_euros_transcript = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

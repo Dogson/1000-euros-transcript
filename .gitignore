@@ -1,4 +1,12 @@
 out/
 logs/
+.docker-cache/
 config/config.json
+.env
+.env.*
+!.env.example
 __pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+.mypy_cache/

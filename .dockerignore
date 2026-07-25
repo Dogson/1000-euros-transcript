@@ -1,0 +1,14 @@
+.git
+.gitignore
+.docker-cache
+.env
+.env.*
+!.env.example
+.pytest_cache
+.venv
+__pycache__
+*.egg-info
+config/config.json
+logs
+out
+tests
