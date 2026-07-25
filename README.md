@@ -227,3 +227,6 @@ Run the test suite:
 ```powershell
 python -m pytest
 ```
+
+GitHub Actions runs the same suite on Python 3.10 and 3.12 for every push and
+pull request.
