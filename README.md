@@ -11,7 +11,7 @@ syncs the structured data to a Notion database.
 - Python 3.10 or newer
 - The optional `local` dependency and `ffmpeg` available in your `PATH` when using local Whisper
 - A Notion integration token and database
-- An OpenAI API key available to the OpenAI SDK, usually through `OPENAI_API_KEY`
+- An OpenAI API key
 
 ## Setup
 
@@ -35,6 +35,7 @@ Copy the sample configuration and fill the required values:
 
 ```powershell
 Copy-Item config\config.sample.json config\config.json
+Copy-Item .env.example .env
 ```
 
 On macOS or Linux:
@@ -45,6 +46,7 @@ python3 -m venv .venv
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 cp config/config.sample.json config/config.json
+cp .env.example .env
 ```
 
 For local Whisper transcription on macOS or Linux, also run:
@@ -61,7 +63,11 @@ Secrets must be provided through environment variables and must not be added to
 - `NOTION_TOKEN`: Notion integration token
 - `OPENAI_API_KEY`: OpenAI API key used for extraction and, when selected, transcription
 
-For the current PowerShell session:
+For local development, copy `.env.example` to `.env`, then replace both placeholders.
+The application automatically reads `.env` from the current working directory.
+
+Values already defined in the process environment take priority over `.env`. For
+example, they can be set for the current PowerShell session:
 
 ```powershell
 $env:NOTION_TOKEN = "your-notion-token"
@@ -76,8 +82,8 @@ export OPENAI_API_KEY="your-openai-api-key"
 ```
 
 In production, inject these variables through the platform's secret manager or
-service configuration. Local `.env` files are ignored by Git, but the application
-does not load them automatically.
+service configuration instead of deploying a `.env` file. Local `.env` files are
+ignored by Git.
 
 ## Configuration
 

@@ -7,8 +7,11 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from dotenv import dotenv_values
+
 
 DEFAULT_CONFIG_PATH = Path("config/config.json")
+DEFAULT_ENV_PATH = Path(".env")
 PLACEHOLDER_SUFFIX = "_HERE"
 TRANSCRIPTION_PROVIDERS = {"local", "openai"}
 REQUIRED_SECRET_NAMES = ("NOTION_TOKEN", "OPENAI_API_KEY")
@@ -54,6 +57,7 @@ class AppConfig:
 def load_config(
     config_path: Path = DEFAULT_CONFIG_PATH,
     environ: Mapping[str, str] | None = None,
+    env_path: Path = DEFAULT_ENV_PATH,
 ) -> AppConfig:
     if not config_path.exists():
         raise FileNotFoundError(
@@ -65,7 +69,7 @@ def load_config(
         raw_config: dict[str, Any] = json.load(config_file)
 
     _reject_config_secrets(raw_config)
-    environment = os.environ if environ is None else environ
+    environment = _load_environment(environ, env_path)
     secrets = {
         name: _required_environment_string(environment, name)
         for name in REQUIRED_SECRET_NAMES
@@ -98,6 +102,18 @@ def load_config(
     return config
 
 
+def _load_environment(
+    environ: Mapping[str, str] | None,
+    env_path: Path,
+) -> Mapping[str, str | None]:
+    if environ is not None:
+        return environ
+
+    dotenv_environment = dotenv_values(env_path) if env_path.is_file() else {}
+
+    return {**dotenv_environment, **os.environ}
+
+
 def _reject_config_secrets(raw_config: dict[str, Any]) -> None:
     forbidden_keys = sorted(FORBIDDEN_CONFIG_SECRET_KEYS.intersection(raw_config))
 
@@ -109,7 +125,10 @@ def _reject_config_secrets(raw_config: dict[str, Any]) -> None:
         )
 
 
-def _required_environment_string(environ: Mapping[str, str], name: str) -> str:
+def _required_environment_string(
+    environ: Mapping[str, str | None],
+    name: str,
+) -> str:
     value = environ.get(name)
 
     if not isinstance(value, str) or not value.strip():

@@ -139,3 +139,54 @@ def test_load_config_rejects_secrets_in_configuration_file(tmp_path):
 
     with pytest.raises(ValueError, match="must not be stored"):
         load_config(config_path, REQUIRED_ENV)
+
+
+def test_load_config_reads_secrets_from_dotenv(tmp_path, monkeypatch):
+    config_path = _write_minimal_config(tmp_path)
+    env_path = tmp_path / ".env"
+    env_path.write_text(
+        "NOTION_TOKEN=dotenv-notion-secret\n"
+        "OPENAI_API_KEY=dotenv-openai-secret\n",
+        encoding="utf-8",
+    )
+    monkeypatch.delenv("NOTION_TOKEN", raising=False)
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+
+    config = load_config(config_path, env_path=env_path)
+
+    assert config.notion_token == "dotenv-notion-secret"
+    assert config.openai_api_key == "dotenv-openai-secret"
+
+
+def test_process_environment_overrides_dotenv(tmp_path, monkeypatch):
+    config_path = _write_minimal_config(tmp_path)
+    env_path = tmp_path / ".env"
+    env_path.write_text(
+        "NOTION_TOKEN=dotenv-notion-secret\n"
+        "OPENAI_API_KEY=dotenv-openai-secret\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setenv("NOTION_TOKEN", "process-notion-secret")
+    monkeypatch.setenv("OPENAI_API_KEY", "process-openai-secret")
+
+    config = load_config(config_path, env_path=env_path)
+
+    assert config.notion_token == "process-notion-secret"
+    assert config.openai_api_key == "process-openai-secret"
+
+
+def _write_minimal_config(tmp_path):
+    config_path = tmp_path / "config.json"
+    config_path.write_text(
+        json.dumps(
+            {
+                "rss_url": "https://example.com/rss.xml",
+                "notion_data_source_id": "data-source",
+                "whisper_model": "base",
+                "openai_model": "gpt-4o-mini",
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    return config_path
