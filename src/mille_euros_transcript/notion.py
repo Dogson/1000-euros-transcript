@@ -48,32 +48,60 @@ def send_questions_to_notion(
     published_at: dt.datetime,
     properties: NotionProperties,
 ) -> None:
-    for item in extracted_data["questions"]:
-        client.pages.create(
-            parent=_page_parent(client, data_source_id),
-            properties={
-                properties.location: {
-                    "title": [{"text": {"content": location}}],
+    created_page_ids: list[str] = []
+
+    try:
+        for item in extracted_data["questions"]:
+            created_page = client.pages.create(
+                parent=_page_parent(client, data_source_id),
+                properties={
+                    properties.location: {
+                        "title": [{"text": {"content": location}}],
+                    },
+                    properties.date: {
+                        "date": {"start": published_at.date().isoformat()},
+                    },
+                    properties.question: {
+                        "rich_text": [{"text": {"content": item["question"]}}],
+                    },
+                    properties.answer: {
+                        "rich_text": [{"text": {"content": item["answer"]}}],
+                    },
+                    properties.question_type: {
+                        "select": {"name": item["type"]},
+                    },
+                    properties.already_asked: {
+                        "checkbox": False,
+                    },
                 },
-                properties.date: {
-                    "date": {"start": published_at.date().isoformat()},
-                },
-                properties.question: {
-                    "rich_text": [{"text": {"content": item["question"]}}],
-                },
-                properties.answer: {
-                    "rich_text": [{"text": {"content": item["answer"]}}],
-                },
-                properties.question_type: {
-                    "select": {"name": item["type"]},
-                },
-                properties.already_asked: {
-                    "checkbox": False,
-                },
-            },
+            )
+            created_page_ids.append(_get_created_page_id(created_page))
+    except Exception:
+        logging.exception(
+            "Notion synchronization failed after creating %s page(s). Rolling them back.",
+            len(created_page_ids),
         )
+        _archive_pages(client, created_page_ids)
+        raise
 
     logging.info("Sent %s questions to Notion.", len(extracted_data["questions"]))
+
+
+def _get_created_page_id(created_page: Any) -> str:
+    page_id = created_page.get("id") if isinstance(created_page, dict) else None
+
+    if not isinstance(page_id, str) or not page_id:
+        raise ValueError("Notion did not return an ID for the created page.")
+
+    return page_id
+
+
+def _archive_pages(client: Client, page_ids: list[str]) -> None:
+    for page_id in reversed(page_ids):
+        try:
+            client.pages.update(page_id=page_id, archived=True)
+        except Exception:
+            logging.exception("Failed to roll back Notion page %s.", page_id)
 
 
 def _query_data_source(client: Client, data_source_id: str, **kwargs: Any) -> Any:
