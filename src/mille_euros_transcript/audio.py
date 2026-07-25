@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import importlib
 import logging
+import tempfile
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
@@ -21,6 +22,7 @@ SUPPORTED_AUDIO_SUFFIXES = {
     ".wav",
     ".webm",
 }
+DOWNLOAD_CHUNK_SIZE_BYTES = 1024 * 1024
 
 
 def get_audio_file_suffix(audio_url: str) -> str:
@@ -34,11 +36,36 @@ def get_audio_file_suffix(audio_url: str) -> str:
 
 def download_audio_file(audio_url: str, output_path: Path, timeout_seconds: int) -> None:
     output_path.parent.mkdir(parents=True, exist_ok=True)
+    temporary_path: Path | None = None
 
-    response = requests.get(audio_url, timeout=timeout_seconds)
-    response.raise_for_status()
+    try:
+        with requests.get(
+            audio_url,
+            timeout=timeout_seconds,
+            stream=True,
+        ) as response:
+            response.raise_for_status()
 
-    output_path.write_bytes(response.content)
+            with tempfile.NamedTemporaryFile(
+                mode="wb",
+                dir=output_path.parent,
+                prefix=f".{output_path.name}.",
+                suffix=".part",
+                delete=False,
+            ) as temporary_file:
+                temporary_path = Path(temporary_file.name)
+
+                for chunk in response.iter_content(
+                    chunk_size=DOWNLOAD_CHUNK_SIZE_BYTES,
+                ):
+                    if chunk:
+                        temporary_file.write(chunk)
+
+        temporary_path.replace(output_path)
+    finally:
+        if temporary_path is not None:
+            temporary_path.unlink(missing_ok=True)
+
     logging.info("Audio file downloaded to %s.", output_path)
 
 

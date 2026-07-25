@@ -9,6 +9,8 @@ import pytest
 
 import mille_euros_transcript.audio as audio_module
 from mille_euros_transcript.audio import (
+    DOWNLOAD_CHUNK_SIZE_BYTES,
+    download_audio_file,
     get_audio_file_suffix,
     transcribe_audio_file,
     transcribe_audio_file_with_openai,
@@ -31,6 +33,83 @@ class FakeOpenAIClient:
     def __init__(self, text: str) -> None:
         self.transcriptions = FakeTranscriptions(text)
         self.audio = SimpleNamespace(transcriptions=self.transcriptions)
+
+
+class FakeDownloadResponse:
+    def __init__(
+        self,
+        chunks: list[bytes],
+        stream_error: Exception | None = None,
+    ) -> None:
+        self.chunks = chunks
+        self.stream_error = stream_error
+        self.entered = False
+        self.exited = False
+        self.iter_content_chunk_size: int | None = None
+
+    def __enter__(self):
+        self.entered = True
+        return self
+
+    def __exit__(self, exc_type, exc_value, traceback):
+        self.exited = True
+
+    def raise_for_status(self) -> None:
+        return None
+
+    def iter_content(self, chunk_size: int):
+        self.iter_content_chunk_size = chunk_size
+
+        for chunk in self.chunks:
+            yield chunk
+
+        if self.stream_error is not None:
+            raise self.stream_error
+
+
+def test_download_audio_file_streams_to_disk_and_closes_response(monkeypatch, tmp_path):
+    response = FakeDownloadResponse([b"first", b"", b"second"])
+    request_kwargs: dict[str, Any] = {}
+
+    def fake_get(audio_url: str, **kwargs: Any) -> FakeDownloadResponse:
+        request_kwargs.update(kwargs)
+        return response
+
+    monkeypatch.setattr(audio_module.requests, "get", fake_get)
+    output_path = tmp_path / "episode.mp3"
+
+    download_audio_file(
+        "https://example.com/episode.mp3",
+        output_path,
+        timeout_seconds=60,
+    )
+
+    assert output_path.read_bytes() == b"firstsecond"
+    assert request_kwargs == {"timeout": 60, "stream": True}
+    assert response.iter_content_chunk_size == DOWNLOAD_CHUNK_SIZE_BYTES
+    assert response.entered
+    assert response.exited
+    assert list(tmp_path.glob("*.part")) == []
+
+
+def test_download_audio_file_removes_partial_file_on_stream_error(monkeypatch, tmp_path):
+    response = FakeDownloadResponse(
+        [b"partial"],
+        stream_error=RuntimeError("Download interrupted"),
+    )
+    monkeypatch.setattr(audio_module.requests, "get", lambda *args, **kwargs: response)
+    output_path = tmp_path / "episode.mp3"
+
+    with pytest.raises(RuntimeError, match="Download interrupted"):
+        download_audio_file(
+            "https://example.com/episode.mp3",
+            output_path,
+            timeout_seconds=60,
+        )
+
+    assert response.exited
+    assert not output_path.exists()
+    assert list(tmp_path.iterdir()) == []
 
 
 def test_get_audio_file_suffix_preserves_rss_media_format():
