@@ -134,9 +134,10 @@ Important keys:
 - `extraction_timeout_seconds`: timeout for the extraction request (default: `300`)
 - `question_types`: allowed question type labels
 - `special_episodes`: routing of special episodes to a separate output file:
-  - `title_keyword`: keyword searched in episode titles (default and sample:
-    `jeunes`); matching ignores case and accents, treats quotes and punctuation as
-    separators, and accepts singular and plural forms
+  - `title_keywords`: list of keywords searched in episode titles (default and
+    sample: `jeunes`, `enfants`); matching ignores case and accents, treats quotes
+    and punctuation as separators, and requires the plural form (for example
+    `jeunes` and `enfants`, not `jeune` or `enfant`)
   - `output_file`: dedicated output file name in the output directory (default and
     sample: `questions-reponses-special-jeunes.json`)
 - `paths`: log and output directories
@@ -222,7 +223,7 @@ when available and skipped with a warning otherwise.
 
 Extracted questions are stored in `output/questions-reponses.json` (or
 `output/questions-reponses-special-jeunes.json` for episodes whose title matches
-`special_episodes.title_keyword`), grouped by episode:
+`special_episodes.title_keywords`), grouped by episode:
 
 ```json
 {

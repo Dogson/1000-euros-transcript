@@ -286,7 +286,7 @@ def _process_episode(
     output_path = get_output_file_path_for_title(
         output_dir,
         episode.title,
-        special_title_keyword=config.special_episodes.title_keyword,
+        special_title_keywords=config.special_episodes.title_keywords,
         special_output_file_name=config.special_episodes.output_file,
     )
 

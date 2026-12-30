@@ -11,7 +11,7 @@ from dotenv import dotenv_values
 
 from .output import (
     DEFAULT_SPECIAL_OUTPUT_FILE_NAME,
-    DEFAULT_SPECIAL_TITLE_KEYWORD,
+    DEFAULT_SPECIAL_TITLE_KEYWORDS,
     OUTPUT_FILE_NAME,
 )
 from .quota import DEFAULT_CALL_BUDGET, MAX_CALL_BUDGET
@@ -57,7 +57,7 @@ class LocalTranscriptionConfig:
 
 @dataclass(frozen=True)
 class SpecialEpisodesConfig:
-    title_keyword: str = DEFAULT_SPECIAL_TITLE_KEYWORD
+    title_keywords: tuple[str, ...] = DEFAULT_SPECIAL_TITLE_KEYWORDS
     output_file: str = DEFAULT_SPECIAL_OUTPUT_FILE_NAME
 
 
@@ -232,11 +232,7 @@ def _load_special_episodes(raw_config: dict[str, Any]) -> SpecialEpisodesConfig:
     if not isinstance(raw_section, dict):
         raise ValueError("Configuration value special_episodes must be an object.")
 
-    title_keyword = _special_episode_string(
-        raw_section,
-        "title_keyword",
-        DEFAULT_SPECIAL_TITLE_KEYWORD,
-    )
+    title_keywords = _special_episode_keywords(raw_section)
     output_file = _special_episode_string(
         raw_section,
         "output_file",
@@ -262,7 +258,7 @@ def _load_special_episodes(raw_config: dict[str, Any]) -> SpecialEpisodesConfig:
         )
 
     return SpecialEpisodesConfig(
-        title_keyword=title_keyword,
+        title_keywords=title_keywords,
         output_file=output_file,
     )
 
@@ -389,6 +385,35 @@ def _load_local_transcription(raw_config: dict[str, Any]) -> LocalTranscriptionC
         primary_transcript_style=primary_style,
         fallback_transcript_style=fallback_style,
     )
+
+
+def _special_episode_keywords(section: dict[str, Any]) -> tuple[str, ...]:
+    raw_keywords = section.get("title_keywords", list(DEFAULT_SPECIAL_TITLE_KEYWORDS))
+
+    if not isinstance(raw_keywords, list) or not raw_keywords:
+        raise ValueError(
+            "Configuration value special_episodes.title_keywords must be a non-empty "
+            "list."
+        )
+
+    keywords: list[str] = []
+
+    for raw_keyword in raw_keywords:
+        if not isinstance(raw_keyword, str) or not raw_keyword.strip():
+            raise ValueError(
+                "Configuration value special_episodes.title_keywords must contain "
+                "non-empty strings."
+            )
+
+        if raw_keyword.endswith(PLACEHOLDER_SUFFIX):
+            raise ValueError(
+                "Configuration value still uses a placeholder: "
+                "special_episodes.title_keywords"
+            )
+
+        keywords.append(raw_keyword.strip())
+
+    return tuple(keywords)
 
 
 def _special_episode_string(

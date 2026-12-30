@@ -6,12 +6,13 @@ import os
 import re
 import tempfile
 import unicodedata
+from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
 OUTPUT_FILE_NAME = "questions-reponses.json"
 DEFAULT_SPECIAL_OUTPUT_FILE_NAME = "questions-reponses-special-jeunes.json"
-DEFAULT_SPECIAL_TITLE_KEYWORD = "jeunes"
+DEFAULT_SPECIAL_TITLE_KEYWORDS = ("jeunes", "enfants")
 
 
 def get_output_file_path(output_dir: Path) -> Path:
@@ -35,35 +36,37 @@ def _normalize_for_matching(value: str) -> str:
 
 def is_special_episode(
     title: str,
-    keyword: str = DEFAULT_SPECIAL_TITLE_KEYWORD,
+    keywords: str | Iterable[str] = DEFAULT_SPECIAL_TITLE_KEYWORDS,
 ) -> bool:
-    normalized_keyword = _normalize_for_matching(keyword)
     normalized_title = _normalize_for_matching(title)
 
-    if not normalized_keyword or not normalized_title:
+    if not normalized_title:
         return False
 
-    forms = {normalized_keyword}
-    if normalized_keyword.endswith("s") and len(normalized_keyword) > 1:
-        forms.add(normalized_keyword[:-1])
-    else:
-        forms.add(normalized_keyword + "s")
+    keyword_list = (keywords,) if isinstance(keywords, str) else tuple(keywords)
 
-    ordered_forms = sorted(forms, key=len, reverse=True)
-    pattern = re.compile(
-        r"(?<!\w)(?:" + "|".join(re.escape(form) for form in ordered_forms) + r")(?!\w)"
-    )
-    return pattern.search(normalized_title) is not None
+    for keyword in keyword_list:
+        normalized_keyword = _normalize_for_matching(keyword)
+        if not normalized_keyword:
+            continue
+
+        pattern = re.compile(
+            r"(?<!\w)" + re.escape(normalized_keyword) + r"(?!\w)"
+        )
+        if pattern.search(normalized_title) is not None:
+            return True
+
+    return False
 
 
 def get_output_file_path_for_title(
     output_dir: Path,
     title: str,
     *,
-    special_title_keyword: str = DEFAULT_SPECIAL_TITLE_KEYWORD,
+    special_title_keywords: str | Iterable[str] = DEFAULT_SPECIAL_TITLE_KEYWORDS,
     special_output_file_name: str = DEFAULT_SPECIAL_OUTPUT_FILE_NAME,
 ) -> Path:
-    if is_special_episode(title, special_title_keyword):
+    if is_special_episode(title, special_title_keywords):
         return get_special_output_file_path(output_dir, special_output_file_name)
 
     return get_output_file_path(output_dir)

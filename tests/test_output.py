@@ -43,13 +43,15 @@ def test_get_special_output_file_path_uses_configured_file_name(tmp_path):
         "à Monteux | spécial jeunes",
         "Spécial JEUNES",
         "Emission spéciale Jeunes",
-        '"jeune',
+        '"jeunes',
         'spécial "jeunes"',
-        "Le jeu des 1000 euros spécial jeune",
+        "à Paris | spécial enfants",
+        "Spécial ENFANTS",
+        'spécial "enfants"',
     ],
 )
-def test_is_special_episode_matches_case_accents_quotes_and_plural(title):
-    assert is_special_episode(title, "jeunes")
+def test_is_special_episode_matches_default_keywords(title):
+    assert is_special_episode(title)
 
 
 @pytest.mark.parametrize(
@@ -57,15 +59,20 @@ def test_is_special_episode_matches_case_accents_quotes_and_plural(title):
     [
         "Episode location",
         "Spécial jeunesse",
+        "Spécial jeune",
+        '"jeune',
+        "Enfance",
+        "Un enfant",
         "",
     ],
 )
 def test_is_special_episode_ignores_other_titles(title):
-    assert not is_special_episode(title, "jeunes")
+    assert not is_special_episode(title)
 
 
-def test_is_special_episode_matches_configured_keyword_without_accents():
+def test_is_special_episode_matches_configured_keywords_without_accents():
     assert is_special_episode("Emission SPECIAL", "spécial")
+    assert is_special_episode("Emission SPECIAL", ["spécial", "ados"])
 
 
 def test_get_output_file_path_for_title_routes_to_matching_file(tmp_path):
@@ -75,18 +82,22 @@ def test_get_output_file_path_for_title_routes_to_matching_file(tmp_path):
     ) == tmp_path / "questions-reponses-special-jeunes.json"
     assert get_output_file_path_for_title(
         tmp_path,
+        "à Paris | spécial enfants",
+    ) == tmp_path / "questions-reponses-special-jeunes.json"
+    assert get_output_file_path_for_title(
+        tmp_path,
         "Episode location",
     ) == tmp_path / "questions-reponses.json"
     assert get_output_file_path_for_title(
         tmp_path,
         "à Monteux | spécial jeunes",
-        special_title_keyword="ados",
+        special_title_keywords=["ados"],
         special_output_file_name="custom.json",
     ) == tmp_path / "questions-reponses.json"
     assert get_output_file_path_for_title(
         tmp_path,
         "Emission pour ADOS",
-        special_title_keyword="ados",
+        special_title_keywords=["ados"],
         special_output_file_name="custom.json",
     ) == tmp_path / "custom.json"
 

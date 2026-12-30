@@ -612,7 +612,7 @@ def test_run_batch_routes_special_episodes_using_config(tmp_path, monkeypatch):
     config = _make_config(
         tmp_path,
         special_episodes=SpecialEpisodesConfig(
-            title_keyword="ados",
+            title_keywords=("ados",),
             output_file="questions-reponses-ados.json",
         ),
     )

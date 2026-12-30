@@ -20,7 +20,7 @@ from .config import AppConfig
 from .local_asr import LocalTranscriber, TranscriptionResult, decode_audio_to_pcm
 from .output import (
     DEFAULT_SPECIAL_OUTPUT_FILE_NAME,
-    DEFAULT_SPECIAL_TITLE_KEYWORD,
+    DEFAULT_SPECIAL_TITLE_KEYWORDS,
     is_special_episode,
     load_output_data,
     write_output_data,
@@ -540,7 +540,7 @@ def run_batch(
         exported = export_batch_output(
             state,
             export_path,
-            special_title_keyword=config.special_episodes.title_keyword,
+            special_title_keywords=config.special_episodes.title_keywords,
             special_output_file_name=config.special_episodes.output_file,
         )
         logging.info("Exported %d extracted episodes to %s.", exported, export_path)
@@ -781,14 +781,14 @@ def export_batch_output(
     state: BatchState,
     output_path: Path,
     *,
-    special_title_keyword: str = DEFAULT_SPECIAL_TITLE_KEYWORD,
+    special_title_keywords: str | Iterable[str] = DEFAULT_SPECIAL_TITLE_KEYWORDS,
     special_output_file_name: str = DEFAULT_SPECIAL_OUTPUT_FILE_NAME,
 ) -> int:
     generic_output = Path(output_path)
     special_output = generic_output.parent / special_output_file_name
 
     def destination_for(title: str) -> Path:
-        if is_special_episode(title, special_title_keyword):
+        if is_special_episode(title, special_title_keywords):
             return special_output
         return generic_output
 
