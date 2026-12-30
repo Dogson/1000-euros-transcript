@@ -9,14 +9,27 @@ from typing import Any
 
 from dotenv import dotenv_values
 
+from .quota import DEFAULT_CALL_BUDGET, MAX_CALL_BUDGET
+
 
 DEFAULT_CONFIG_PATH = Path("config/config.json")
 DEFAULT_ENV_PATH = Path(".env")
 PLACEHOLDER_SUFFIX = "_HERE"
+DEFAULT_RADIOFRANCE_SHOW_URL = (
+    "https://www.radiofrance.fr/franceinter/podcasts/le-jeu-des-1000"
+)
+DEFAULT_OPENAPI_PAGE_SIZE = 25
 TRANSCRIPTION_PROVIDERS = {"local", "openai"}
-REQUIRED_SECRET_NAMES = ("OPENAI_API_KEY",)
+LOCAL_TRANSCRIPTION_ENGINES = {"whisper", "transcribe_cpp"}
+LOCAL_TRANSCRIPTION_BACKENDS = {"auto", "vulkan", "cpu"}
+TRANSCRIPT_STYLES = {"clean", "verbatim"}
+DEFAULT_PRIMARY_MODEL_PATH = "models/cohere-transcribe-2.0-nano-Q8_0.gguf"
+DEFAULT_FALLBACK_MODEL_PATH = "models/cohere-transcribe-2.0-Q8_0.gguf"
+REQUIRED_SECRET_NAMES = ("OPENCODE_API_KEY", "RADIOFRANCE_API_KEY")
 FORBIDDEN_CONFIG_SECRET_KEYS = {
+    "opencode_api_key",
     "openai_api_key",
+    "radiofrance_api_key",
 }
 
 
@@ -27,16 +40,41 @@ class RuntimePaths:
 
 
 @dataclass(frozen=True)
+class LocalTranscriptionConfig:
+    engine: str = "whisper"
+    primary_model: Path = Path(DEFAULT_PRIMARY_MODEL_PATH)
+    fallback_model: Path | None = Path(DEFAULT_FALLBACK_MODEL_PATH)
+    language: str | None = "fr"
+    backend: str = "auto"
+    primary_transcript_style: str | None = "clean"
+    fallback_transcript_style: str | None = "clean"
+
+
+@dataclass(frozen=True)
+class QuotaSettings:
+    output_dir: Path
+    call_budget: int
+
+
+@dataclass(frozen=True)
 class AppConfig:
-    rss_url: str
-    openai_api_key: str = field(repr=False)
+    opencode_api_key: str = field(repr=False)
+    openai_api_key: str | None = field(repr=False)
     transcription_provider: str
     whisper_model: str
     openai_transcription_model: str
-    openai_model: str
+    opencode_model: str
     request_timeout_seconds: int
     question_types: list[str]
     paths: RuntimePaths
+    extraction_timeout_seconds: int = 300
+    local_transcription: LocalTranscriptionConfig = field(
+        default_factory=LocalTranscriptionConfig
+    )
+    radiofrance_show_url: str = DEFAULT_RADIOFRANCE_SHOW_URL
+    radiofrance_api_key: str | None = field(default=None, repr=False)
+    openapi_page_size: int = DEFAULT_OPENAPI_PAGE_SIZE
+    openapi_call_budget: int = DEFAULT_CALL_BUDGET
 
 
 def load_config(
@@ -55,33 +93,72 @@ def load_config(
 
     _reject_config_secrets(raw_config)
     environment = _load_environment(environ, env_path)
+    transcription_provider = _transcription_provider(raw_config)
     secrets = {
         name: _required_environment_string(environment, name)
         for name in REQUIRED_SECRET_NAMES
     }
+    openai_api_key: str | None = None
+
+    if transcription_provider == "openai":
+        openai_api_key = _required_environment_string(environment, "OPENAI_API_KEY")
 
     request_timeout_seconds = int(raw_config.get("request_timeout_seconds", 60))
 
     if request_timeout_seconds <= 0:
         raise ValueError("Configuration value request_timeout_seconds must be positive.")
 
+    extraction_timeout_seconds = int(raw_config.get("extraction_timeout_seconds", 300))
+
+    if extraction_timeout_seconds <= 0:
+        raise ValueError("Configuration value extraction_timeout_seconds must be positive.")
+
     config = AppConfig(
-        rss_url=_required_string(raw_config, "rss_url"),
-        openai_api_key=secrets["OPENAI_API_KEY"],
-        transcription_provider=_transcription_provider(raw_config),
+        opencode_api_key=secrets["OPENCODE_API_KEY"],
+        openai_api_key=openai_api_key,
+        radiofrance_api_key=secrets["RADIOFRANCE_API_KEY"],
+        transcription_provider=transcription_provider,
         whisper_model=_optional_string(raw_config, "whisper_model", "base"),
         openai_transcription_model=_optional_string(
             raw_config,
             "openai_transcription_model",
             "gpt-4o-transcribe",
         ),
-        openai_model=_required_string(raw_config, "openai_model"),
+        opencode_model=_required_string(raw_config, "opencode_model"),
         request_timeout_seconds=request_timeout_seconds,
+        extraction_timeout_seconds=extraction_timeout_seconds,
         question_types=_load_question_types(raw_config),
         paths=_load_runtime_paths(raw_config.get("paths", {})),
+        local_transcription=_load_local_transcription(raw_config),
+        radiofrance_show_url=_required_string(raw_config, "radiofrance_show_url"),
+        openapi_page_size=_positive_int(
+            raw_config,
+            "openapi_page_size",
+            DEFAULT_OPENAPI_PAGE_SIZE,
+        ),
+        openapi_call_budget=_openapi_call_budget(raw_config),
     )
 
     return config
+
+
+def load_quota_settings(
+    config_path: Path = DEFAULT_CONFIG_PATH,
+) -> QuotaSettings:
+    if not config_path.exists():
+        raise FileNotFoundError(
+            f"Configuration file not found at {config_path}. "
+            "Copy config/config.sample.json to config/config.json and fill it."
+        )
+
+    with config_path.open(encoding="utf-8") as config_file:
+        raw_config: dict[str, Any] = json.load(config_file)
+
+    _reject_config_secrets(raw_config)
+    return QuotaSettings(
+        output_dir=_load_runtime_paths(raw_config.get("paths", {})).output_dir,
+        call_budget=_openapi_call_budget(raw_config),
+    )
 
 
 def _load_environment(
@@ -103,7 +180,7 @@ def _reject_config_secrets(raw_config: dict[str, Any]) -> None:
         formatted_keys = ", ".join(forbidden_keys)
         raise ValueError(
             f"Secrets must not be stored in the configuration file: {formatted_keys}. "
-            "Use the OPENAI_API_KEY environment variable instead."
+            "Use environment variables instead."
         )
 
 
@@ -149,6 +226,27 @@ def _load_question_types(raw_config: dict[str, Any]) -> list[str]:
     return question_types
 
 
+def _positive_int(raw_config: dict[str, Any], key: str, default: int) -> int:
+    value = raw_config.get(key, default)
+
+    if isinstance(value, bool) or not isinstance(value, int) or value < 1:
+        raise ValueError(f"Configuration value {key} must be a positive integer.")
+
+    return value
+
+
+def _openapi_call_budget(raw_config: dict[str, Any]) -> int:
+    value = _positive_int(raw_config, "openapi_call_budget", DEFAULT_CALL_BUDGET)
+
+    if value > MAX_CALL_BUDGET:
+        raise ValueError(
+            "Configuration value openapi_call_budget must be between 1 and "
+            f"{MAX_CALL_BUDGET}."
+        )
+
+    return value
+
+
 def _transcription_provider(raw_config: dict[str, Any]) -> str:
     provider = _optional_string(raw_config, "transcription_provider", "openai").lower()
 
@@ -183,3 +281,112 @@ def _required_string(raw_config: dict[str, Any], key: str) -> str:
         raise ValueError(f"Configuration value still uses a placeholder: {key}")
 
     return value.strip()
+
+
+def _load_local_transcription(raw_config: dict[str, Any]) -> LocalTranscriptionConfig:
+    raw_section = raw_config.get("local_transcription", {})
+    if raw_section is None:
+        raw_section = {}
+
+    if not isinstance(raw_section, dict):
+        raise ValueError("Configuration value local_transcription must be an object.")
+
+    engine = _section_string(raw_section, "engine", "whisper").lower()
+    if engine not in LOCAL_TRANSCRIPTION_ENGINES:
+        allowed = ", ".join(sorted(LOCAL_TRANSCRIPTION_ENGINES))
+        raise ValueError(
+            f"Configuration value local_transcription.engine must be one of: {allowed}."
+        )
+
+    backend = _section_string(raw_section, "backend", "auto").lower()
+    if backend not in LOCAL_TRANSCRIPTION_BACKENDS:
+        allowed = ", ".join(sorted(LOCAL_TRANSCRIPTION_BACKENDS))
+        raise ValueError(
+            f"Configuration value local_transcription.backend must be one of: {allowed}."
+        )
+
+    primary_model = Path(
+        _section_string(raw_section, "primary_model", DEFAULT_PRIMARY_MODEL_PATH)
+    )
+    fallback_model = _optional_model_path(
+        raw_section.get("fallback_model", DEFAULT_FALLBACK_MODEL_PATH),
+        "fallback_model",
+    )
+    language = _optional_section_string(raw_section.get("language", "fr"), "language")
+    primary_style = _transcript_style(
+        raw_section.get("primary_transcript_style", "clean"),
+        "primary_transcript_style",
+    )
+    fallback_style = _transcript_style(
+        raw_section.get("fallback_transcript_style", "clean"),
+        "fallback_transcript_style",
+    )
+
+    return LocalTranscriptionConfig(
+        engine=engine,
+        primary_model=primary_model,
+        fallback_model=fallback_model,
+        language=language.lower() if language is not None else None,
+        backend=backend,
+        primary_transcript_style=primary_style,
+        fallback_transcript_style=fallback_style,
+    )
+
+
+def _section_string(section: dict[str, Any], key: str, default: str) -> str:
+    value = section.get(key, default)
+
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(
+            f"Configuration value local_transcription.{key} must be a non-empty string."
+        )
+
+    if value.endswith(PLACEHOLDER_SUFFIX):
+        raise ValueError(
+            f"Configuration value still uses a placeholder: local_transcription.{key}"
+        )
+
+    return value.strip()
+
+
+def _optional_section_string(value: Any, key: str) -> str | None:
+    if value is None:
+        return None
+
+    if not isinstance(value, str):
+        raise ValueError(
+            f"Configuration value local_transcription.{key} must be a string or null."
+        )
+
+    stripped = value.strip()
+    if not stripped:
+        return None
+
+    if stripped.endswith(PLACEHOLDER_SUFFIX):
+        raise ValueError(
+            f"Configuration value still uses a placeholder: local_transcription.{key}"
+        )
+
+    return stripped
+
+
+def _optional_model_path(value: Any, key: str) -> Path | None:
+    stripped = _optional_section_string(value, key)
+
+    return Path(stripped) if stripped is not None else None
+
+
+def _transcript_style(value: Any, key: str) -> str | None:
+    stripped = _optional_section_string(value, key)
+
+    if stripped is None:
+        return None
+
+    style = stripped.lower()
+    if style not in TRANSCRIPT_STYLES:
+        allowed = ", ".join(sorted(TRANSCRIPT_STYLES))
+        raise ValueError(
+            f"Configuration value local_transcription.{key} must be one of: {allowed}."
+        )
+
+    return style

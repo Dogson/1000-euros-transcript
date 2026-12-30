@@ -1,5 +1,8 @@
 logs/
 .docker-cache/
+models/
+output/*
+!output/questions-reponses.json
 config/config.json
 .env
 .env.*

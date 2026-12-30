@@ -1,10 +1,22 @@
 {
-  "rss_url": "https://radiofrance-podcast.net/podcast09/rss_10206.xml",
-  "transcription_provider": "openai",
+  "radiofrance_show_url": "https://www.radiofrance.fr/franceinter/podcasts/le-jeu-des-1000",
+  "openapi_page_size": 25,
+  "openapi_call_budget": 900,
+  "transcription_provider": "local",
   "whisper_model": "base",
+  "local_transcription": {
+    "engine": "transcribe_cpp",
+    "primary_model": "models/cohere-transcribe-2.0-nano-Q8_0.gguf",
+    "fallback_model": "models/cohere-transcribe-2.0-Q8_0.gguf",
+    "language": "fr",
+    "backend": "auto",
+    "primary_transcript_style": "clean",
+    "fallback_transcript_style": "clean"
+  },
   "openai_transcription_model": "gpt-4o-transcribe",
-  "openai_model": "gpt-4o-mini",
+  "opencode_model": "deepseek-v4.1-flash",
   "request_timeout_seconds": 60,
+  "extraction_timeout_seconds": 300,
   "question_types": [
     "Bleu",
     "Blanche",

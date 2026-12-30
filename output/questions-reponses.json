@@ -1,0 +1,51 @@
+{
+  "episodes": [
+    {
+      "date": "2026-12-30",
+      "source_id": "06caef5e-f663-4def-93cf-ff9d3f949172",
+      "title": "à Monteux | spécial jeunes",
+      "questions": [
+        {
+          "question": "Dans le corps humain, quel élément représente environ 60 % du poids total ?",
+          "answer": "L’eau",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est le nom du fleuve qui traverse 11 pays africains, mesure plus de 6 600 kilomètres et est considéré comme le plus long fleuve du monde selon certaines sources ?",
+          "answer": "Le Nil",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est ce palmipède pourvu d’un long bec et d’une poche sous le bec, dans laquelle il emmagasine une réserve de poissons ?",
+          "answer": "Le pélican",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel résultat obtient-on en multipliant tous les chiffres d’un clavier ?",
+          "answer": "Zéro",
+          "type": "Blanche"
+        },
+        {
+          "question": "Dans quelle ville se situe la Villa Médicis ?",
+          "answer": "Rome",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel est le nom de cette course à la voile prestigieuse autour du monde, qui se déroule tous les quatre ans, en solitaire et sans escale, commence et se termine aux Sables-d’Olonne et suit un parcours de près de 24 000 milles nautiques en passant par les Trois Caps et l’Antarctique ?",
+          "answer": "Le Vendée Globe",
+          "type": "Rouge"
+        },
+        {
+          "question": "Quand j’avais 10 ans, ma sœur avait la moitié de mon âge. Aujourd’hui, j’ai 90 ans : quel est l’âge de ma sœur ?",
+          "answer": "85 ans",
+          "type": "Banco"
+        },
+        {
+          "question": "Quel est le nom de la ville traversée par la Loire, où se situe le château des ducs de Bretagne, connue pour ses îles et pour ses Machines de l’île — par exemple un grand éléphant — et qui est le chef-lieu de la Loire-Atlantique ?",
+          "answer": "Nantes",
+          "type": "Super Banco"
+        }
+      ]
+    }
+  ]
+}

@@ -10,7 +10,9 @@ import mille_euros_transcript.output as output_module
 from mille_euros_transcript.output import (
     append_episode_to_output,
     get_output_file_path,
+    get_processed_episode_keys,
     has_episode_for_date,
+    has_episode_for_source_id,
     load_output_data,
     write_output_data,
 )
@@ -96,6 +98,71 @@ def test_has_episode_for_date_returns_false_when_file_is_missing(tmp_path):
         tmp_path / "questions-reponses.json",
         dt.date(2026, 7, 25),
     )
+
+
+def test_append_episode_writes_source_id(tmp_path):
+    output_path = tmp_path / "questions-reponses.json"
+
+    append_episode_to_output(
+        output_path,
+        "Episode title",
+        PUBLISHED_AT,
+        [],
+        source_id="episode-uuid",
+    )
+
+    episode = load_output_data(output_path)["episodes"][0]
+    assert episode == {
+        "date": "2026-07-25",
+        "source_id": "episode-uuid",
+        "title": "Episode title",
+        "questions": [],
+    }
+
+
+def test_has_episode_for_source_id(tmp_path):
+    output_path = tmp_path / "questions-reponses.json"
+    append_episode_to_output(
+        output_path,
+        "Episode title",
+        PUBLISHED_AT,
+        [],
+        source_id="episode-uuid",
+    )
+
+    assert has_episode_for_source_id(output_path, "episode-uuid")
+    assert not has_episode_for_source_id(output_path, "other-uuid")
+
+
+def test_get_processed_episode_keys_separates_source_ids_and_legacy_dates(tmp_path):
+    output_path = tmp_path / "questions-reponses.json"
+    write_output_data(
+        output_path,
+        {
+            "episodes": [
+                {
+                    "date": "2026-07-25",
+                    "source_id": "episode-uuid",
+                    "title": "New",
+                    "questions": [],
+                },
+                {
+                    "date": "2026-07-24",
+                    "title": "Legacy",
+                    "questions": [],
+                },
+            ]
+        },
+    )
+
+    source_ids, legacy_dates = get_processed_episode_keys(output_path)
+
+    assert source_ids == {"episode-uuid"}
+    assert legacy_dates == {"2026-07-24"}
+
+
+def test_get_processed_episode_keys_returns_empty_sets_when_file_is_missing(tmp_path):
+    assert get_processed_episode_keys(tmp_path / "missing.json") == (set(), set())
 
 
 def test_load_output_data_rejects_invalid_json(tmp_path):

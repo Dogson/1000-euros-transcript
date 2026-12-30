@@ -2,9 +2,44 @@ from __future__ import annotations
 
 import json
 import logging
+import os
+import re
+import uuid
 from typing import Any
 
 from openai import OpenAI
+
+from . import __version__
+
+OPENCODE_GO_BASE_URL = "https://opencode.ai/inference/go/openai/v1"
+SESSION_HEADER = "x-opencode-session"
+SESSION_ID_PREFIX = "ses_"
+APPLICATION_USER_AGENT = f"mille-euros-transcript/{__version__}"
+_JSON_CODE_FENCE_RE = re.compile(
+    r"^```(?:json)?\s*(.*?)\s*```$",
+    re.DOTALL | re.IGNORECASE,
+)
+
+
+def generate_session_id() -> str:
+    return f"{SESSION_ID_PREFIX}{uuid.uuid4().hex}"
+
+
+def create_opencode_go_client(
+    api_key: str,
+    *,
+    timeout_seconds: float | None = None,
+) -> OpenAI:
+    client_kwargs: dict[str, Any] = {
+        "api_key": api_key,
+        "base_url": OPENCODE_GO_BASE_URL,
+        "default_headers": {"User-Agent": APPLICATION_USER_AGENT},
+    }
+
+    if timeout_seconds is not None:
+        client_kwargs["timeout"] = timeout_seconds
+
+    return OpenAI(**client_kwargs)
 
 
 def extract_questions_and_answers(
@@ -12,10 +47,14 @@ def extract_questions_and_answers(
     model: str,
     question_types: list[str],
     client: Any | None = None,
+    *,
+    session_id: str | None = None,
 ) -> dict[str, Any]:
-    openai_client = client or OpenAI()
+    opencode_client = client or create_opencode_go_client(
+        _opencode_api_key_from_environment()
+    )
 
-    response = openai_client.chat.completions.create(
+    response = opencode_client.chat.completions.create(
         model=model,
         messages=[
             {
@@ -81,15 +120,91 @@ def extract_questions_and_answers(
                 },
             },
         },
+        extra_headers={
+            SESSION_HEADER: session_id or generate_session_id(),
+        },
     )
 
     message = response.choices[0].message if response.choices else None
     raw_content = message.content if message else None
 
-    if not raw_content:
-        raise ValueError("OpenAI returned an empty extraction response.")
+    if not raw_content or not raw_content.strip():
+        raise ValueError("OpenCode Go returned an empty extraction response.")
 
-    extracted_data = json.loads(raw_content)
+    extracted_data = _parse_extraction_response(raw_content, question_types)
     logging.info("Questions extracted successfully.")
 
     return extracted_data
+
+
+def _parse_extraction_response(
+    raw_content: str,
+    question_types: list[str],
+) -> dict[str, Any]:
+    content = raw_content.strip()
+    fenced_match = _JSON_CODE_FENCE_RE.match(content)
+
+    if fenced_match:
+        content = fenced_match.group(1).strip()
+
+    try:
+        data = json.loads(content)
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"OpenCode Go returned invalid JSON: {exc}") from exc
+
+    if not isinstance(data, dict):
+        raise ValueError("OpenCode Go extraction response must be a JSON object.")
+
+    raw_questions = data.get("questions")
+    if not isinstance(raw_questions, list):
+        raise ValueError(
+            "OpenCode Go extraction response must contain a 'questions' list."
+        )
+
+    allowed_types = set(question_types)
+    questions: list[dict[str, str]] = []
+
+    for index, raw_question in enumerate(raw_questions):
+        if not isinstance(raw_question, dict):
+            raise ValueError(
+                f"Extracted question at index {index} must be a JSON object."
+            )
+
+        question = raw_question.get("question")
+        answer = raw_question.get("answer")
+        question_type = raw_question.get("type")
+
+        if not all(
+            isinstance(value, str) and value.strip()
+            for value in (question, answer, question_type)
+        ):
+            raise ValueError(
+                f"Extracted question at index {index} must contain non-empty "
+                "'question', 'answer', and 'type' strings."
+            )
+
+        if question_type not in allowed_types:
+            allowed = ", ".join(question_types)
+            raise ValueError(
+                f"Extracted question at index {index} has an unsupported type: "
+                f"{question_type!r}. Allowed types: {allowed}."
+            )
+
+        questions.append(
+            {
+                "question": question.strip(),
+                "answer": answer.strip(),
+                "type": question_type,
+            }
+        )
+
+    return {"questions": questions}
+
+
+def _opencode_api_key_from_environment() -> str:
+    api_key = os.environ.get("OPENCODE_API_KEY", "").strip()
+
+    if not api_key:
+        raise ValueError("Missing required environment variable: OPENCODE_API_KEY")
+
+    return api_key

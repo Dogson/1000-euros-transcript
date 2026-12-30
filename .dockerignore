@@ -11,4 +11,5 @@ __pycache__
 config/config.json
 logs
 out
+models
 tests

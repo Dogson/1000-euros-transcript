@@ -10,17 +10,22 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "GPL-3.0-only" }
 dependencies = [
-    "feedparser>=6.0.0",
     "openai>=2.38.0",
     "python-dotenv>=1.0.0",
     "requests>=2.31.0",
+    "tzdata>=2024.1",
 ]
 
 [project.optional-dependencies]
 local = [
     "openai-whisper",
 ]
+transcribe = [
+    "numpy>=1.26",
+    "transcribe-cpp>=0.6.0",
+]
 dev = [
+    "numpy>=1.26",
     "pytest>=8.0.0",
 ]
 

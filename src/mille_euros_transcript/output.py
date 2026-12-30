@@ -41,27 +41,60 @@ def has_episode_for_date(output_path: Path, published_date: dt.date) -> bool:
     )
 
 
+def has_episode_for_source_id(output_path: Path, source_id: str) -> bool:
+    return any(
+        isinstance(episode, dict) and episode.get("source_id") == source_id
+        for episode in load_output_data(output_path)["episodes"]
+    )
+
+
+def get_processed_episode_keys(output_path: Path) -> tuple[set[str], set[str]]:
+    """Return processed source IDs and dates of legacy entries without one."""
+    source_ids: set[str] = set()
+    legacy_dates: set[str] = set()
+
+    for episode in load_output_data(output_path)["episodes"]:
+        if not isinstance(episode, dict):
+            continue
+
+        source_id = episode.get("source_id")
+        if isinstance(source_id, str) and source_id:
+            source_ids.add(source_id)
+            continue
+
+        date_value = episode.get("date")
+        if isinstance(date_value, str) and date_value:
+            legacy_dates.add(date_value)
+
+    return source_ids, legacy_dates
+
+
 def append_episode_to_output(
     output_path: Path,
     title: str,
     published_at: dt.datetime,
     questions: list[dict[str, Any]],
+    *,
+    source_id: str | None = None,
 ) -> None:
     data = load_output_data(output_path)
-    data["episodes"].append(
+    episode: dict[str, Any] = {
+        "date": published_at.date().isoformat(),
+    }
+
+    if source_id:
+        episode["source_id"] = source_id
+
+    episode["title"] = title
+    episode["questions"] = [
         {
-            "date": published_at.date().isoformat(),
-            "title": title,
-            "questions": [
-                {
-                    "question": str(item["question"]),
-                    "answer": str(item["answer"]),
-                    "type": str(item["type"]),
-                }
-                for item in questions
-            ],
+            "question": str(item["question"]),
+            "answer": str(item["answer"]),
+            "type": str(item["type"]),
         }
-    )
+        for item in questions
+    ]
+    data["episodes"].append(episode)
     write_output_data(output_path, data)
 
 

@@ -26,6 +26,10 @@ x-task: &task
     - type: bind
       source: ./.docker-cache
       target: /cache
+    - type: bind
+      source: ./models
+      target: /app/models
+      read_only: true
   restart: "no"
 
 services:

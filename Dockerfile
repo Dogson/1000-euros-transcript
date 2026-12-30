@@ -25,10 +25,7 @@ RUN apt-get update \
     && apt-get install --yes --no-install-recommends ffmpeg \
     && rm -rf /var/lib/apt/lists/*
 
-RUN python -m pip install \
-        --index-url https://download.pytorch.org/whl/cpu \
-        torch \
-    && python -m pip install ".[local]"
+RUN python -m pip install ".[transcribe]"
 
 
 FROM runtime-api AS runtime

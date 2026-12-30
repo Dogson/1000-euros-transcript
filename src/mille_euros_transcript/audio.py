@@ -29,7 +29,7 @@ def get_audio_file_suffix(audio_url: str) -> str:
     suffix = Path(urlparse(audio_url).path).suffix.lower()
 
     if suffix not in SUPPORTED_AUDIO_SUFFIXES:
-        raise ValueError(f"Unsupported audio file extension in RSS URL: {suffix or '(none)'}")
+        raise ValueError(f"Unsupported audio file extension in audio URL: {suffix or '(none)'}")
 
     return suffix
 
