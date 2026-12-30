@@ -9,7 +9,7 @@ from .config import DEFAULT_CONFIG_PATH
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="mille-euros-transcript",
-        description="Fetch, transcribe, extract, and sync Le Jeu des 1000 euros questions to Notion.",
+        description="Fetch, transcribe, and extract Le Jeu des 1000 euros questions into a JSON file.",
     )
     parser.add_argument(
         "--config",

@@ -4,13 +4,12 @@ Python automation for "Le Jeu des 1000 euros".
 
 The project fetches the latest RSS episode, downloads the audio, transcribes it with
 local Whisper or the OpenAI API, extracts questions and answers with OpenAI, then
-syncs the structured data to a Notion database.
+appends the structured data to `output/questions-reponses.json`.
 
 ## Requirements
 
 - Python 3.10 or newer
 - The optional `local` dependency and `ffmpeg` available in your `PATH` when using local Whisper
-- A Notion integration token and database
 - An OpenAI API key
 
 ## Setup
@@ -61,24 +60,21 @@ python -m pip install -e ".[local]"
 Secrets must be provided through environment variables and must not be added to
 `config/config.json`:
 
-- `NOTION_TOKEN`: Notion integration token
 - `OPENAI_API_KEY`: OpenAI API key used for extraction and, when selected, transcription
 
-For local development, copy `.env.example` to `.env`, then replace both placeholders.
+For local development, copy `.env.example` to `.env`, then replace the placeholder.
 The application automatically reads `.env` from the current working directory.
 
 Values already defined in the process environment take priority over `.env`. For
 example, they can be set for the current PowerShell session:
 
 ```powershell
-$env:NOTION_TOKEN = "your-notion-token"
 $env:OPENAI_API_KEY = "your-openai-api-key"
 ```
 
 On macOS or Linux:
 
 ```bash
-export NOTION_TOKEN="your-notion-token"
 export OPENAI_API_KEY="your-openai-api-key"
 ```
 
@@ -88,19 +84,17 @@ ignored by Git.
 
 ## Configuration
 
-Runtime settings live in `config/config.json`. The code should not be changed to point to another Notion schema, output directory, model, or RSS feed.
+Runtime settings live in `config/config.json`. The code should not be changed to point to another output directory, model, or RSS feed.
 
 Important keys:
 
 - `rss_url`: show RSS feed URL
-- `notion_data_source_id`: target Notion data source ID
 - `transcription_provider`: `openai` by default, or `local` for local Whisper
 - `whisper_model`: local Whisper model name, such as `base`, `small`, or `medium`
 - `openai_transcription_model`: OpenAI speech-to-text model (default: `gpt-4o-transcribe`)
 - `openai_model`: OpenAI model used for structured extraction
 - `question_types`: allowed question type labels
-- `paths`: log and temporary output directories
-- `notion_properties`: target Notion property names
+- `paths`: log and output directories
 
 To transcribe directly with the OpenAI API, set:
 
@@ -110,6 +104,32 @@ To transcribe directly with the OpenAI API, set:
   "openai_transcription_model": "gpt-4o-transcribe"
 }
 ```
+
+## Output
+
+Extracted questions are stored in `output/questions-reponses.json`, grouped by
+episode:
+
+```json
+{
+  "episodes": [
+    {
+      "date": "2026-07-25",
+      "title": "Episode title",
+      "questions": [
+        {
+          "question": "Question?",
+          "answer": "Answer.",
+          "type": "Bleu"
+        }
+      ]
+    }
+  ]
+}
+```
+
+If the latest RSS episode's publication date is already present in the file, the run
+skips it without downloading or transcribing the audio.
 
 ## Run
 
@@ -140,15 +160,15 @@ mille-euros-transcript --config path\to\config.json
 ## Docker
 
 The container is designed as a one-shot task: it starts the workflow, returns the
-application exit code, and stops. Logs, temporary output, configuration, secrets,
-and the optional Whisper model cache stay on the host through bind mounts.
+application exit code, and stops. Logs, output, configuration, secrets, and the
+optional Whisper model cache stay on the host through bind mounts.
 
 Prepare the host files and directories:
 
 ```bash
 cp config/config.sample.json config/config.json
 cp .env.example .env
-mkdir -p logs out .docker-cache
+mkdir -p logs output .docker-cache
 ```
 
 Fill `config/config.json` and `.env`, then set `DOCKER_UID` and `DOCKER_GID` in
@@ -174,22 +194,6 @@ Rebuild the image whenever dependencies or application source files change:
 docker compose build --pull task
 ```
 
-### Host cron
-
-Build the image once before enabling cron. The following crontab entry runs at
-07:00 from Monday through Friday. It uses only absolute executable and project
-paths, disables TTY allocation, removes the stopped container, and prevents
-overlapping runs with a non-blocking `flock` lock:
-
-```cron
-0 7 * * 1-5 /usr/bin/flock -n /opt/mille-euros-transcript/.cron.lock /usr/bin/docker compose --project-directory /opt/mille-euros-transcript --file /opt/mille-euros-transcript/compose.yaml run --rm -T task >> /opt/mille-euros-transcript/logs/cron.log 2>&1
-```
-
-Replace `/opt/mille-euros-transcript` with the absolute path to the checkout and
-confirm the executable locations with `command -v docker` and
-`command -v flock`. The cron account must be allowed to use Docker and must own
-the mounted directories and lock file location.
-
 ## Project Structure
 
 ```text
@@ -201,7 +205,7 @@ src/mille_euros_transcript/     Application package
   extraction.py                 OpenAI structured extraction
   logging_config.py             Logging setup
   main.py                       CLI entry point
-  notion.py                     Notion read/write operations
+  output.py                     JSON output read/write operations
   rss.py                        RSS parsing helpers
   workflow.py                   Application orchestration
 ```

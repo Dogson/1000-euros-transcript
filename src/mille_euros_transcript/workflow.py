@@ -14,11 +14,10 @@ from .audio import (
 from .config import DEFAULT_CONFIG_PATH, load_config
 from .extraction import extract_questions_and_answers
 from .logging_config import configure_logging
-from .notion import (
-    create_notion_client,
-    get_entry_date,
-    get_latest_database_entry,
-    send_questions_to_notion,
+from .output import (
+    append_episode_to_output,
+    get_output_file_path,
+    has_episode_for_date,
 )
 from .rss import get_entry_audio_url, get_entry_published_at, get_latest_entry, load_feed
 
@@ -30,25 +29,15 @@ def run(config_path: Path = DEFAULT_CONFIG_PATH) -> None:
 
     logging.info("Configuration loaded from %s.", config_path)
 
-    notion_client = create_notion_client(config.notion_token)
     openai_client = OpenAI(api_key=config.openai_api_key)
-    latest_notion_entry = get_latest_database_entry(
-        notion_client,
-        config.notion_data_source_id,
-        config.notion_properties,
-    )
-    latest_notion_date = (
-        get_entry_date(latest_notion_entry, config.notion_properties)
-        if latest_notion_entry is not None
-        else None
-    )
+    output_path = get_output_file_path(config.paths.output_dir)
 
     logging.info("Loading RSS feed from %s.", config.rss_url)
     latest_rss_entry = get_latest_entry(load_feed(config.rss_url))
     feed_published_at = get_entry_published_at(latest_rss_entry)
 
-    if latest_notion_date == feed_published_at.date():
-        logging.info("Latest RSS entry is already present in Notion.")
+    if has_episode_for_date(output_path, feed_published_at.date()):
+        logging.info("Latest RSS episode is already present in the output file.")
         return
 
     audio_url = get_entry_audio_url(latest_rss_entry)
@@ -87,14 +76,16 @@ def run(config_path: Path = DEFAULT_CONFIG_PATH) -> None:
             openai_client,
         )
 
-        logging.info("Sending extracted questions to Notion.")
-        send_questions_to_notion(
-            notion_client,
-            config.notion_data_source_id,
-            extracted_data,
+        append_episode_to_output(
+            output_path,
             str(latest_rss_entry.title),
             feed_published_at,
-            config.notion_properties,
+            extracted_data["questions"],
+        )
+        logging.info(
+            "Wrote %s questions to %s.",
+            len(extracted_data["questions"]),
+            output_path,
         )
     finally:
         if audio_path.exists():

@@ -1,0 +1,140 @@
+from __future__ import annotations
+
+import datetime as dt
+import json
+from pathlib import Path
+
+import pytest
+
+import mille_euros_transcript.output as output_module
+from mille_euros_transcript.output import (
+    append_episode_to_output,
+    get_output_file_path,
+    has_episode_for_date,
+    load_output_data,
+    write_output_data,
+)
+
+
+PUBLISHED_AT = dt.datetime(2026, 7, 25, 12, 45, tzinfo=dt.timezone.utc)
+
+
+def test_get_output_file_path_uses_questions_reponses_file_name(tmp_path):
+    assert get_output_file_path(tmp_path) == tmp_path / "questions-reponses.json"
+
+
+def test_load_output_data_defaults_to_empty_episodes(tmp_path):
+    assert load_output_data(tmp_path / "questions-reponses.json") == {"episodes": []}
+
+
+def test_append_episode_to_output_creates_file(tmp_path):
+    output_path = tmp_path / "output" / "questions-reponses.json"
+
+    append_episode_to_output(
+        output_path,
+        "Episode title",
+        PUBLISHED_AT,
+        [{"question": "Question ?", "answer": "Réponse.", "type": "Repêchage"}],
+    )
+
+    content = output_path.read_text(encoding="utf-8")
+
+    assert content.endswith("\n")
+    assert "Repêchage" in content
+    assert json.loads(content) == {
+        "episodes": [
+            {
+                "date": "2026-07-25",
+                "title": "Episode title",
+                "questions": [
+                    {
+                        "question": "Question ?",
+                        "answer": "Réponse.",
+                        "type": "Repêchage",
+                    }
+                ],
+            }
+        ]
+    }
+
+
+def test_append_episode_to_output_preserves_existing_episodes(tmp_path):
+    output_path = tmp_path / "questions-reponses.json"
+
+    append_episode_to_output(
+        output_path,
+        "First episode",
+        dt.datetime(2026, 7, 24, tzinfo=dt.timezone.utc),
+        [{"question": "First?", "answer": "First.", "type": "Bleu"}],
+    )
+    append_episode_to_output(
+        output_path,
+        "Second episode",
+        PUBLISHED_AT,
+        [{"question": "Second?", "answer": "Second.", "type": "Rouge"}],
+    )
+
+    episodes = load_output_data(output_path)["episodes"]
+
+    assert [episode["title"] for episode in episodes] == [
+        "First episode",
+        "Second episode",
+    ]
+    assert [episode["date"] for episode in episodes] == ["2026-07-24", "2026-07-25"]
+
+
+def test_has_episode_for_date_detects_existing_date(tmp_path):
+    output_path = tmp_path / "questions-reponses.json"
+    append_episode_to_output(output_path, "Episode title", PUBLISHED_AT, [])
+
+    assert has_episode_for_date(output_path, dt.date(2026, 7, 25))
+    assert not has_episode_for_date(output_path, dt.date(2026, 7, 26))
+
+
+def test_has_episode_for_date_returns_false_when_file_is_missing(tmp_path):
+    assert not has_episode_for_date(
+        tmp_path / "questions-reponses.json",
+        dt.date(2026, 7, 25),
+    )
+
+
+def test_load_output_data_rejects_invalid_json(tmp_path):
+    output_path = tmp_path / "questions-reponses.json"
+    output_path.write_text("{not json", encoding="utf-8")
+
+    with pytest.raises(ValueError, match="Invalid JSON"):
+        load_output_data(output_path)
+
+
+@pytest.mark.parametrize("content", ["[]", '{"episodes": {}}', '{"other": []}'])
+def test_load_output_data_rejects_invalid_structure(tmp_path, content):
+    output_path = tmp_path / "questions-reponses.json"
+    output_path.write_text(content, encoding="utf-8")
+
+    with pytest.raises(ValueError, match="episodes"):
+        load_output_data(output_path)
+
+
+def test_failed_write_preserves_existing_output_file(tmp_path, monkeypatch):
+    output_path = tmp_path / "questions-reponses.json"
+    write_output_data(
+        output_path,
+        {"episodes": [{"date": "2026-07-24", "title": "Old", "questions": []}]},
+    )
+    original_content = output_path.read_text(encoding="utf-8")
+
+    def fail_dump(*args, **kwargs):
+        raise RuntimeError("Disk full")
+
+    monkeypatch.setattr(output_module.json, "dump", fail_dump)
+
+    with pytest.raises(RuntimeError, match="Disk full"):
+        append_episode_to_output(
+            output_path,
+            "Episode title",
+            PUBLISHED_AT,
+            [{"question": "Question ?", "answer": "Réponse.", "type": "Bleu"}],
+        )
+
+    assert output_path.read_text(encoding="utf-8") == original_content
+    assert list(tmp_path.iterdir()) == [output_path]

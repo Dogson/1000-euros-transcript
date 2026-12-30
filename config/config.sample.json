@@ -1,6 +1,5 @@
 {
   "rss_url": "https://radiofrance-podcast.net/podcast09/rss_10206.xml",
-  "notion_data_source_id": "NOTION_DATA_SOURCE_ID_HERE",
   "transcription_provider": "openai",
   "whisper_model": "base",
   "openai_transcription_model": "gpt-4o-transcribe",
@@ -16,14 +15,6 @@
   ],
   "paths": {
     "log_dir": "logs",
-    "output_dir": "out"
-  },
-  "notion_properties": {
-    "location": "Lieu",
-    "date": "Date",
-    "question": "Question",
-    "answer": "Réponse",
-    "question_type": "Type",
-    "already_asked": "Déjà posée"
+    "output_dir": "output"
   }
 }

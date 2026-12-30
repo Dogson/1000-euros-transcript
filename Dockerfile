@@ -13,7 +13,7 @@ COPY src ./src
 
 RUN python -m pip install .
 
-RUN mkdir -p /app/config /app/logs /app/out /cache
+RUN mkdir -p /app/config /app/logs /app/output /cache
 
 ENTRYPOINT ["mille-euros-transcript"]
 CMD ["--config", "/app/config/config.json"]

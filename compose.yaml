@@ -21,8 +21,8 @@ x-task: &task
       source: ./logs
       target: /app/logs
     - type: bind
-      source: ./out
-      target: /app/out
+      source: ./output
+      target: /app/output
     - type: bind
       source: ./.docker-cache
       target: /cache

@@ -5,13 +5,12 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "mille-euros-transcript"
 version = "0.1.0"
-description = "Fetches, transcribes, extracts, and syncs Le Jeu des 1000 euros questions to Notion."
+description = "Fetches, transcribes, and extracts Le Jeu des 1000 euros questions into a JSON file."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "GPL-3.0-only" }
 dependencies = [
     "feedparser>=6.0.0",
-    "notion-client>=2.7.0",
     "openai>=2.38.0",
     "python-dotenv>=1.0.0",
     "requests>=2.31.0",

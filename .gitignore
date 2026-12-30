@@ -1,4 +1,3 @@
-out/
 logs/
 .docker-cache/
 config/config.json

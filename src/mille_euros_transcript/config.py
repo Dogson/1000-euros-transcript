@@ -14,10 +14,8 @@ DEFAULT_CONFIG_PATH = Path("config/config.json")
 DEFAULT_ENV_PATH = Path(".env")
 PLACEHOLDER_SUFFIX = "_HERE"
 TRANSCRIPTION_PROVIDERS = {"local", "openai"}
-REQUIRED_SECRET_NAMES = ("NOTION_TOKEN", "OPENAI_API_KEY")
+REQUIRED_SECRET_NAMES = ("OPENAI_API_KEY",)
 FORBIDDEN_CONFIG_SECRET_KEYS = {
-    "notion_key",
-    "notion_token",
     "openai_api_key",
 }
 
@@ -25,25 +23,13 @@ FORBIDDEN_CONFIG_SECRET_KEYS = {
 @dataclass(frozen=True)
 class RuntimePaths:
     log_dir: Path = Path("logs")
-    output_dir: Path = Path("out")
-
-
-@dataclass(frozen=True)
-class NotionProperties:
-    location: str = "Lieu"
-    date: str = "Date"
-    question: str = "Question"
-    answer: str = "Réponse"
-    question_type: str = "Type"
-    already_asked: str = "Déjà posée"
+    output_dir: Path = Path("output")
 
 
 @dataclass(frozen=True)
 class AppConfig:
     rss_url: str
-    notion_token: str = field(repr=False)
     openai_api_key: str = field(repr=False)
-    notion_data_source_id: str
     transcription_provider: str
     whisper_model: str
     openai_transcription_model: str
@@ -51,7 +37,6 @@ class AppConfig:
     request_timeout_seconds: int
     question_types: list[str]
     paths: RuntimePaths
-    notion_properties: NotionProperties
 
 
 def load_config(
@@ -82,9 +67,7 @@ def load_config(
 
     config = AppConfig(
         rss_url=_required_string(raw_config, "rss_url"),
-        notion_token=secrets["NOTION_TOKEN"],
         openai_api_key=secrets["OPENAI_API_KEY"],
-        notion_data_source_id=_notion_data_source_id(raw_config),
         transcription_provider=_transcription_provider(raw_config),
         whisper_model=_optional_string(raw_config, "whisper_model", "base"),
         openai_transcription_model=_optional_string(
@@ -96,7 +79,6 @@ def load_config(
         request_timeout_seconds=request_timeout_seconds,
         question_types=_load_question_types(raw_config),
         paths=_load_runtime_paths(raw_config.get("paths", {})),
-        notion_properties=_load_notion_properties(raw_config.get("notion_properties", {})),
     )
 
     return config
@@ -121,7 +103,7 @@ def _reject_config_secrets(raw_config: dict[str, Any]) -> None:
         formatted_keys = ", ".join(forbidden_keys)
         raise ValueError(
             f"Secrets must not be stored in the configuration file: {formatted_keys}. "
-            "Use NOTION_TOKEN and OPENAI_API_KEY environment variables instead."
+            "Use the OPENAI_API_KEY environment variable instead."
         )
 
 
@@ -147,22 +129,6 @@ def _load_runtime_paths(raw_paths: dict[str, Any]) -> RuntimePaths:
     return RuntimePaths(
         log_dir=Path(raw_paths.get("log_dir", RuntimePaths.log_dir)),
         output_dir=Path(raw_paths.get("output_dir", RuntimePaths.output_dir)),
-    )
-
-
-def _load_notion_properties(raw_properties: dict[str, Any]) -> NotionProperties:
-    if not isinstance(raw_properties, dict):
-        raise ValueError("Configuration value notion_properties must be an object.")
-
-    defaults = NotionProperties()
-
-    return NotionProperties(
-        location=str(raw_properties.get("location", defaults.location)),
-        date=str(raw_properties.get("date", defaults.date)),
-        question=str(raw_properties.get("question", defaults.question)),
-        answer=str(raw_properties.get("answer", defaults.answer)),
-        question_type=str(raw_properties.get("question_type", defaults.question_type)),
-        already_asked=str(raw_properties.get("already_asked", defaults.already_asked)),
     )
 
 
@@ -193,18 +159,6 @@ def _transcription_provider(raw_config: dict[str, Any]) -> str:
         )
 
     return provider
-
-
-def _notion_data_source_id(raw_config: dict[str, Any]) -> str:
-    value = raw_config.get("notion_data_source_id")
-
-    if isinstance(value, str) and value.strip():
-        if value.endswith(PLACEHOLDER_SUFFIX):
-            raise ValueError("Configuration value still uses a placeholder: notion_data_source_id")
-
-        return value.strip()
-
-    return _required_string(raw_config, "database_id")
 
 
 def _optional_string(raw_config: dict[str, Any], key: str, default: str) -> str:
