@@ -3,15 +3,70 @@ from __future__ import annotations
 import datetime as dt
 import json
 import os
+import re
 import tempfile
+import unicodedata
 from pathlib import Path
 from typing import Any
 
 OUTPUT_FILE_NAME = "questions-reponses.json"
+DEFAULT_SPECIAL_OUTPUT_FILE_NAME = "questions-reponses-special-jeunes.json"
+DEFAULT_SPECIAL_TITLE_KEYWORD = "jeunes"
 
 
 def get_output_file_path(output_dir: Path) -> Path:
     return output_dir / OUTPUT_FILE_NAME
+
+
+def get_special_output_file_path(
+    output_dir: Path,
+    file_name: str = DEFAULT_SPECIAL_OUTPUT_FILE_NAME,
+) -> Path:
+    return output_dir / file_name
+
+
+def _normalize_for_matching(value: str) -> str:
+    decomposed = unicodedata.normalize("NFKD", value.casefold())
+    without_diacritics = "".join(
+        character for character in decomposed if not unicodedata.combining(character)
+    )
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", without_diacritics).split())
+
+
+def is_special_episode(
+    title: str,
+    keyword: str = DEFAULT_SPECIAL_TITLE_KEYWORD,
+) -> bool:
+    normalized_keyword = _normalize_for_matching(keyword)
+    normalized_title = _normalize_for_matching(title)
+
+    if not normalized_keyword or not normalized_title:
+        return False
+
+    forms = {normalized_keyword}
+    if normalized_keyword.endswith("s") and len(normalized_keyword) > 1:
+        forms.add(normalized_keyword[:-1])
+    else:
+        forms.add(normalized_keyword + "s")
+
+    ordered_forms = sorted(forms, key=len, reverse=True)
+    pattern = re.compile(
+        r"(?<!\w)(?:" + "|".join(re.escape(form) for form in ordered_forms) + r")(?!\w)"
+    )
+    return pattern.search(normalized_title) is not None
+
+
+def get_output_file_path_for_title(
+    output_dir: Path,
+    title: str,
+    *,
+    special_title_keyword: str = DEFAULT_SPECIAL_TITLE_KEYWORD,
+    special_output_file_name: str = DEFAULT_SPECIAL_OUTPUT_FILE_NAME,
+) -> Path:
+    if is_special_episode(title, special_title_keyword):
+        return get_special_output_file_path(output_dir, special_output_file_name)
+
+    return get_output_file_path(output_dir)
 
 
 def load_output_data(output_path: Path) -> dict[str, Any]:
@@ -48,23 +103,26 @@ def has_episode_for_source_id(output_path: Path, source_id: str) -> bool:
     )
 
 
-def get_processed_episode_keys(output_path: Path) -> tuple[set[str], set[str]]:
+def get_processed_episode_keys(
+    *output_paths: Path,
+) -> tuple[set[str], set[str]]:
     """Return processed source IDs and dates of legacy entries without one."""
     source_ids: set[str] = set()
     legacy_dates: set[str] = set()
 
-    for episode in load_output_data(output_path)["episodes"]:
-        if not isinstance(episode, dict):
-            continue
+    for output_path in output_paths:
+        for episode in load_output_data(output_path)["episodes"]:
+            if not isinstance(episode, dict):
+                continue
 
-        source_id = episode.get("source_id")
-        if isinstance(source_id, str) and source_id:
-            source_ids.add(source_id)
-            continue
+            source_id = episode.get("source_id")
+            if isinstance(source_id, str) and source_id:
+                source_ids.add(source_id)
+                continue
 
-        date_value = episode.get("date")
-        if isinstance(date_value, str) and date_value:
-            legacy_dates.add(date_value)
+            date_value = episode.get("date")
+            if isinstance(date_value, str) and date_value:
+                legacy_dates.add(date_value)
 
     return source_ids, legacy_dates
 

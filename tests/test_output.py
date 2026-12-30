@@ -10,9 +10,12 @@ import mille_euros_transcript.output as output_module
 from mille_euros_transcript.output import (
     append_episode_to_output,
     get_output_file_path,
+    get_output_file_path_for_title,
     get_processed_episode_keys,
+    get_special_output_file_path,
     has_episode_for_date,
     has_episode_for_source_id,
+    is_special_episode,
     load_output_data,
     write_output_data,
 )
@@ -23,6 +26,69 @@ PUBLISHED_AT = dt.datetime(2026, 7, 25, 12, 45, tzinfo=dt.timezone.utc)
 
 def test_get_output_file_path_uses_questions_reponses_file_name(tmp_path):
     assert get_output_file_path(tmp_path) == tmp_path / "questions-reponses.json"
+
+
+def test_get_special_output_file_path_uses_configured_file_name(tmp_path):
+    assert get_special_output_file_path(tmp_path) == (
+        tmp_path / "questions-reponses-special-jeunes.json"
+    )
+    assert get_special_output_file_path(tmp_path, "custom.json") == (
+        tmp_path / "custom.json"
+    )
+
+
+@pytest.mark.parametrize(
+    "title",
+    [
+        "à Monteux | spécial jeunes",
+        "Spécial JEUNES",
+        "Emission spéciale Jeunes",
+        '"jeune',
+        'spécial "jeunes"',
+        "Le jeu des 1000 euros spécial jeune",
+    ],
+)
+def test_is_special_episode_matches_case_accents_quotes_and_plural(title):
+    assert is_special_episode(title, "jeunes")
+
+
+@pytest.mark.parametrize(
+    "title",
+    [
+        "Episode location",
+        "Spécial jeunesse",
+        "",
+    ],
+)
+def test_is_special_episode_ignores_other_titles(title):
+    assert not is_special_episode(title, "jeunes")
+
+
+def test_is_special_episode_matches_configured_keyword_without_accents():
+    assert is_special_episode("Emission SPECIAL", "spécial")
+
+
+def test_get_output_file_path_for_title_routes_to_matching_file(tmp_path):
+    assert get_output_file_path_for_title(
+        tmp_path,
+        "à Monteux | spécial jeunes",
+    ) == tmp_path / "questions-reponses-special-jeunes.json"
+    assert get_output_file_path_for_title(
+        tmp_path,
+        "Episode location",
+    ) == tmp_path / "questions-reponses.json"
+    assert get_output_file_path_for_title(
+        tmp_path,
+        "à Monteux | spécial jeunes",
+        special_title_keyword="ados",
+        special_output_file_name="custom.json",
+    ) == tmp_path / "questions-reponses.json"
+    assert get_output_file_path_for_title(
+        tmp_path,
+        "Emission pour ADOS",
+        special_title_keyword="ados",
+        special_output_file_name="custom.json",
+    ) == tmp_path / "custom.json"
 
 
 def test_load_output_data_defaults_to_empty_episodes(tmp_path):
@@ -163,6 +229,47 @@ def test_get_processed_episode_keys_separates_source_ids_and_legacy_dates(tmp_pa
 
 def test_get_processed_episode_keys_returns_empty_sets_when_file_is_missing(tmp_path):
     assert get_processed_episode_keys(tmp_path / "missing.json") == (set(), set())
+
+
+def test_get_processed_episode_keys_combines_multiple_output_files(tmp_path):
+    generic_path = tmp_path / "questions-reponses.json"
+    special_path = tmp_path / "questions-reponses-special-jeunes.json"
+    write_output_data(
+        generic_path,
+        {
+            "episodes": [
+                {
+                    "date": "2026-07-25",
+                    "source_id": "generic-uuid",
+                    "title": "Generic",
+                    "questions": [],
+                }
+            ]
+        },
+    )
+    write_output_data(
+        special_path,
+        {
+            "episodes": [
+                {
+                    "date": "2026-07-24",
+                    "source_id": "special-uuid",
+                    "title": "Spécial jeunes",
+                    "questions": [],
+                },
+                {
+                    "date": "2026-07-23",
+                    "title": "Legacy special",
+                    "questions": [],
+                },
+            ]
+        },
+    )
+
+    source_ids, legacy_dates = get_processed_episode_keys(generic_path, special_path)
+
+    assert source_ids == {"generic-uuid", "special-uuid"}
+    assert legacy_dates == {"2026-07-23"}
 
 
 def test_load_output_data_rejects_invalid_json(tmp_path):

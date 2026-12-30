@@ -26,7 +26,9 @@ from .openapi import PARIS_TIMEZONE, CatalogEpisode, RadioFranceOpenApiClient
 from .output import (
     append_episode_to_output,
     get_output_file_path,
+    get_output_file_path_for_title,
     get_processed_episode_keys,
+    get_special_output_file_path,
 )
 from .quota import (
     OpenApiQuotaGuard,
@@ -47,10 +49,11 @@ def run(config_path: Path = DEFAULT_CONFIG_PATH) -> int:
 
     logging.info("Configuration loaded from %s.", config_path)
 
-    output_path = get_output_file_path(config.paths.output_dir)
     quota = _build_quota_guard(config)
     api_client = _build_api_client(config, quota)
-    processed_source_ids, legacy_dates = get_processed_episode_keys(output_path)
+    processed_source_ids, legacy_dates = get_processed_episode_keys(
+        *_get_output_paths(config)
+    )
 
     _log_quota_status(quota, "Before daily run")
     logging.info(
@@ -82,7 +85,7 @@ def run(config_path: Path = DEFAULT_CONFIG_PATH) -> int:
         return 0
 
     try:
-        _process_episode(latest_episode, config, output_path)
+        _process_episode(latest_episode, config, config.paths.output_dir)
     except EpisodeUnavailableError as exc:
         logging.warning("%s", exc)
         return 0
@@ -111,10 +114,11 @@ def backfill(
 
     logging.info("Configuration loaded from %s.", config_path)
 
-    output_path = get_output_file_path(config.paths.output_dir)
     quota = _build_quota_guard(config)
     api_client = _build_api_client(config, quota)
-    processed_source_ids, legacy_dates = get_processed_episode_keys(output_path)
+    processed_source_ids, legacy_dates = get_processed_episode_keys(
+        *_get_output_paths(config)
+    )
 
     _log_quota_status(quota, "Before backfill")
     logging.info(
@@ -158,7 +162,7 @@ def backfill(
             processed_count += 1
         else:
             try:
-                _process_episode(episode, config, output_path)
+                _process_episode(episode, config, config.paths.output_dir)
             except EpisodeUnavailableError as exc:
                 logging.warning("Skipping episode %s: %s", episode.source_id, exc)
                 continue
@@ -221,10 +225,20 @@ def _is_episode_processed(
     return episode.published_date.isoformat() in legacy_dates
 
 
+def _get_output_paths(config: AppConfig) -> tuple[Path, Path]:
+    return (
+        get_output_file_path(config.paths.output_dir),
+        get_special_output_file_path(
+            config.paths.output_dir,
+            config.special_episodes.output_file,
+        ),
+    )
+
+
 def _process_episode(
     episode: CatalogEpisode,
     config: AppConfig,
-    output_path: Path,
+    output_dir: Path,
 ) -> None:
     logging.info(
         "Processing episode %s (%s | %s).",
@@ -269,6 +283,12 @@ def _process_episode(
 
     questions = _extract_questions(transcription, config)
     published_at_paris = episode.published_at.astimezone(PARIS_TIMEZONE)
+    output_path = get_output_file_path_for_title(
+        output_dir,
+        episode.title,
+        special_title_keyword=config.special_episodes.title_keyword,
+        special_output_file_name=config.special_episodes.output_file,
+    )
 
     append_episode_to_output(
         output_path,

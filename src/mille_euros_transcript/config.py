@@ -9,6 +9,11 @@ from typing import Any
 
 from dotenv import dotenv_values
 
+from .output import (
+    DEFAULT_SPECIAL_OUTPUT_FILE_NAME,
+    DEFAULT_SPECIAL_TITLE_KEYWORD,
+    OUTPUT_FILE_NAME,
+)
 from .quota import DEFAULT_CALL_BUDGET, MAX_CALL_BUDGET
 
 
@@ -51,6 +56,12 @@ class LocalTranscriptionConfig:
 
 
 @dataclass(frozen=True)
+class SpecialEpisodesConfig:
+    title_keyword: str = DEFAULT_SPECIAL_TITLE_KEYWORD
+    output_file: str = DEFAULT_SPECIAL_OUTPUT_FILE_NAME
+
+
+@dataclass(frozen=True)
 class QuotaSettings:
     output_dir: Path
     call_budget: int
@@ -75,6 +86,9 @@ class AppConfig:
     radiofrance_api_key: str | None = field(default=None, repr=False)
     openapi_page_size: int = DEFAULT_OPENAPI_PAGE_SIZE
     openapi_call_budget: int = DEFAULT_CALL_BUDGET
+    special_episodes: SpecialEpisodesConfig = field(
+        default_factory=SpecialEpisodesConfig
+    )
 
 
 def load_config(
@@ -137,6 +151,7 @@ def load_config(
             DEFAULT_OPENAPI_PAGE_SIZE,
         ),
         openapi_call_budget=_openapi_call_budget(raw_config),
+        special_episodes=_load_special_episodes(raw_config),
     )
 
     return config
@@ -206,6 +221,49 @@ def _load_runtime_paths(raw_paths: dict[str, Any]) -> RuntimePaths:
     return RuntimePaths(
         log_dir=Path(raw_paths.get("log_dir", RuntimePaths.log_dir)),
         output_dir=Path(raw_paths.get("output_dir", RuntimePaths.output_dir)),
+    )
+
+
+def _load_special_episodes(raw_config: dict[str, Any]) -> SpecialEpisodesConfig:
+    raw_section = raw_config.get("special_episodes", {})
+    if raw_section is None:
+        raw_section = {}
+
+    if not isinstance(raw_section, dict):
+        raise ValueError("Configuration value special_episodes must be an object.")
+
+    title_keyword = _special_episode_string(
+        raw_section,
+        "title_keyword",
+        DEFAULT_SPECIAL_TITLE_KEYWORD,
+    )
+    output_file = _special_episode_string(
+        raw_section,
+        "output_file",
+        DEFAULT_SPECIAL_OUTPUT_FILE_NAME,
+    )
+    output_path = Path(output_file)
+
+    if (
+        output_path.name != output_file
+        or "/" in output_file
+        or "\\" in output_file
+        or output_file in {".", ".."}
+    ):
+        raise ValueError(
+            "Configuration value special_episodes.output_file must be a file name "
+            "without directory components."
+        )
+
+    if output_file == OUTPUT_FILE_NAME:
+        raise ValueError(
+            "Configuration value special_episodes.output_file must differ from "
+            f"{OUTPUT_FILE_NAME}."
+        )
+
+    return SpecialEpisodesConfig(
+        title_keyword=title_keyword,
+        output_file=output_file,
     )
 
 
@@ -331,6 +389,26 @@ def _load_local_transcription(raw_config: dict[str, Any]) -> LocalTranscriptionC
         primary_transcript_style=primary_style,
         fallback_transcript_style=fallback_style,
     )
+
+
+def _special_episode_string(
+    section: dict[str, Any],
+    key: str,
+    default: str,
+) -> str:
+    value = section.get(key, default)
+
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(
+            f"Configuration value special_episodes.{key} must be a non-empty string."
+        )
+
+    if value.endswith(PLACEHOLDER_SUFFIX):
+        raise ValueError(
+            f"Configuration value still uses a placeholder: special_episodes.{key}"
+        )
+
+    return value.strip()
 
 
 def _section_string(section: dict[str, Any], key: str, default: str) -> str:

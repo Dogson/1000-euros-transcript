@@ -6,7 +6,9 @@ The project reads the show catalog from the Radio France Open API (GraphQL),
 prefers the transcript published by Radio France for each episode, and falls back
 to downloading the audio and transcribing it with the OpenAI API, local Whisper,
 or local transcribe.cpp. Questions and answers are extracted with the OpenCode Go
-API and appended to `output/questions-reponses.json`.
+API and appended to `output/questions-reponses.json`; episodes whose title matches
+the configured special-episode keyword are written to a dedicated file instead
+(`output/questions-reponses-special-jeunes.json` by default).
 
 It supports:
 
@@ -131,6 +133,12 @@ Important keys:
 - `request_timeout_seconds`: timeout for Open API and audio download requests
 - `extraction_timeout_seconds`: timeout for the extraction request (default: `300`)
 - `question_types`: allowed question type labels
+- `special_episodes`: routing of special episodes to a separate output file:
+  - `title_keyword`: keyword searched in episode titles (default and sample:
+    `jeunes`); matching ignores case and accents, treats quotes and punctuation as
+    separators, and accepts singular and plural forms
+  - `output_file`: dedicated output file name in the output directory (default and
+    sample: `questions-reponses-special-jeunes.json`)
 - `paths`: log and output directories
 
 Question extraction calls the OpenCode Go API at
@@ -212,8 +220,9 @@ temporary audio file. Older diffusions returned by the Open API often have no
 `podcastEpisode` audio URL; they are processed from the Radio France transcript
 when available and skipped with a warning otherwise.
 
-Extracted questions are stored in `output/questions-reponses.json`, grouped by
-episode:
+Extracted questions are stored in `output/questions-reponses.json` (or
+`output/questions-reponses-special-jeunes.json` for episodes whose title matches
+`special_episodes.title_keyword`), grouped by episode:
 
 ```json
 {
@@ -235,10 +244,13 @@ episode:
 ```
 
 `source_id` is the AOD UUID of the episode (the GraphQL `id` without its numeric
-suffix). Episodes are skipped when their `source_id` is already present. Entries
-written before `source_id` existed are matched by `date` as a legacy fallback.
-Episodes exported by the `batch` command currently use that legacy shape without
-`source_id`; later Open API runs treat them as legacy entries.
+suffix). Episodes are skipped when their `source_id` is already present in either
+output file. Entries written before `source_id` existed are matched by `date` as a
+legacy fallback. Special episodes are written only to the dedicated file and are
+not added to the generic `questions-reponses.json`. Episodes exported by the
+`batch` command currently use that legacy shape without `source_id`; later Open
+API runs treat them as legacy entries. The `batch` export applies the same routing
+rule and places the dedicated file next to the generic export path.
 
 ## Run
 
@@ -377,7 +389,7 @@ src/mille_euros_transcript/     Application package
   main.py                       CLI entry point (daily run, backfill, batch, quota)
   models.py                     Local model download helper
   openapi.py                    Radio France Open API GraphQL client
-  output.py                     JSON output read/write operations
+  output.py                     JSON output read/write operations and episode routing
   quota.py                      Rolling 24-hour Open API call budget
   transcript_quality.py         Transcript quality checks
   transcripts.py                Radio France transcript lookup

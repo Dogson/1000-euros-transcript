@@ -37,6 +37,11 @@ def test_load_config_applies_defaults(tmp_path):
     assert config.openapi_page_size == 25
     assert config.openapi_call_budget == 900
     assert "Banco" in config.question_types
+    assert config.special_episodes.title_keyword == "jeunes"
+    assert (
+        config.special_episodes.output_file
+        == "questions-reponses-special-jeunes.json"
+    )
 
 
 def test_load_config_rejects_placeholders(tmp_path):
@@ -376,6 +381,61 @@ def test_load_config_rejects_invalid_local_transcription_settings(
                 "whisper_model": "base",
                 "opencode_model": "deepseek-v4.1-flash",
                 "local_transcription": section,
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(ValueError, match=message):
+        load_config(config_path, REQUIRED_ENV)
+
+
+def test_load_config_accepts_special_episodes_settings(tmp_path):
+    config_path = tmp_path / "config.json"
+    config_path.write_text(
+        json.dumps(
+            {
+                "radiofrance_show_url": "https://example.com/show",
+                "whisper_model": "base",
+                "opencode_model": "deepseek-v4.1-flash",
+                "special_episodes": {
+                    "title_keyword": "ados",
+                    "output_file": "questions-reponses-ados.json",
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    config = load_config(config_path, REQUIRED_ENV)
+
+    assert config.special_episodes.title_keyword == "ados"
+    assert config.special_episodes.output_file == "questions-reponses-ados.json"
+
+
+@pytest.mark.parametrize(
+    "section, message",
+    [
+        (["not", "an", "object"], "must be an object"),
+        ({"title_keyword": ""}, "special_episodes.title_keyword"),
+        ({"title_keyword": True}, "special_episodes.title_keyword"),
+        ({"title_keyword": "KEYWORD_HERE"}, "placeholder"),
+        ({"output_file": ""}, "special_episodes.output_file"),
+        ({"output_file": "nested/file.json"}, "without directory components"),
+        ({"output_file": "questions-reponses.json"}, "must differ"),
+    ],
+)
+def test_load_config_rejects_invalid_special_episodes_settings(
+    tmp_path, section, message
+):
+    config_path = tmp_path / "config.json"
+    config_path.write_text(
+        json.dumps(
+            {
+                "radiofrance_show_url": "https://example.com/show",
+                "whisper_model": "base",
+                "opencode_model": "deepseek-v4.1-flash",
+                "special_episodes": section,
             }
         ),
         encoding="utf-8",

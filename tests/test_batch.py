@@ -24,6 +24,7 @@ from mille_euros_transcript.config import (
     AppConfig,
     LocalTranscriptionConfig,
     RuntimePaths,
+    SpecialEpisodesConfig,
 )
 from mille_euros_transcript.local_asr import TranscriptionResult
 
@@ -37,7 +38,12 @@ FRENCH_B = (
 )
 
 
-def _make_config(tmp_path: Path, *, engine: str = "transcribe_cpp") -> AppConfig:
+def _make_config(
+    tmp_path: Path,
+    *,
+    engine: str = "transcribe_cpp",
+    special_episodes: SpecialEpisodesConfig | None = None,
+) -> AppConfig:
     return AppConfig(
         opencode_api_key="opencode-key",
         openai_api_key=None,
@@ -54,6 +60,7 @@ def _make_config(tmp_path: Path, *, engine: str = "transcribe_cpp") -> AppConfig
             primary_model=tmp_path / "primary.gguf",
             fallback_model=tmp_path / "fallback.gguf",
         ),
+        special_episodes=special_episodes or SpecialEpisodesConfig(),
     )
 
 
@@ -599,6 +606,113 @@ def test_run_batch_limit_processes_first_manifest_entries_only(tmp_path, monkeyp
     state = BatchState(state_path)
     assert state.get_episode("ep-a") is not None
     assert state.get_episode("ep-b") is None
+
+
+def test_run_batch_routes_special_episodes_using_config(tmp_path, monkeypatch):
+    config = _make_config(
+        tmp_path,
+        special_episodes=SpecialEpisodesConfig(
+            title_keyword="ados",
+            output_file="questions-reponses-ados.json",
+        ),
+    )
+    manifest = _write_manifest(
+        tmp_path,
+        [
+            {
+                "id": "ep-special",
+                "audio_url": "https://example.com/a.mp3",
+                "title": "Spécial ADOS",
+                "date": "2026-01-01",
+            }
+        ],
+    )
+    _install_fake_io(monkeypatch, {"https://example.com/a.mp3": FRENCH_A})
+    monkeypatch.setattr(batch, "_create_opencode_go_client", lambda cfg: object())
+    _install_fake_extraction(monkeypatch)
+    output_path = tmp_path / "output" / "questions-reponses.json"
+
+    summary = run_batch(
+        config,
+        manifest,
+        state_path=tmp_path / "state.sqlite3",
+        export_path=output_path,
+        max_attempts=2,
+    )
+
+    assert summary.extracted == 1
+    assert json.loads(output_path.read_text(encoding="utf-8")) == {"episodes": []}
+    special_path = tmp_path / "output" / "questions-reponses-ados.json"
+    data = json.loads(special_path.read_text(encoding="utf-8"))
+    assert [episode["title"] for episode in data["episodes"]] == ["Spécial ADOS"]
+
+
+def test_export_batch_output_routes_special_episodes_to_dedicated_file(tmp_path):
+    state = BatchState(tmp_path / "state.sqlite3")
+    state.import_episodes(
+        [
+            Episode(
+                "ep-special",
+                "https://example.com/special.mp3",
+                "à Monteux | spécial jeunes",
+                "2026-01-02",
+            ),
+            Episode(
+                "ep-normal",
+                "https://example.com/normal.mp3",
+                "Episode normal",
+                "2026-01-01",
+            ),
+        ]
+    )
+
+    for episode_id, question in [
+        ("ep-special", "Special question"),
+        ("ep-normal", "Normal question"),
+    ]:
+        state.begin_extraction(episode_id)
+        state.mark_extracted(
+            episode_id,
+            [{"question": question, "answer": "Answer", "type": "Bleu"}],
+        )
+
+    output_dir = tmp_path / "output"
+    output_dir.mkdir(parents=True)
+    generic_path = output_dir / "questions-reponses.json"
+    generic_path.write_text(
+        json.dumps(
+            {
+                "episodes": [
+                    {
+                        "date": "2025-12-31",
+                        "title": "Ancien spécial jeunes",
+                        "questions": [{"question": "Old", "answer": "O", "type": "Bleu"}],
+                    },
+                    {
+                        "date": "2025-12-30",
+                        "title": "Existing generic",
+                        "questions": [],
+                    },
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    exported = export_batch_output(state, generic_path)
+
+    assert exported == 2
+    generic_data = json.loads(generic_path.read_text(encoding="utf-8"))
+    special_path = output_dir / "questions-reponses-special-jeunes.json"
+    special_data = json.loads(special_path.read_text(encoding="utf-8"))
+    assert [episode["title"] for episode in generic_data["episodes"]] == [
+        "Existing generic",
+        "Episode normal",
+    ]
+    assert [episode["title"] for episode in special_data["episodes"]] == [
+        "Ancien spécial jeunes",
+        "à Monteux | spécial jeunes",
+    ]
 
 
 def test_export_batch_output_merges_with_existing_episodes(tmp_path):

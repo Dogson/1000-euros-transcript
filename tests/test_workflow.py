@@ -241,6 +241,77 @@ def test_run_uses_radio_france_transcript_and_writes_output(
     }
 
 
+def test_run_writes_special_episode_to_dedicated_output_file(tmp_path, monkeypatch):
+    config = _make_config(tmp_path)
+    _patch_common_dependencies(monkeypatch, config)
+    _install_fake_api(
+        monkeypatch,
+        [_make_episode(title="à Monteux | spécial jeunes")],
+    )
+
+    assert workflow.run(tmp_path / "config.json") == 1
+
+    generic_path = config.paths.output_dir / "questions-reponses.json"
+    special_path = (
+        config.paths.output_dir / "questions-reponses-special-jeunes.json"
+    )
+    assert not generic_path.exists()
+    assert json.loads(special_path.read_text(encoding="utf-8")) == {
+        "episodes": [
+            {
+                "date": "2026-07-25",
+                "source_id": SOURCE_ID,
+                "title": "à Monteux | spécial jeunes",
+                "questions": [
+                    {
+                        "question": "Question?",
+                        "answer": "Answer.",
+                        "type": "Bleu",
+                    }
+                ],
+            }
+        ]
+    }
+
+
+def test_run_skips_episode_already_present_in_special_output_file(
+    tmp_path, monkeypatch
+):
+    config = _make_config(tmp_path)
+    _patch_common_dependencies(monkeypatch, config)
+    _install_fake_api(
+        monkeypatch,
+        [_make_episode(title="à Monteux | spécial jeunes")],
+    )
+    special_path = (
+        config.paths.output_dir / "questions-reponses-special-jeunes.json"
+    )
+    config.paths.output_dir.mkdir(parents=True)
+    existing_content = json.dumps(
+        {
+            "episodes": [
+                {
+                    "date": "2026-07-25",
+                    "source_id": SOURCE_ID,
+                    "title": "à Monteux | spécial jeunes",
+                    "questions": [],
+                }
+            ]
+        }
+    )
+    special_path.write_text(existing_content, encoding="utf-8")
+    monkeypatch.setattr(
+        workflow,
+        "fetch_radiofrance_transcript",
+        lambda *args, **kwargs: pytest.fail("Transcript must not be fetched."),
+    )
+
+    assert workflow.run(tmp_path / "config.json") == 0
+
+    assert not (config.paths.output_dir / "questions-reponses.json").exists()
+    assert special_path.read_text(encoding="utf-8") == existing_content
+
+
 def test_run_skips_episode_already_present_by_source_id(tmp_path, monkeypatch):
     config = _make_config(tmp_path)
     _patch_common_dependencies(monkeypatch, config)
@@ -542,6 +613,66 @@ def test_backfill_processes_newest_first_until_limit_and_skips_processed(
     ]
     assert output["episodes"][1]["date"] == "2026-07-25"
     assert output["episodes"][2]["date"] == "2026-07-23"
+
+
+def test_backfill_routes_special_episodes_and_uses_both_output_files(
+    tmp_path, monkeypatch
+):
+    config = _make_config(tmp_path)
+    _patch_common_dependencies(monkeypatch, config)
+    episodes = [
+        _make_episode(
+            "id-old-special",
+            published_at=PUBLISHED_AT,
+            title="Ancien spécial jeunes",
+        ),
+        _make_episode(
+            "id-new-special",
+            published_at=PUBLISHED_AT - dt.timedelta(days=1),
+            title="Nouveau spécial jeunes",
+        ),
+        _make_episode(
+            "id-normal",
+            published_at=PUBLISHED_AT - dt.timedelta(days=2),
+            title="Episode normal",
+        ),
+    ]
+    _install_fake_api(monkeypatch, episodes)
+    config.paths.output_dir.mkdir(parents=True)
+    special_path = (
+        config.paths.output_dir / "questions-reponses-special-jeunes.json"
+    )
+    special_path.write_text(
+        json.dumps(
+            {
+                "episodes": [
+                    {
+                        "date": "2026-07-25",
+                        "source_id": "id-old-special",
+                        "title": "Ancien spécial jeunes",
+                        "questions": [],
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    assert workflow.backfill(tmp_path / "config.json", limit=5) == 2
+
+    generic_output = json.loads(
+        (config.paths.output_dir / "questions-reponses.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    special_output = json.loads(special_path.read_text(encoding="utf-8"))
+    assert [episode["source_id"] for episode in generic_output["episodes"]] == [
+        "id-normal"
+    ]
+    assert [episode["source_id"] for episode in special_output["episodes"]] == [
+        "id-old-special",
+        "id-new-special",
+    ]
 
 
 def test_backfill_applies_date_filters_and_stops_at_lower_bound(

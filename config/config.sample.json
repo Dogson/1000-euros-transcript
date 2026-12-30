@@ -25,6 +25,10 @@
     "Banco",
     "Super Banco"
   ],
+  "special_episodes": {
+    "title_keyword": "jeunes",
+    "output_file": "questions-reponses-special-jeunes.json"
+  },
   "paths": {
     "log_dir": "logs",
     "output_dir": "output"

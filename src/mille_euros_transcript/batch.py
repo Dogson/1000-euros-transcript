@@ -18,7 +18,13 @@ from typing import Any
 from .audio import download_audio_file, get_audio_file_suffix
 from .config import AppConfig
 from .local_asr import LocalTranscriber, TranscriptionResult, decode_audio_to_pcm
-from .output import load_output_data, write_output_data
+from .output import (
+    DEFAULT_SPECIAL_OUTPUT_FILE_NAME,
+    DEFAULT_SPECIAL_TITLE_KEYWORD,
+    is_special_episode,
+    load_output_data,
+    write_output_data,
+)
 
 STATUS_PENDING = "pending"
 STATUS_TRANSCRIBED = "transcribed"
@@ -531,7 +537,12 @@ def run_batch(
     failed_extractions = status_counts.get(STATUS_EXTRACT_FAILED, 0)
 
     if export_path is not None:
-        exported = export_batch_output(state, export_path)
+        exported = export_batch_output(
+            state,
+            export_path,
+            special_title_keyword=config.special_episodes.title_keyword,
+            special_output_file_name=config.special_episodes.output_file,
+        )
         logging.info("Exported %d extracted episodes to %s.", exported, export_path)
 
     summary = BatchSummary(
@@ -766,17 +777,37 @@ def _extract_episode(
     return True
 
 
-def export_batch_output(state: BatchState, output_path: Path) -> int:
-    output = Path(output_path)
-    existing = load_output_data(output) if output.exists() else {"episodes": []}
-    merged: dict[tuple[str, str], dict[str, Any]] = {}
+def export_batch_output(
+    state: BatchState,
+    output_path: Path,
+    *,
+    special_title_keyword: str = DEFAULT_SPECIAL_TITLE_KEYWORD,
+    special_output_file_name: str = DEFAULT_SPECIAL_OUTPUT_FILE_NAME,
+) -> int:
+    generic_output = Path(output_path)
+    special_output = generic_output.parent / special_output_file_name
 
-    for episode in existing.get("episodes", []):
-        if not isinstance(episode, dict):
+    def destination_for(title: str) -> Path:
+        if is_special_episode(title, special_title_keyword):
+            return special_output
+        return generic_output
+
+    merged_by_path: dict[Path, dict[tuple[str, str], dict[str, Any]]] = {
+        generic_output: {},
+        special_output: {},
+    }
+
+    for existing_path in (generic_output, special_output):
+        if not existing_path.exists():
             continue
 
-        key = (str(episode.get("date") or ""), str(episode.get("title") or ""))
-        merged[key] = episode
+        for episode in load_output_data(existing_path).get("episodes", []):
+            if not isinstance(episode, dict):
+                continue
+
+            title = str(episode.get("title") or "")
+            key = (str(episode.get("date") or ""), title)
+            merged_by_path[destination_for(title)][key] = episode
 
     rows = state.list_extracted()
 
@@ -784,20 +815,28 @@ def export_batch_output(state: BatchState, output_path: Path) -> int:
         questions = json.loads(str(row["questions_json"] or "[]"))
         date = str(row["published_date"] or "")
         title = str(row["title"] or row["id"])
-        merged[(date, title)] = {
+        merged_by_path[destination_for(title)][(date, title)] = {
             "date": date,
             "title": title,
             "questions": questions,
         }
 
-    episodes = sorted(
-        merged.values(),
-        key=lambda item: (
-            str(item.get("date") or "") == "",
-            str(item.get("date") or ""),
-            str(item.get("title") or ""),
-        ),
-    )
-    write_output_data(output, {"episodes": episodes})
+    for destination, merged in merged_by_path.items():
+        if (
+            destination == special_output
+            and not merged
+            and not destination.exists()
+        ):
+            continue
+
+        episodes = sorted(
+            merged.values(),
+            key=lambda item: (
+                str(item.get("date") or "") == "",
+                str(item.get("date") or ""),
+                str(item.get("title") or ""),
+            ),
+        )
+        write_output_data(destination, {"episodes": episodes})
 
     return len(rows)

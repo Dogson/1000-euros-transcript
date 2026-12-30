@@ -29,16 +29,23 @@ VALID_PAYLOAD = {
 
 
 class FakeChatCompletions:
-    def __init__(self, content: str | None = None) -> None:
-        self.content = content
+    def __init__(self, content: str | list[str] | None = None) -> None:
+        if isinstance(content, list):
+            self._contents = list(content)
+        elif content is None:
+            self._contents = [json.dumps(VALID_PAYLOAD, ensure_ascii=False)]
+        else:
+            self._contents = [content]
         self.create_kwargs: dict[str, Any] | None = None
+        self.create_calls: list[dict[str, Any]] = []
 
     def create(self, **kwargs: Any) -> SimpleNamespace:
         self.create_kwargs = kwargs
+        self.create_calls.append(kwargs)
         content = (
-            self.content
-            if self.content is not None
-            else json.dumps(VALID_PAYLOAD, ensure_ascii=False)
+            self._contents.pop(0)
+            if len(self._contents) > 1
+            else self._contents[0]
         )
         return SimpleNamespace(
             choices=[SimpleNamespace(message=SimpleNamespace(content=content))]
@@ -46,7 +53,7 @@ class FakeChatCompletions:
 
 
 class FakeOpenAIClient:
-    def __init__(self, content: str | None = None) -> None:
+    def __init__(self, content: str | list[str] | None = None) -> None:
         self.completions = FakeChatCompletions(content)
         self.chat = SimpleNamespace(completions=self.completions)
 
@@ -219,3 +226,94 @@ def test_extraction_rejects_missing_required_field():
             ["Bleu"],
             client,
         )
+
+
+def test_extraction_schema_and_prompt_require_non_empty_fields():
+    client = FakeOpenAIClient()
+
+    extract_questions_and_answers(
+        "Transcription.",
+        "deepseek-v4.1-flash",
+        ["Bleu", "Super Banco"],
+        client,
+    )
+
+    assert client.completions.create_kwargs is not None
+    system_prompt = client.completions.create_kwargs["messages"][0]["content"]
+    assert "non-empty 'question', 'answer', and 'type' string" in system_prompt
+    assert "never emit empty strings" in system_prompt
+
+    schema = client.completions.create_kwargs["response_format"]["json_schema"][
+        "schema"
+    ]
+    properties = schema["properties"]["questions"]["items"]["properties"]
+    assert properties["question"]["minLength"] == 1
+    assert properties["answer"]["minLength"] == 1
+
+
+def test_extraction_repairs_invalid_response_with_one_retry():
+    invalid_content = json.dumps(
+        {
+            "questions": [
+                {"question": "Question ?", "type": "Super Banco", "answer": ""}
+            ]
+        },
+        ensure_ascii=False,
+    )
+    valid_content = json.dumps(VALID_PAYLOAD, ensure_ascii=False)
+    client = FakeOpenAIClient([invalid_content, valid_content])
+
+    result = extract_questions_and_answers(
+        "Transcription.",
+        "deepseek-v4.1-flash",
+        ["Bleu", "Super Banco"],
+        client,
+    )
+
+    assert result == VALID_PAYLOAD
+    assert len(client.completions.create_calls) == 2
+    first_call, repair_call = client.completions.create_calls
+    assert repair_call["model"] == "deepseek-v4.1-flash"
+    assert repair_call["response_format"] == first_call["response_format"]
+    first_session = first_call["extra_headers"][SESSION_HEADER]
+    repair_session = repair_call["extra_headers"][SESSION_HEADER]
+    assert re.fullmatch(r"ses_[0-9a-f]{32}", first_session)
+    assert re.fullmatch(r"ses_[0-9a-f]{32}", repair_session)
+    assert repair_session != first_session
+    assert [message["role"] for message in repair_call["messages"]] == [
+        "system",
+        "user",
+        "user",
+    ]
+    repair_prompt = repair_call["messages"][2]["content"]
+    assert "index 0" in repair_prompt
+    assert "answer=''" in repair_prompt
+    assert "complete JSON object" in repair_prompt
+    assert invalid_content not in json.dumps(repair_call["messages"])
+
+
+def test_extraction_reports_details_after_failed_repair_retry():
+    invalid_content = json.dumps(
+        {
+            "questions": [
+                {"question": "Question ?", "type": "Bleu", "answer": ""}
+            ]
+        },
+        ensure_ascii=False,
+    )
+    client = FakeOpenAIClient([invalid_content, invalid_content])
+
+    with pytest.raises(ValueError) as exc_info:
+        extract_questions_and_answers(
+            "Transcription.",
+            "deepseek-v4.1-flash",
+            ["Bleu"],
+            client,
+        )
+
+    message = str(exc_info.value)
+    assert "after repair retry" in message
+    assert "index 0" in message
+    assert "answer=''" in message
+    assert "initial error" in message
+    assert len(client.completions.create_calls) == 2
