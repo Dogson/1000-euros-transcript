@@ -3,6 +3,7 @@ logs/
 models/
 output/*
 !output/questions-reponses.json
+!output/questions-reponses-special-jeunes.json
 config/config.json
 .env
 .env.*

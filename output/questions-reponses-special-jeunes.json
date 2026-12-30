@@ -1,0 +1,4110 @@
+{
+  "episodes": [
+    {
+      "date": "2026-12-30",
+      "source_id": "06caef5e-f663-4def-93cf-ff9d3f949172",
+      "title": "à Monteux | spécial jeunes",
+      "questions": [
+        {
+          "question": "Dans le corps humain, quel élément représente environ 60 % du poids total ?",
+          "answer": "L’eau",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est le nom du fleuve qui traverse 11 pays africains, mesure plus de 6 600 kilomètres et est considéré comme le plus long fleuve du monde selon certaines sources ?",
+          "answer": "Le Nil",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est ce palmipède pourvu d’un long bec et d’une poche sous le bec, dans laquelle il emmagasine une réserve de poissons ?",
+          "answer": "Le pélican",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel résultat obtient-on en multipliant tous les chiffres d’un clavier ?",
+          "answer": "Zéro",
+          "type": "Blanche"
+        },
+        {
+          "question": "Dans quelle ville se situe la Villa Médicis ?",
+          "answer": "Rome",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel est le nom de cette course à la voile prestigieuse autour du monde, qui se déroule tous les quatre ans, en solitaire et sans escale, commence et se termine aux Sables-d’Olonne et suit un parcours de près de 24 000 milles nautiques en passant par les Trois Caps et l’Antarctique ?",
+          "answer": "Le Vendée Globe",
+          "type": "Rouge"
+        },
+        {
+          "question": "Quand j’avais 10 ans, ma sœur avait la moitié de mon âge. Aujourd’hui, j’ai 90 ans : quel est l’âge de ma sœur ?",
+          "answer": "85 ans",
+          "type": "Banco"
+        },
+        {
+          "question": "Quel est le nom de la ville traversée par la Loire, où se situe le château des ducs de Bretagne, connue pour ses îles et pour ses Machines de l’île — par exemple un grand éléphant — et qui est le chef-lieu de la Loire-Atlantique ?",
+          "answer": "Nantes",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "source_id": "932142b5-5087-4324-a05d-dcd19ae98bd2",
+      "title": "à Niort | spécial jeunes",
+      "questions": [
+        {
+          "question": "Lutèce ou Lutetia est le nom employé par les Romains pour désigner une ville gallo-romaine. Quelle est cette ville ?",
+          "answer": "Paris",
+          "type": "Bleu"
+        },
+        {
+          "question": "À quelle classe appartient le kangourou ?",
+          "answer": "Les marsupiaux",
+          "type": "Bleu"
+        },
+        {
+          "question": "Que mange-t-on lorsque l'on déguste des burlats ?",
+          "answer": "Des cerises",
+          "type": "Bleu"
+        },
+        {
+          "question": "Comment s'écrit le mot satiété ?",
+          "answer": "S-A-T-I-É-T-É",
+          "type": "Blanche"
+        },
+        {
+          "question": "En France, qui a succédé à Valéry Giscard d'Estaing à la présidence de la République ?",
+          "answer": "François Mitterrand",
+          "type": "Blanche"
+        },
+        {
+          "question": "Sur une montre classique à aiguilles, comment appelle-t-on l'aiguille des secondes ?",
+          "answer": "La trotteuse",
+          "type": "Rouge"
+        },
+        {
+          "question": "Sur un fil électrique, il y a 25 hirondelles. 6 s'envolent, 3 reviennent et 4 autres repartent. Combien d'hirondelles restent sur le fil ?",
+          "answer": "18",
+          "type": "Banco"
+        },
+        {
+          "question": "Comment écrivez-vous le nom de la chaîne de montagne située entre la France et l'Espagne ?",
+          "answer": "Pyrénées : P-Y-R-É-N-É-E-S",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "source_id": "44f296e4-eefc-492c-b44d-540ed57b1792",
+      "title": "à Héricourt | spécial jeunes",
+      "questions": [
+        {
+          "question": "Quel est le plus grand os du corps humain ?",
+          "answer": "Le fémur",
+          "type": "Bleu"
+        },
+        {
+          "question": "Comment s'appelait l'impôt sur le sel entre le Moyen Âge et la Révolution française ?",
+          "answer": "La gabelle",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quelle est la somme des angles d'un triangle ?",
+          "answer": "180 degrés",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quelle est la capitale du cinéma américain ?",
+          "answer": "Hollywood",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel est le nom des habitations traditionnelles des Indiens d'Amérique du Nord ?",
+          "answer": "Le tipi",
+          "type": "Blanche"
+        },
+        {
+          "question": "Qu'est-ce que le craquettement dans le monde animal ?",
+          "answer": "Le cri émis par le bec des cigognes",
+          "type": "Rouge"
+        },
+        {
+          "question": "Qui chante la chanson du repêchage musical ?",
+          "answer": "Bourvil",
+          "type": "Repêchage"
+        },
+        {
+          "question": "Combien y a-t-il de C et combien y a-t-il de R dans le mot « concurrence » ?",
+          "answer": "3 C et 2 R",
+          "type": "Banco"
+        },
+        {
+          "question": "Quelle tendance irrépressible a-t-on quand on est atteint de kleptomanie ?",
+          "answer": "Ne pas pouvoir s'empêcher de voler ou de dérober des objets",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "source_id": "9f990f54-cc8f-4350-b5b2-055e283fe15b",
+      "title": "à Heimsbrunn | spécial jeunes",
+      "questions": [
+        {
+          "question": "Dans quelle ville française se trouve la Cité de l'espace ?",
+          "answer": "Toulouse",
+          "type": "Bleu"
+        },
+        {
+          "question": "Dans la mythologie hindouiste, le dieu Ganesh a un corps d'homme. Mais quel animal représente sa tête ?",
+          "answer": "L'éléphant",
+          "type": "Bleu"
+        },
+        {
+          "question": "Comment s'appelle, chez les volailles, la partie du corps destinée à broyer les aliments ?",
+          "answer": "Le gésier",
+          "type": "Bleu"
+        },
+        {
+          "question": "Dans un verger, quel arbre donne les coings ?",
+          "answer": "Le cognassier",
+          "type": "Blanche"
+        },
+        {
+          "question": "Dans quelle ville peut-on visiter le musée du Prado ?",
+          "answer": "Madrid",
+          "type": "Blanche"
+        },
+        {
+          "question": "De quoi le watt est-il une unité, avec précision ?",
+          "answer": "La puissance électrique",
+          "type": "Rouge"
+        },
+        {
+          "question": "Épeler sans erreur le mot « hippopotame ».",
+          "answer": "H-I-P-P-O-P-O-T-A-M-E",
+          "type": "Banco"
+        },
+        {
+          "question": "Quel est le nom de ce vent du nord-nord-ouest, parfois associé au Mistral dans les bulletins météo, qui souffle sur la Catalogne et le Languedoc en provenance des massifs montagneux vers le golfe du Lion ?",
+          "answer": "La tramontane",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-25",
+      "source_id": "d2dcbb24-b246-4002-ae82-c83e99e2ba02",
+      "title": "à Vendenheim | spécial jeunes",
+      "questions": [
+        {
+          "question": "Comment s'appelle l'associé de Sherlock Holmes dans les romans de Conan Doyle ?",
+          "answer": "Dr Watson.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Comment épeler le mot « satiété » ?",
+          "answer": "S-A-T-I-E-T-E.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Citez au moins deux noms masculins de la langue française qui se terminent par la lettre E.",
+          "answer": "Par exemple : musée, trophée, lycée, scarabée, apogée.",
+          "type": "Bleu"
+        },
+        {
+          "question": "De quel pays Ankara est-elle la capitale ?",
+          "answer": "La Turquie.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Lors d'un séisme, quel nom donne-t-on au point où prend naissance la rupture et d'où partent les ondes sismiques ?",
+          "answer": "L'épicentre.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel pharaon est associé à la construction du temple d'Abu Simbel ?",
+          "answer": "Ramsès II.",
+          "type": "Rouge"
+        },
+        {
+          "question": "La chanson entendue est-elle une chanson traditionnelle italienne, roumaine ou mexicaine ?",
+          "answer": "Mexicaine (La Cucaracha).",
+          "type": "Rouge"
+        },
+        {
+          "question": "À combien de kilos correspond une tonne ?",
+          "answer": "Mille kilos (1 000 kg).",
+          "type": "Banco"
+        },
+        {
+          "question": "Parmi ces trois monuments, lequel est le plus ancien : la pyramide de Khéops en Égypte, le Parthénon à Athènes ou le Colisée à Rome ?",
+          "answer": "La pyramide de Khéops.",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-18",
+      "source_id": "e2e8aad4-e32e-4bae-953e-c5e86aba971f",
+      "title": "à Saint-Yorre | spécial jeunes",
+      "questions": [
+        {
+          "question": "Combien font les trois quarts de la moitié de 200 ?",
+          "answer": "75",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quelle danse traditionnelle est particulièrement associée à l'Argentine ?",
+          "answer": "Le tango argentin",
+          "type": "Bleu"
+        },
+        {
+          "question": "Comment s'appelle le petit du cochon ?",
+          "answer": "Porcelet",
+          "type": "Bleu"
+        },
+        {
+          "question": "Comment appelle-t-on un angle de 180 degrés ?",
+          "answer": "Un angle plat",
+          "type": "Blanche"
+        },
+        {
+          "question": "Comment appelle-t-on un éleveur d'huîtres ?",
+          "answer": "Un ostréiculteur",
+          "type": "Blanche"
+        },
+        {
+          "question": "Comment appelle-t-on un bateau qui n'a qu'une seule coque ?",
+          "answer": "Un monocoque",
+          "type": "Rouge"
+        },
+        {
+          "question": "J'ai quatre bouts de ficelle de 25 cm chacun. En les nouant, en sachant qu'un nœud prend 5 cm, quelle est la longueur finale des quatre bouts de ficelle réunis ?",
+          "answer": "85 cm",
+          "type": "Banco"
+        },
+        {
+          "question": "Quel est le nom du processus par lequel une chenille devient un papillon ?",
+          "answer": "La métamorphose",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-11",
+      "source_id": "8a1e4d5f-9301-4501-b94e-6f82dc5c2f4d",
+      "title": "à Sorbiers | spécial jeunes",
+      "questions": [
+        {
+          "question": "À quel règne appartient le corail ?",
+          "answer": "Le règne animal.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Citer deux adjectifs commençant par la lettre Z.",
+          "answer": "Zen et zébré.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Comment appelle-t-on l’endroit où un fleuve se jette dans la mer ou dans un océan ?",
+          "answer": "L’embouchure.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Dans la mythologie grecque, quel est le dieu de la vigne, du vin et de la fête ?",
+          "answer": "Dionysos.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel fleuve traverse Vienne, Bratislava, Budapest et Belgrade ?",
+          "answer": "Le Danube.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quels sont les noms des deux plus longs fleuves du monde ?",
+          "answer": "Le Nil et l’Amazone.",
+          "type": "Rouge"
+        },
+        {
+          "question": "Quelle est cette série d’animation ? (extrait sonore ; choix : Ninjago, Les Simpson ou Bob l’Éponge)",
+          "answer": "Ninjago.",
+          "type": "Repêchage"
+        },
+        {
+          "question": "Quelle est cette discipline scientifique en charge de l’étude des sols terrestres et de leurs structures ?",
+          "answer": "La géologie.",
+          "type": "Banco"
+        },
+        {
+          "question": "Quel est le nom de la ville la plus australe du monde ?",
+          "answer": "Ushuaïa.",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-04",
+      "source_id": "bb995ecb-c9e9-45a6-9cbe-a4739f199e68",
+      "title": "à Colombier-le-Vieux | spécial jeunes",
+      "questions": [
+        {
+          "question": "Sous quel nom sont plus connus les poissons à nageoires rayonnés appelés familièrement « chevaux de mer » ?",
+          "answer": "Les hippocampes.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est le nom du personnage de bande dessinée qui se déplace sur un bouclier ?",
+          "answer": "Abraracourcix.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Comment s’appelle notre galaxie ?",
+          "answer": "La Voie lactée.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quelle est la différence entre un taureau et un bœuf ?",
+          "answer": "Le bœuf est castré, alors que le taureau ne l’est pas.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Que signifie l’abréviation SNCF ?",
+          "answer": "Société nationale des chemins de fer français.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Autrefois, dans les châteaux forts, dans quel lieu enfermait-on les condamnés à la prison perpétuelle ?",
+          "answer": "Les oubliettes.",
+          "type": "Rouge"
+        },
+        {
+          "question": "D’après un extrait de la fable « Le Renard et le Bouc » de Jean de La Fontaine, quelle est l’orthographe correcte du mot « puits » ?",
+          "answer": "P-U-I-T-S, avec un T et un S au singulier.",
+          "type": "Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-28",
+      "source_id": "cbcc5440-98b7-42f6-ab39-94fc993d834c",
+      "title": "au Broc | spécial jeunes",
+      "questions": [
+        {
+          "question": "Quel nom est donné à l'instrument qui donne un signal audible ou visuel permettant d'indiquer le tempo, c'est-à-dire la vitesse à laquelle il faut jouer une musique ?",
+          "answer": "Le métronome",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel nom a pour origine la déesse romaine Cérès ?",
+          "answer": "Céréales",
+          "type": "Bleu"
+        },
+        {
+          "question": "Qu'est-ce qu'un troglodyte ?",
+          "answer": "Une personne qui vit dans une grotte ou dans une maison creusée dans la roche",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quelle est la forme géométrique caractéristique de l'alvéole d'une ruche ?",
+          "answer": "Un hexagone",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel est le nom du chef du village gaulois d'Astérix et Obélix ?",
+          "answer": "Abraracourcix",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel est le nom de l'épée magique et légendaire du roi Arthur dans les textes de la légende arthurienne rédigés au Moyen Âge ?",
+          "answer": "Excalibur",
+          "type": "Rouge"
+        },
+        {
+          "question": "Un train part à 7 h 20, le voyage dure 1 h 50. À quelle heure arrivera-t-il à destination ?",
+          "answer": "9 h 10",
+          "type": "Banco"
+        },
+        {
+          "question": "Comment s'écrit le mot « parpaing » ?",
+          "answer": "P-A-R-P-A-I-N-G",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-21",
+      "source_id": "a4817602-5f35-43b6-a95d-227ba78e49c7",
+      "title": "à Brignoles | spécial jeunes",
+      "questions": [
+        {
+          "question": "Quelle couleur obtient-on en mélangeant du bleu et du jaune ?",
+          "answer": "Le vert.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Comment s'appelle ce type d'établissement où l'on entretient des juments et des étalons pour améliorer la race chevaline, et qui sert aussi à la reproduction ?",
+          "answer": "Un haras.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Citez au moins deux mots de la langue française contenant deux Z successifs.",
+          "answer": "Pizza et puzzle, par exemple (également jazz, jacuzzi, paparazzi, mezzo, mezzanine).",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est le seul oiseau capable, dit-on, de voler à reculons ?",
+          "answer": "Le colibri.",
+          "type": "Blanche"
+        },
+        {
+          "question": "De quel animal le germon est-il une espèce ?",
+          "answer": "Le thon (le thon germon).",
+          "type": "Blanche"
+        },
+        {
+          "question": "Qu'est-ce qui caractérise une plante mellifère ?",
+          "answer": "C'est une plante qui attire les abeilles : elle produit beaucoup de nectar et de pollen accessibles aux abeilles.",
+          "type": "Rouge"
+        },
+        {
+          "question": "Quel est ce film ? (extrait audio : répartition des élèves dans les maisons Gryffondor, Poufsouffle, Serdaigle et Serpentard)",
+          "answer": "Harry Potter à l'école des sorciers.",
+          "type": "Repêchage"
+        },
+        {
+          "question": "Parmi ces cinq noms d'animaux — l'espadon, le narval, le thon, le mérou et le barracuda — lequel n'est pas classé parmi les poissons ?",
+          "answer": "Le narval, qui est un mammifère.",
+          "type": "Banco"
+        },
+        {
+          "question": "Quel est le plus vieux monument visible à Paris ? Il se trouve sur une grande place.",
+          "answer": "L'obélisque de Louxor.",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-14",
+      "source_id": "fd9a2408-1f34-4788-b05f-76f59f5155ed",
+      "title": "à Allauch | spécial jeunes",
+      "questions": [
+        {
+          "question": "Quelle mer borde l'Autriche ?",
+          "answer": "Aucune : l'Autriche n'a pas de littoral.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est l'autre titre du chef du gouvernement français ?",
+          "answer": "Le Premier ministre.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Si une demi-livre de beurre coûte 2,20 €, combien coûte le kilo ?",
+          "answer": "8,80 €.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Qu'est-ce qu'un cachet dans le monde du spectacle ?",
+          "answer": "La rémunération d'un artiste, son paiement.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Que mangent en priorité les taupes ?",
+          "answer": "Les vers de terre (lombrics), qui constituent 80 à 90 % de leur nourriture.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quelles sont les deux anagrammes du mot « chien » ?",
+          "answer": "Chine et niche.",
+          "type": "Rouge"
+        },
+        {
+          "question": "Dans la mythologie grecque, quel animal discret est associé à la déesse Athéna ?",
+          "answer": "La chouette.",
+          "type": "Banco"
+        },
+        {
+          "question": "À quelle famille de plantes appartiennent le melon, la courge, le potimarron, les cornichons et les concombres ?",
+          "answer": "Les Cucurbitacées.",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-07",
+      "source_id": "dfc11c03-3dca-4569-9638-2f3841ca60ec",
+      "title": "à Moissac | spécial jeunes",
+      "questions": [
+        {
+          "question": "Quel est le nom du cri des vaches ?",
+          "answer": "Le meuglement (beuglement ou mugissement également acceptés).",
+          "type": "Bleu"
+        },
+        {
+          "question": "Comment appelle-t-on les organes respiratoires des poissons ?",
+          "answer": "Les branchies.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quelle fable s'ouvre ainsi : « Rien ne sert de courir ; il faut partir à point » ?",
+          "answer": "Le Lièvre et la Tortue.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Comment écrit-on le mot « spaghetti » ?",
+          "answer": "S-P-A-G-H-E-T-T-I (spaghettis).",
+          "type": "Blanche"
+        },
+        {
+          "question": "Qu'appelle-t-on l'orpaillage ?",
+          "answer": "La recherche de l'or dans les rivières aurifères, l'activité des orpailleurs, chercheurs d'or.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Qui a créé le personnage d'Hercule Poirot ?",
+          "answer": "Agatha Christie.",
+          "type": "Rouge"
+        },
+        {
+          "question": "Qui a composé « L'Ode à la joie », hymne officiel de l'Union européenne, extrait de la neuvième symphonie ? Mozart, Bach ou Beethoven ?",
+          "answer": "Beethoven.",
+          "type": "Repêchage"
+        },
+        {
+          "question": "La Santa Maria, la Niña et la Pinta sont trois caravelles utilisées lors d'une expédition. Qui a dirigé cette expédition ?",
+          "answer": "Christophe Colomb.",
+          "type": "Banco"
+        },
+        {
+          "question": "Quel est le nom du pays situé le plus au sud du continent africain, dont l'une des capitales est Pretoria ?",
+          "answer": "L'Afrique du Sud.",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-09-30",
+      "source_id": "d96f0af2-2bc4-4eb1-824a-ad1c7e9b75be",
+      "title": "à La Réole | spécial jeunes",
+      "questions": [
+        {
+          "question": "Comment nomme-t-on la partie des lunettes reposant sur les oreilles ?",
+          "answer": "Les branches.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel mot français de six lettres contient les cinq voyelles les plus courantes ?",
+          "answer": "Oiseau.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Dans l'univers de la poupée Barbie, comment s'appelle son compagnon ?",
+          "answer": "Ken.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Qu'est-ce qui caractérise le genre littéraire fantaisie ?",
+          "answer": "Un genre imaginaire et surnaturel : phénomènes surnaturels, magie, créations fantastiques et mondes imaginaires.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Comment épelle-t-on le mot « fascicule » ?",
+          "answer": "F-A-S-C-I-C-U-L-E.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Nous cherchons le nom d'un tout petit mammifère insectivore : malgré son apparence de rongeur, c'est un insectivore au museau pointu, à l'odeur forte, avec des dents acérées et une activité souvent nocturne. Quel est ce mammifère ?",
+          "answer": "La musaraigne.",
+          "type": "Rouge"
+        },
+        {
+          "question": "Une horloge indique 15 heures. Quel angle forment les aiguilles ?",
+          "answer": "90 degrés.",
+          "type": "Banco"
+        },
+        {
+          "question": "Quelle île se trouve juste au-dessous de la Corse ?",
+          "answer": "La Sardaigne.",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-09-23",
+      "source_id": "d24de65d-fdda-4abf-be1d-7807c950c5ec",
+      "title": "à Vacquiers | spécial jeunes",
+      "questions": [
+        {
+          "question": "Copacabana et Ipanema sont deux plages — et en fait deux quartiers — mais dans quelle ville ?",
+          "answer": "Rio de Janeiro",
+          "type": "Bleu"
+        },
+        {
+          "question": "De quoi a-t-on peur quand on est claustrophobe ?",
+          "answer": "D'être enfermé, des espaces clos et des enfermements",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quelle est la capitale du Danemark ?",
+          "answer": "Copenhague",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quelle substance, bien connue en cuisine, est constituée de chlorure de sodium ?",
+          "answer": "Le sel",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quels sont les noms des deux mers ou océans reliés par le détroit de Gibraltar ?",
+          "answer": "La Méditerranée et l'océan Atlantique",
+          "type": "Blanche"
+        },
+        {
+          "question": "Comment écrit-on 90 en chiffres romains ?",
+          "answer": "XC",
+          "type": "Rouge"
+        },
+        {
+          "question": "Lequel de ces animaux ne fait pas partie de la famille des ursidés : le panda géant, l'ours brun ou le paresseux ?",
+          "answer": "Le paresseux",
+          "type": "Banco"
+        },
+        {
+          "question": "Comment s'écrit 1040 en chiffres romains ?",
+          "answer": "MXL",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-09-16",
+      "source_id": "4647b6b2-585b-4cd7-aa3d-d3b7aa939a79",
+      "title": "à Cagny | spécial jeunes",
+      "questions": [
+        {
+          "question": "Comment appelle-t-on les repères géographiques essentiels pour s'orienter dans l'espace, tels que le nord, le sud, l'est et l'ouest ?",
+          "answer": "Les points cardinaux",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est cet appareil ou ce dispositif dont les pales, activées par le vent, entraînent un générateur produisant de l'électricité ?",
+          "answer": "Une éolienne",
+          "type": "Bleu"
+        },
+        {
+          "question": "Dans quelle ville italienne est né Antonio Vivaldi, compositeur des célèbres Quatre Saisons ?",
+          "answer": "Venise",
+          "type": "Bleu"
+        },
+        {
+          "question": "Dans l'industrie textile, comment appelle-t-on l'opération qui consiste à entrelacer, à entrecroiser des fils de chaîne et des fils de trame pour fabriquer un tissu, une étoffe ?",
+          "answer": "Le tissage",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel est le nom de cette petite guitare hawaïenne à quatre cordes, originaire du Portugal ?",
+          "answer": "Le ukulélé",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel est le nom du train qui relie la France à l'Angleterre, mais aussi Bruxelles à Paris, Paris à Bruxelles, Paris à Amsterdam et Paris à Cologne, ou le nom de la compagnie si vous préférez ?",
+          "answer": "L'Eurostar",
+          "type": "Rouge"
+        },
+        {
+          "question": "La pieuvre, ou le poulpe, possède huit bras ou tentacules. Qu'a-t-elle au nombre de neuf ?",
+          "answer": "Neuf cerveaux",
+          "type": "Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-09-09",
+      "source_id": "201ae682-b8d8-46ec-b59a-4bd109757322",
+      "title": "à Lorient | spécial jeunes",
+      "questions": [
+        {
+          "question": "Comment appelle-t-on la cueillette, le ramassage du raisin ?",
+          "answer": "Les vendanges",
+          "type": "Bleu"
+        },
+        {
+          "question": "Dans une chanson écrite pendant la Révolution française, il est question d'un roi qui avait mis sa culotte à l'envers. De quel roi s'agissait-il ?",
+          "answer": "Le roi Dagobert (Dagobert Ier)",
+          "type": "Bleu"
+        },
+        {
+          "question": "Dans quelle bande dessinée trouve-t-on Joe, Jack, William et Averell ?",
+          "answer": "Lucky Luke",
+          "type": "Bleu"
+        },
+        {
+          "question": "Qui a composé en 1928 une œuvre intitulée Le Boléro ?",
+          "answer": "Maurice Ravel",
+          "type": "Blanche"
+        },
+        {
+          "question": "Où se trouvent les cendres de Jean Moulin ?",
+          "answer": "Au Panthéon, à Paris",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quelles grandes puissances, au pluriel, se sont opposées pendant la guerre froide ?",
+          "answer": "Les États-Unis et l'URSS",
+          "type": "Rouge"
+        },
+        {
+          "question": "Quelle ville est surnommée la cité phocéenne ?",
+          "answer": "Marseille",
+          "type": "Banco"
+        },
+        {
+          "question": "Quel est le nom du volcan qui culmine à 3 776 mètres, point culminant de son pays, et qui se trouve sur la côte sud de l'île de Honshu ?",
+          "answer": "Le mont Fuji",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-09-02",
+      "source_id": "062a0d3a-aa89-4b43-b8e1-a56187b4186d",
+      "title": "à Redon | spécial jeunes",
+      "questions": [
+        {
+          "question": "Quel instrument de musique doit son nom à sa forme géométrique ?",
+          "answer": "Le triangle",
+          "type": "Bleu"
+        },
+        {
+          "question": "Que signifie l'abréviation TGV ?",
+          "answer": "Train à grande vitesse",
+          "type": "Bleu"
+        },
+        {
+          "question": "Si en chiffres romains on écrit IL, comment pouvez-vous traduire cela ?",
+          "answer": "49",
+          "type": "Bleu"
+        },
+        {
+          "question": "Comment appelle-t-on un joueur de badminton ?",
+          "answer": "Un badiste",
+          "type": "Blanche"
+        },
+        {
+          "question": "Sous quel nom connaît-on le journal secret d'un sorcier ou d'une sorcière ?",
+          "answer": "Un grimoire",
+          "type": "Blanche"
+        },
+        {
+          "question": "Qu'a inventé Alessandro Volta au XVIIIe siècle ?",
+          "answer": "La pile électrique",
+          "type": "Rouge"
+        },
+        {
+          "question": "Parmi ces cinq noms, lequel n'est pas un nom de département français : Indre, Yonne, Charente, Poitou, Vendée ?",
+          "answer": "Le Poitou",
+          "type": "Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-08-26",
+      "source_id": "880cd351-a39c-49e5-9807-d461d657e7bf",
+      "title": "à Noirmoutier | spécial jeunes",
+      "questions": [
+        {
+          "question": "Que sont des mots homophones ?",
+          "answer": "Ce sont des mots qui se prononcent de la même manière, qui ont la même prononciation.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel pays est parfois surnommé le pays du Soleil levant ?",
+          "answer": "Le Japon.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Où peut-on se recueillir sur la tombe du soldat inconnu ? Quel est l'endroit précis ?",
+          "answer": "Sous l'Arc de triomphe de la place de l'Étoile, à Paris.",
+          "type": "Bleu"
+        },
+        {
+          "question": "À quoi correspondent les noms suivants : Utah Beach, Omaha Beach, Sword Beach, Gold Beach et Juno Beach ?",
+          "answer": "Ce sont les noms de code des plages du débarquement en Normandie du 6 juin 1944.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel dieu grec est celui des forgerons et du feu ?",
+          "answer": "Héphaïstos.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel est le nom de ce dinosaure herbivore qui a trois cornes ?",
+          "answer": "Le tricératops.",
+          "type": "Rouge"
+        },
+        {
+          "question": "Quel est l'intrus dans cette liste de quatre noms communs, où un seul est féminin : arôme, tentacule, omoplate, testicule ?",
+          "answer": "Omoplate.",
+          "type": "Banco"
+        },
+        {
+          "question": "Dans un château fort, quel est le nom donné à une petite pièce carrée ou ronde située aux angles du château, permettant de surveiller les alentours et de prévenir certaines attaques ?",
+          "answer": "Une échauguette.",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-08-19",
+      "source_id": "a6cd9cfd-c58b-4d43-8817-2d60418a2e84",
+      "title": "Le jeu des 1000 euros | Spécial jeunes : à Saint-Bardoux | spécial jeunes",
+      "questions": [
+        {
+          "question": "Quel fruit appelle-t-on parfois melon d'eau ?",
+          "answer": "La pastèque",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est le nom du résultat d'une division en mathématiques ?",
+          "answer": "Le quotient",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel animal était autrefois nommé le Goupile au Moyen Âge ?",
+          "answer": "Le renard",
+          "type": "Bleu"
+        },
+        {
+          "question": "On dit qu'ils ont inventé le cinéma : quel est leur nom ?",
+          "answer": "Les Frères Lumière, Auguste et Louis",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel est le plus grand océan du monde en superficie ?",
+          "answer": "L'océan Pacifique",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel personnage au comportement enfantin et drôle, interprété à la télévision par le Britannique Rowan Atkinson, a été joué à la télévision ?",
+          "answer": "Mr Bean",
+          "type": "Rouge"
+        },
+        {
+          "question": "Combien de mètres carrés comporte un hectare ?",
+          "answer": "10 000 mètres carrés",
+          "type": "Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-08-12",
+      "source_id": "80436749-5e73-459b-a32e-bde557b19de7",
+      "title": "Le jeu des 1000 euros | Spécial jeunes : à Volx | spécial jeunes",
+      "questions": [
+        {
+          "question": "Quel est l’ingrédient principal d’un gratin dauphinois ?",
+          "answer": "La pomme de terre",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est le nom du département français dont le chef-lieu est Lille et qui est aussi le nom d’un point cardinal ?",
+          "answer": "Le Nord",
+          "type": "Bleu"
+        },
+        {
+          "question": "De quel pays la ville d’Ankara est-elle la capitale ?",
+          "answer": "La Turquie",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est ce grand vautour américain d’environ 3 mètres d’envergure, dont une espèce vit dans les Andes et l’autre dans les montagnes du Sud de la Californie ?",
+          "answer": "Le condor",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel nom est donné à la salle où l’on pratique les arts martiaux ?",
+          "answer": "Le dojo",
+          "type": "Blanche"
+        },
+        {
+          "question": "Qu’utilisent les golfeurs pour frapper la balle ?",
+          "answer": "Un club",
+          "type": "Rouge"
+        },
+        {
+          "question": "Dans quel pays se trouve l’Aconcagua, le plus haut sommet d’Amérique du Sud, point culminant de la cordillère des Andes, à 13 km de la frontière chilienne ?",
+          "answer": "L’Argentine",
+          "type": "Banco"
+        },
+        {
+          "question": "Quelle personnalité repose dans le cimetière de Colombey-les-Deux-Églises, en Haute-Marne, depuis 1970 ?",
+          "answer": "Charles de Gaulle",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-08-05",
+      "source_id": "18e2b321-5df4-4824-b489-79a4478611f9",
+      "title": "Le jeu des 1000 euros | Spécial jeunes : à Pontgibaud | spécial jeunes",
+      "questions": [
+        {
+          "question": "Quel est le nom de ce détective de fiction inventé par Conan Doyle ?",
+          "answer": "Sherlock Holmes",
+          "type": "Bleu"
+        },
+        {
+          "question": "Un enregistrement sur CD dure 60 minutes pour 12 chansons. Si chaque chanson dure le même temps, quelle est la durée d'une chanson ?",
+          "answer": "5 minutes",
+          "type": "Bleu"
+        },
+        {
+          "question": "Comment appelle-t-on la substance dure et blanche qui recouvre la couronne des dents, la couche extérieure visible ?",
+          "answer": "L'émail",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel mot désigne le plus jeune membre d'une famille ?",
+          "answer": "Benjamin",
+          "type": "Blanche"
+        },
+        {
+          "question": "Combien de pattes a un cheval ?",
+          "answer": "Zéro (un cheval a des jambes, pas des pattes)",
+          "type": "Blanche"
+        },
+        {
+          "question": "À qui fait-on allusion en parlant du petit Julien, très célèbre dans son pays ?",
+          "answer": "Au Manneken Pis",
+          "type": "Rouge"
+        },
+        {
+          "question": "Quelle est la somme des numéros de deux faces opposées d'un dé standard numéroté de 1 à 6 ?",
+          "answer": "7",
+          "type": "Banco"
+        },
+        {
+          "question": "Si j'ai couru 8 hectomètres et 15 décamètres, quelle distance ai-je parcourue en mètres ?",
+          "answer": "950 mètres",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-07-29",
+      "source_id": "8fb75346-2fb8-41f5-b032-810de659c5ac",
+      "title": "Le jeu des 1000 euros | Spécial jeunes : à Odos | jeunes",
+      "questions": [
+        {
+          "question": "Comment écrit-on le participe passé dans la phrase « Les cerises que j'ai cueillies étaient très bonnes » ?",
+          "answer": "cueillies (I-E-S)",
+          "type": "Bleu"
+        },
+        {
+          "question": "Pourquoi appelle-t-on ce gâteau quatre-quarts ? Quels sont les quatre éléments qui le constituent ?",
+          "answer": "La farine, le sucre, les œufs et le beurre",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est le nom de cette sauce blanche préparée avec de la farine et du beurre, le tout cuit avec du lait ?",
+          "answer": "La béchamel",
+          "type": "Bleu"
+        },
+        {
+          "question": "Dans quel manga célèbre trouve-t-on le personnage de Luffy, Luffy au chapeau de paille ?",
+          "answer": "One Piece",
+          "type": "Blanche"
+        },
+        {
+          "question": "Au Moyen Âge et jusqu'à la Révolution française, la population était divisée en trois groupes appelés des ordres. Quels sont les trois ordres ?",
+          "answer": "Le clergé, la noblesse et le tiers état",
+          "type": "Blanche"
+        },
+        {
+          "question": "Comment s'appelle la chaîne de montagne qui borde l'ouest de l'Alsace ? C'est aussi le nom d'un département.",
+          "answer": "Les Vosges (le massif des Vosges)",
+          "type": "Rouge"
+        },
+        {
+          "question": "Qui est l'auteur de la bande dessinée mettant en scène Esther, héroïne dont les frères s'appellent Antoine et Gaétan ?",
+          "answer": "Riad Sattouf",
+          "type": "Banco"
+        },
+        {
+          "question": "Combien y a-t-il d'heures dans une semaine ?",
+          "answer": "168 heures",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-07-22",
+      "source_id": "ed4ae5d4-ba95-4c09-918d-0e5af065763a",
+      "title": "à Ervy-le-Châtel | spécial jeunes",
+      "questions": [
+        {
+          "question": "Citez trois expressions qui contiennent le mot « chien » en langue française.",
+          "answer": "Un temps de chien ; un mal de chien (ou être malade comme un chien) ; avoir une vie de chien.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quelle planète du système solaire est surnommée la planète rouge ?",
+          "answer": "Mars.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quelle femme écrivaine britannique a créé le personnage d'Hercule Poirot ?",
+          "answer": "Agatha Christie.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est le nom d'une étendue marine ou côtière couverte par une couche de glace ?",
+          "answer": "La banquise.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Épelez le mot « essaim ».",
+          "answer": "E-S-S-A-I-M.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Un TGV part de la gare de l'Est à Paris à 7 h 48 et met 2 h 30 pour se rendre à Strasbourg. À quelle heure arrive-t-il à Strasbourg ?",
+          "answer": "10 h 18.",
+          "type": "Rouge"
+        },
+        {
+          "question": "Quel est le nom du cri de l'éléphant et du rhinocéros ?",
+          "answer": "Le barrissement.",
+          "type": "Banco"
+        },
+        {
+          "question": "Sur une montre traditionnelle à aiguilles, combien de tours de cadran la trotteuse effectue-t-elle en 3 h 30 ?",
+          "answer": "210 tours.",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-07-15",
+      "source_id": "8672de49-d6c3-44ba-8ec9-f78aba4f277e",
+      "title": "Le jeu des 1000 euros | Spécial jeunes : au Conquet | spécial jeunes",
+      "questions": [
+        {
+          "question": "Quelle est la langue officielle de ces pays : le Brésil, l'Angola et le Mozambique ?",
+          "answer": "Le portugais",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel fruit est produit par le cognassier ?",
+          "answer": "Le coing",
+          "type": "Bleu"
+        },
+        {
+          "question": "Que fait un polyglotte ?",
+          "answer": "Il parle plusieurs langues",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel préfet de Paris, célèbre à la fin du XIXe siècle pour sa lutte en faveur de l'hygiène des rues de la capitale, a donné son nom à un objet usuel ?",
+          "answer": "Eugène Poubelle",
+          "type": "Blanche"
+        },
+        {
+          "question": "Je peux être nonnette, bleue ou charbonnière, et je suis toujours très mignonne à regarder. Que suis-je ?",
+          "answer": "Une mésange",
+          "type": "Blanche"
+        },
+        {
+          "question": "À Dallas, dans le Texas, aux États-Unis, quel président a été assassiné le 22 novembre 1963 ?",
+          "answer": "John Fitzgerald Kennedy",
+          "type": "Rouge"
+        },
+        {
+          "question": "Au Moyen Âge et sous l'Ancien Régime, ce nom désignait une décision royale à portée générale ayant valeur de loi. Ce terme existe toujours dans les pratiques gouvernementales et législatives et est aussi utilisé dans le domaine médical. Quel est ce mot ?",
+          "answer": "Ordonnance",
+          "type": "Banco"
+        },
+        {
+          "question": "Comment appelle-t-on les pluies torrentielles et les vents forts associés qui inondent les rues en Inde de juin à septembre-octobre ?",
+          "answer": "La mousson",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-07-08",
+      "source_id": "063d2368-a90b-49d2-84a1-f7f3e78065a0",
+      "title": "à Nontron | spécial jeunes",
+      "questions": [
+        {
+          "question": "Quel est le fruit à l'origine du cidre ?",
+          "answer": "La pomme.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel mot peut désigner à la fois une position surélevée d'où les orateurs s'adressaient à la foule, une galerie surélevée dans une église, une structure avec gradins ou un article d'opinion publié dans un journal pour exprimer librement des idées ?",
+          "answer": "Tribune.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Épelez correctement le mot « quiconque ».",
+          "answer": "Q-U-I-C-O-N-Q-U-E.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quelles sont les trois couleurs primaires ?",
+          "answer": "Bleu, jaune et rouge.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Sous quel autre nom connaît-on mieux le Chifumi ?",
+          "answer": "Pierre-Feuille-Ciseaux.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Convertir en pourcentage la fraction 1/20.",
+          "answer": "5 %.",
+          "type": "Rouge"
+        },
+        {
+          "question": "À partir de cet extrait de chanson, reconnaissez-vous le chanteur : Oxmo Puccino, Damso ou Orelsan ?",
+          "answer": "Orelsan.",
+          "type": "Repêchage"
+        },
+        {
+          "question": "Louis-Napoléon Bonaparte a été le premier à occuper quelle fonction en France ?",
+          "answer": "Président de la République.",
+          "type": "Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-07-01",
+      "source_id": "3e65eb1a-a350-4758-97ae-0fdd978d58cf",
+      "title": "Le jeu des 1000 euros | Spécial jeunes : aux Rousses | spécial jeunes",
+      "questions": [
+        {
+          "question": "Quelle est cette roche très dure que les hommes préhistoriques taillaient pour se fabriquer des armes et des outils ?",
+          "answer": "Le silex",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quelle est cette métropole, cette grande ville qui n'est pas la capitale officielle de son pays et qui est la seule au monde à s'étendre sur deux continents ?",
+          "answer": "Istanbul",
+          "type": "Bleu"
+        },
+        {
+          "question": "De quelle larve est issue la grenouille ?",
+          "answer": "Le têtard",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quelle expression comportant les noms de deux animaux désigne la tombée du jour ?",
+          "answer": "Entre chien et loup",
+          "type": "Blanche"
+        },
+        {
+          "question": "Sur une montre ou une horloge, comment se nomme l'aiguille qui indique les secondes ?",
+          "answer": "La trotteuse",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel personnage de la mythologie grecque donne son nom, d'après la légende, à un phénomène sonore ?",
+          "answer": "Écho",
+          "type": "Rouge"
+        },
+        {
+          "question": "Quel est le nom de cette chanteuse ? (extrait audio de « Non, je ne regrette rien » ; choix : Line Renaud, Juliette Gréco ou Édith Piaf)",
+          "answer": "Édith Piaf",
+          "type": "Repêchage"
+        },
+        {
+          "question": "La punaise de lit, le pou de tête, la tique et le moustique se nourrissent de sang, mais laquelle de ces petites bêtes n'est pas un insecte ?",
+          "answer": "La tique",
+          "type": "Banco"
+        },
+        {
+          "question": "Quel nom donne-t-on à une figure géométrique à cinq côtés ?",
+          "answer": "Le pentagone",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-06-24",
+      "source_id": "6e25ee5a-57a9-42b0-ab9e-75d3e3392535",
+      "title": "à Wambrechies | jeunes",
+      "questions": [
+        {
+          "question": "Quel est ce jeu qui consiste à reconstituer un objet ou une image à l'aide de pièces qui s'emboîtent les unes dans les autres ?",
+          "answer": "Le puzzle.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Qu'est-ce qu'une onomatopée ?",
+          "answer": "Un mot qui désigne un son en reprenant quelque chose qui s'approche du son lui-même, comme « glouglou » ou « froufrou ».",
+          "type": "Bleu"
+        },
+        {
+          "question": "Comment s'appelle le panneau de signalisation rond, rouge, barré d'un trait horizontal blanc ?",
+          "answer": "Le panneau de sens interdit.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quels sont les deux mots de sens contraire qui finissent tous les deux par le son « homme » (um) ?",
+          "answer": "Minimum et maximum.",
+          "type": "Blanche"
+        },
+        {
+          "question": "En France, quel numéro de téléphone faut-il composer pour appeler les pompiers ?",
+          "answer": "Le 18.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quelle est la différence essentielle entre une glace et un sorbet ?",
+          "answer": "Le sorbet est à l'eau et la glace est au lait.",
+          "type": "Rouge"
+        },
+        {
+          "question": "Combien y a-t-il de « p » au total dans « hippopotame amphibie » ?",
+          "answer": "4.",
+          "type": "Banco"
+        },
+        {
+          "question": "L'un d'eux n'est pas un arbre, lequel : le chêne, le platane, le bananier, le saule, le baobab ou le sapin ?",
+          "answer": "Le bananier, car c'est une plante herbacée et non un arbre.",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-06-17",
+      "source_id": "5a7b20a1-9776-4e26-a3a0-a8e35a3dcb17",
+      "title": "à Nogent-le-Rotrou | jeunes",
+      "questions": [
+        {
+          "question": "Quelle plante, dont les graines broyées se dégustent en condiments, fait la fierté de la Bourgogne ?",
+          "answer": "La moutarde de Bourgogne.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Comment appelle-t-on la discipline sportive comportant la natation, le cyclisme et la course à pied ?",
+          "answer": "Le triathlon.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel trophée créé en 1956 récompense chaque année le meilleur footballeur du moment ?",
+          "answer": "Le Ballon d'or.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est le nom de la monnaie officielle du Japon ?",
+          "answer": "Le yen.",
+          "type": "Blanche"
+        },
+        {
+          "question": "À qui est remise la Coupe des Mousquetaires ?",
+          "answer": "Au vainqueur de Roland-Garros masculin en simple, c'est-à-dire au joueur masculin en simple.",
+          "type": "Blanche"
+        },
+        {
+          "question": "En géométrie, comment appelle-t-on une portion de droite délimitée par deux points appelés extrémités ?",
+          "answer": "Un segment, ou segment de droite.",
+          "type": "Rouge"
+        },
+        {
+          "question": "Quelle est cette chanteuse : Aya Nakamura, Louane ou Miki ?",
+          "answer": "Miki.",
+          "type": "Repêchage"
+        },
+        {
+          "question": "Où trouve-t-on le marteau, l'enclume et l'étrier en anatomie ?",
+          "answer": "Dans l'oreille : ce sont les trois osselets de l'oreille moyenne.",
+          "type": "Banco"
+        },
+        {
+          "question": "Je plante un rosier : il mesure 30 cm plus la moitié de sa propre hauteur. Combien mesure le rosier ?",
+          "answer": "60 cm.",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-06-10",
+      "source_id": "170abf0e-ab04-4f33-98b9-8c633a3a362c",
+      "title": "à Briouze | spécial jeunes",
+      "questions": [
+        {
+          "question": "Quel est le nom de cette forme de devinette qui se présente de la façon suivante : « Mon premier est..., mon second est..., et mon tout est... » ?",
+          "answer": "Une charade.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel nom a été donné à l'explosion qui serait à l'origine de l'expansion de l'univers ?",
+          "answer": "Le Big Bang.",
+          "type": "Bleu"
+        },
+        {
+          "question": "À quel artiste doit-on les œuvres suivantes : La Seine, La Dame à l'Hermine, L'Homme de Vitruve ?",
+          "answer": "Léonard de Vinci.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quelle expression, en deux mots, désigne depuis 1789 la société d'avant la Révolution ?",
+          "answer": "L'Ancien Régime.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Comment épelle-t-on le mot « chaos » dans le sens de désordre grave ?",
+          "answer": "C-H-A-O-S.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel nom donne-t-on aux vertèbres qui se situent tout en haut de la colonne vertébrale ?",
+          "answer": "Les vertèbres cervicales.",
+          "type": "Rouge"
+        },
+        {
+          "question": "À partir de l'extrait audio dans lequel on entend « S'il te plaît, dessine-moi un mouton », ce conte est-il Pierre et le loup, Le Petit Poucet ou Le Petit Prince ?",
+          "answer": "Le Petit Prince.",
+          "type": "Repêchage"
+        },
+        {
+          "question": "Combien un être humain possède-t-il de phalanges dans chacune de ses mains ?",
+          "answer": "14.",
+          "type": "Banco"
+        },
+        {
+          "question": "Comment appelle-t-on le fait que la Terre tourne autour du Soleil, en 365 jours et quelques ?",
+          "answer": "La révolution.",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-06-03",
+      "source_id": "99c7c87b-87b6-4ed4-907a-5ead76968374",
+      "title": "à Cabourg | spécial jeunes",
+      "questions": [
+        {
+          "question": "Quel est le nom donné dans l’Égypte antique aux représentations symboliques marquées par les signes caractéristiques de l’écriture ?",
+          "answer": "Les hiéroglyphes.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Que signifie l’expression française « se tourner les pouces » ?",
+          "answer": "Ne rien faire, paresser.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quelle est la différence fondamentale entre une planète et une étoile ?",
+          "answer": "Une étoile émet de la lumière, tandis qu’une planète n’en émet pas ; elle peut seulement réfléchir la lumière émise par les étoiles.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Qu’étudie un arachnologue ?",
+          "answer": "Les arachnides, notamment les araignées et les scorpions.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel est le nom du championnat de France de rugby, équivalent en rugby de la Ligue 1 de football ?",
+          "answer": "Le Top 14.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Comment conjugue-t-on le verbe « plaire » à la deuxième personne du pluriel du passé simple ?",
+          "answer": "Vous plûtes.",
+          "type": "Rouge"
+        },
+        {
+          "question": "Quel est ce film tiré d’un roman d’aventure, d’après l’extrait diffusé où apparaissent notamment Aramis et Portos ? Choisir entre « L’Île au trésor », « Les Trois Mousquetaires » et « Le Tour du monde en 80 jours ».",
+          "answer": "Les Trois Mousquetaires, film de Richard Lester de 1973, d’après Alexandre Dumas.",
+          "type": "Repêchage"
+        },
+        {
+          "question": "Dans une école, le nombre d’élèves a augmenté de 20 % cette année. Sachant que le nombre d’élèves cette année est de 960, combien y avait-il d’élèves l’année dernière ?",
+          "answer": "800 élèves.",
+          "type": "Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-05-27",
+      "source_id": "bd45382a-b414-443b-9088-5204b6cc9748",
+      "title": "à Saint-Denis | spécial jeunes",
+      "questions": [
+        {
+          "question": "Sur quoi trouve-t-on des étamines et des pistils ?",
+          "answer": "Sur des fleurs.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quelle partie du corps soigne un podologue ?",
+          "answer": "Les pieds.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quelle nation a pour symbole le poireau ?",
+          "answer": "Le Pays de Galles.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est le nom romain d'Athéna, déesse grecque de la guerre et de la sagesse ?",
+          "answer": "Minerve.",
+          "type": "Blanche"
+        },
+        {
+          "question": "À quelle classe d'animaux appartiennent les chauves-souris ?",
+          "answer": "Aux mammifères.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Qui est l'auteur des mangas One Piece ?",
+          "answer": "Eiichiro Oda.",
+          "type": "Rouge"
+        },
+        {
+          "question": "En mythologie grecque et romaine, qui sont les dieux de l'amour ?",
+          "answer": "Éros chez les Grecs et Cupidon chez les Romains.",
+          "type": "Banco"
+        },
+        {
+          "question": "Comment s'appelle ce signe typographique ressemblant à une étoile qui indique un renvoi ou une note explicative ?",
+          "answer": "Un astérisque.",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-05-20",
+      "source_id": "0ceb2df0-0183-4507-bea3-432d755d92a2",
+      "title": "à Méré | jeunes",
+      "questions": [
+        {
+          "question": "Comment appelle-t-on le dindon femelle ?",
+          "answer": "La dinde",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est le nom de la ligne imaginaire qui partage la Terre en deux hémisphères ?",
+          "answer": "L'Équateur",
+          "type": "Bleu"
+        },
+        {
+          "question": "Parfois, à la fin d'une phrase, on écrit « ETC » ; qu'est-ce que cela veut dire ?",
+          "answer": "Et cetera",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quelle est la capitale administrative de la région Bourgogne-Franche-Comté ?",
+          "answer": "Dijon",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel est ce mot de six lettres ne comprenant qu'une seule voyelle qui nous vient directement d'Égypte ? Si l'on remplace le i par un y, il désigne aussi une race de chats.",
+          "answer": "Le Sphinx",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel est le nom de la méchante qui veut se faire confectionner un manteau avec la peau des petits dalmatiens dans un film d'animation célèbre ?",
+          "answer": "Cruella",
+          "type": "Rouge"
+        },
+        {
+          "question": "Un gâteau est coupé en douze parts égales. Si je mange les trois quarts du gâteau, combien aurai-je mangé de parts ?",
+          "answer": "Neuf parts",
+          "type": "Banco"
+        },
+        {
+          "question": "Quel est le nom du singe de l'île de Bornéo, au pelage brun-roux, arboricole, au nez très proéminent qui grandit tout au long de sa vie, appelé aussi long nez ou singe à trompe ?",
+          "answer": "Le nasique",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-05-13",
+      "source_id": "72aabf83-4cc2-4998-aab2-fed1f5c1a95b",
+      "title": "à Serquigny | spécial jeunes",
+      "questions": [
+        {
+          "question": "Dans quelle ville est situé le mont du Pain de Sucre ?",
+          "answer": "Rio de Janeiro",
+          "type": "Bleu"
+        },
+        {
+          "question": "De qui Jolly Jumper est-il le cheval ?",
+          "answer": "Lucky Luke",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel mot lié à l'orage désigne aussi une pâtisserie ?",
+          "answer": "L'éclair",
+          "type": "Bleu"
+        },
+        {
+          "question": "Dans quel pays peut-on voir le monument en marbre blanc du Taj Mahal ?",
+          "answer": "En Inde",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel est le nom donné à un joueur de badminton ?",
+          "answer": "Badiste",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel écrivain, poète et romancier français s'est exilé à Guernesey en 1852 ?",
+          "answer": "Victor Hugo",
+          "type": "Rouge"
+        },
+        {
+          "question": "Parmi les mots château, gâteau, plateau et râteau, lequel ne prend pas d'accent circonflexe ?",
+          "answer": "Plateau",
+          "type": "Banco"
+        },
+        {
+          "question": "Épeler sans erreur le mot « acolyte ».",
+          "answer": "A-C-O-L-Y-T-E",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-05-06",
+      "source_id": "a497e9b2-a177-4855-a598-f6befc9a9944",
+      "title": "à Collégien | spécial jeunes",
+      "questions": [
+        {
+          "question": "À quel groupe de vertébrés appartient la tortue ?",
+          "answer": "Les reptiles",
+          "type": "Bleu"
+        },
+        {
+          "question": "Dans les albums d'Astérix, comment s'appelle le druide ?",
+          "answer": "Panoramix",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel phénomène naturel est mesuré avec l'échelle de Richter ?",
+          "answer": "Les tremblements de terre, ou séismes",
+          "type": "Bleu"
+        },
+        {
+          "question": "Qu'est-ce qu'un badiste ? Que fait un badiste ?",
+          "answer": "C'est un joueur de badminton",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel est le nom du mouvement artistique du début du XXe siècle caractérisé par l'utilisation de formes géométriques et de couleurs vives pour représenter des objets et des scènes de manière abstraite ?",
+          "answer": "Le cubisme",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel événement a réuni Buzz, Michael et Neil en 1969 ?",
+          "answer": "La mission Apollo 11, marquée par le premier pas de l'homme sur la Lune",
+          "type": "Rouge"
+        },
+        {
+          "question": "Comment s'appelait le roi de Phrygie, en Lydie, à peu près l'actuelle Turquie, connu pour sa légendaire richesse ?",
+          "answer": "Crésus",
+          "type": "Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-04-29",
+      "source_id": "8798f0fb-3f43-45a2-b82b-d0bcc5cdf350",
+      "title": "à Saints-en-Puisaye | jeunes",
+      "questions": [
+        {
+          "question": "De quoi parle-t-on si on qualifie une chose d’océan, ciel, pervenche, opaline, cobalt, ardoise ? À quoi cela fait-il référence ?",
+          "answer": "Au bleu, à la couleur bleue et à ses variations.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Comment s’écrit le mot « hippopotame » ?",
+          "answer": "H-I-P-P-O-P-O-T-A-M-E (trois P).",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quelle est la différence entre un fleuve et une rivière ?",
+          "answer": "Un fleuve se jette dans un océan ou dans la mer, à quelques exceptions près, tandis qu’une rivière se jette dans un autre cours d’eau.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quelle est l’unité de mesure de température utilisée couramment dans le monde ?",
+          "answer": "Le degré Celsius.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel est le nom du plus grand lézard terrestre ?",
+          "answer": "Le dragon de Komodo, également appelé varan de Komodo.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Dans la mythologie grecque, qui est le dieu des messagers ou messager des dieux ?",
+          "answer": "Hermès.",
+          "type": "Rouge"
+        },
+        {
+          "question": "À partir de l’extrait audio, quel est le titre du film : « Une nuit au zoo », « Une nuit au musée » ou « Une nuit en enfer » ?",
+          "answer": "Une nuit au zoo.",
+          "type": "Repêchage"
+        },
+        {
+          "question": "Comment appelle-t-on une personne qui vit dans une grotte ou une demeure percée dans la roche ?",
+          "answer": "Un ou une troglodyte.",
+          "type": "Banco"
+        },
+        {
+          "question": "Dans le cadre des premiers secours, que signifie l’abréviation PLS ?",
+          "answer": "Position latérale de sécurité.",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-04-22",
+      "source_id": "caf2f163-c03c-46ff-8c86-5605b18a778b",
+      "title": "à Mesves-sur-Loire | jeunes",
+      "questions": [
+        {
+          "question": "Quels personnages de bande dessinée sont prénommés Joe, William, Jack et Averell ?",
+          "answer": "Les frères Dalton (les Dalton).",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est le seul félin vivant en meute et chassant en meute ?",
+          "answer": "Le lion.",
+          "type": "Bleu"
+        },
+        {
+          "question": "À quels nombres correspondent XL et LX en chiffres romains ?",
+          "answer": "XL = 40 et LX = 60.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel mouvement de jeunesse a été créé en 1907 par le militaire britannique Robert Baden-Powell ?",
+          "answer": "Le scoutisme.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel peuple venu d'Asie centrale a envahi l'Empire romain aux IVe et Ve siècles après Jésus-Christ ?",
+          "answer": "Les Huns.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Comment appelle-t-on un important regroupement de poissons de la même espèce qui nagent ensemble ?",
+          "answer": "Un banc de poissons.",
+          "type": "Rouge"
+        },
+        {
+          "question": "Quelle ville européenne possède deux monuments emblématiques : l'un datant du XVIIe siècle et mesurant 55 centimètres de haut, l'autre du XXe siècle et mesurant environ 100 mètres de haut ?",
+          "answer": "Bruxelles.",
+          "type": "Banco"
+        },
+        {
+          "question": "Quel est le titre du roman dont Edmond Dantès est le héros ?",
+          "answer": "Le Comte de Monte-Cristo.",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-04-15",
+      "source_id": "fdd78ecd-7dcf-455f-bc27-07809d4e971a",
+      "title": "à Espira-de-l'Agly | jeunes",
+      "questions": [
+        {
+          "question": "Dans les BD d'Hergé, quelle est la profession de Tintin ?",
+          "answer": "Journaliste, reporter",
+          "type": "Bleu"
+        },
+        {
+          "question": "Où suis-je si le mois de juillet devance le mois de juin ?",
+          "answer": "Dans le dictionnaire",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel élément chimique a pour symbole Pb ?",
+          "answer": "Le plomb",
+          "type": "Bleu"
+        },
+        {
+          "question": "Citez trois modes de cuisson des œufs.",
+          "answer": "À la coque, au plat et durs",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quelle est la différence entre le foin et la paille ?",
+          "answer": "Le foin est de l'herbe coupée très sèche qui nourrit les animaux ; la paille est constituée des tiges de blé et sert généralement de litière aux animaux",
+          "type": "Blanche"
+        },
+        {
+          "question": "Dans quel sport Tony Estanguet est-il devenu champion olympique ?",
+          "answer": "Le canoë-kayak, plus précisément le canoë monoplace",
+          "type": "Rouge"
+        },
+        {
+          "question": "À partir de l'énigme « Il n'a pas une minute à perdre. Il vole de jour comme de nuit. C'est un insecte multicolore issu d'une chrysalide. Qui est-il ? », quel personnage d'émission de télévision est-ce : Passe-Partout, Passe-Muraille ou le Père Fouras ?",
+          "answer": "Le Père Fouras",
+          "type": "Repêchage"
+        },
+        {
+          "question": "La péninsule Ibérique est composée de deux pays : l'Espagne et quel autre pays ?",
+          "answer": "Le Portugal",
+          "type": "Banco"
+        },
+        {
+          "question": "Quel compositeur, devenu progressivement sourd dès l'âge de 27 ans, a continué à composer jusqu'à sa mort en 1827, notamment de célèbres symphonies ?",
+          "answer": "Ludwig van Beethoven",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-04-08",
+      "source_id": "4ef159d0-be04-401a-9325-6eb2b57becbe",
+      "title": "à Issel | spécial jeunes",
+      "questions": [
+        {
+          "question": "Quel est ce mot de sept lettres qui désigne la perte de la mémoire, partielle ou totale, et contient les mêmes lettres que le mot « semaine » dans un ordre différent ?",
+          "answer": "Amnésie",
+          "type": "Bleu"
+        },
+        {
+          "question": "Qu'est-ce que l'ostréiculture ? Que fait un ostréiculteur ?",
+          "answer": "L'élevage des huîtres",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel fleuve coule sous le pont Mirabeau ?",
+          "answer": "La Seine",
+          "type": "Bleu"
+        },
+        {
+          "question": "Le cheval hennit, la vache meugle et le mouton bêle : que fait l'âne dans le même esprit ?",
+          "answer": "Il brait (verbe braire)",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel est ce fruit, symbole régional de la Lorraine, qui est une délicieuse prune jaune tachetée de rouge ?",
+          "answer": "La mirabelle",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel est le nom du détroit qui se trouve entre l'Espagne et le Maroc ?",
+          "answer": "Le détroit de Gibraltar",
+          "type": "Rouge"
+        },
+        {
+          "question": "L'extrait audio entendu provient-il du film « Le Seigneur des Anneaux », de « Le Règne animal » ou de « Les Animaux fantastiques » ?",
+          "answer": "Les Animaux fantastiques",
+          "type": "Repêchage"
+        },
+        {
+          "question": "Combien de X comporte la phrase « Je veux et j'exige d'exquises excuses » ?",
+          "answer": "4",
+          "type": "Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-04-01",
+      "source_id": "c91c2860-b937-434f-9f50-805564ffbf1f",
+      "title": "à Auboué | spécial jeunes",
+      "questions": [
+        {
+          "question": "Qu'est-ce qu'un tintinophile ?",
+          "answer": "Un amateur, un fan ou un collectionneur des albums de Tintin.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Dans le système solaire, quelle est la planète la plus éloignée du Soleil ?",
+          "answer": "Neptune.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est le cadre dans lequel se déroule le roman d'Agatha Christie intitulé Le Crime de l'Orient-Express ?",
+          "answer": "Dans un train, à bord de l'Orient-Express.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel grand événement a marqué le cinéma en 1927 ?",
+          "answer": "L'invention du cinéma parlant.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quelle est la capitale fédérale du Brésil ?",
+          "answer": "Brasilia.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Bacchus est le dieu du vin et de la vigne chez les Romains. Quel est son équivalent chez les Grecs ?",
+          "answer": "Dionysos.",
+          "type": "Rouge"
+        },
+        {
+          "question": "Quel est ce film d'aventure dont un extrait est diffusé (parmi Les Trois Mousquetaires, Robin des Bois ou Hook) ?",
+          "answer": "Robin des Bois, la véritable histoire, film de 2015 avec Max Boublil.",
+          "type": "Repêchage"
+        },
+        {
+          "question": "Dans quelle discipline cycliste la France a-t-elle obtenu trois médailles d'or, d'argent et de bronze aux Jeux olympiques de Paris 2024 ?",
+          "answer": "Le BMX (Bicycle Motocross).",
+          "type": "Banco"
+        },
+        {
+          "question": "En médecine, quel est le suffixe que l'on ajoute à un nom d'organe pour préciser que celui-ci est l'objet d'une inflammation ?",
+          "answer": "-ite.",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-03-25",
+      "source_id": "cc3229a5-89a3-4143-a6e7-d39773c147a7",
+      "title": "à Kanfen | spécial jeunes",
+      "questions": [
+        {
+          "question": "La hase est la femelle et le bouquin est le mâle, mais de quel animal ?",
+          "answer": "Du lièvre.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Citez un animal de la famille des camélidés.",
+          "answer": "Le dromadaire.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Le 28 juin 1919, un traité a été signé au château de Versailles. À quoi ce traité a-t-il mis fin ?",
+          "answer": "À la Première Guerre mondiale.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Que signifie le symbole composé de trois flèches vertes formant une sorte de ruban de Möbius en forme de triangle ?",
+          "answer": "Le tri, car l'emballage est recyclable (symbole du recyclage).",
+          "type": "Blanche"
+        },
+        {
+          "question": "Citez trois mots de la langue française se terminant par « oix » au singulier.",
+          "answer": "Voix, choix, croix.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel était ce chien qui gardait les enfers chez les Grecs ?",
+          "answer": "Cerbère.",
+          "type": "Rouge"
+        },
+        {
+          "question": "Quel est le plus grand pays d'Afrique, celui qui a la plus grande superficie ?",
+          "answer": "L'Algérie.",
+          "type": "Banco"
+        },
+        {
+          "question": "Quel est le nom du pays le plus peuplé au monde de nos jours ?",
+          "answer": "L'Inde.",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-03-18",
+      "source_id": "86c78a62-4bf2-4341-88dc-bc434adcfd59",
+      "title": "à Ovifat (Belgique) | jeunes",
+      "questions": [
+        {
+          "question": "Qu'est-ce qui mesure 42 km 195 ?",
+          "answer": "Un marathon.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est le résultat de l'addition des cinq premiers chiffres impairs ?",
+          "answer": "25.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Comment écrit-on le mot « schtroumpf » ?",
+          "answer": "S-C-H-T-R-O-U-M-P-F.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quelle organisation internationale a son siège à Haren, une section de la ville de Bruxelles ?",
+          "answer": "L'OTAN, Organisation du traité de l'Atlantique Nord.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quelle expression emploie-t-on au jeu de dames quand l'adversaire devait prendre votre pion mais ne l'a pas fait ?",
+          "answer": "« Souffler n'est pas joué. »",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel nom porte le quartier général de la police londonienne ?",
+          "answer": "Scotland Yard.",
+          "type": "Rouge"
+        },
+        {
+          "question": "Que signifient les lettres BG sur les plaques d'immatriculation des véhicules ?",
+          "answer": "La Bulgarie.",
+          "type": "Banco"
+        },
+        {
+          "question": "Réciter les cinq dernières lettres de l'alphabet en sens inverse en commençant par Z.",
+          "answer": "Z, Y, X, W, V.",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-03-11",
+      "source_id": "e1bc6aa3-281e-48cc-8053-79a3747a67f0",
+      "title": "à Nontron | spécial jeunes",
+      "questions": [
+        {
+          "question": "Quel est le fruit à l'origine du cidre ?",
+          "answer": "La pomme",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel mot désigne à la fois une position surélevée d'où les orateurs s'adressaient à la foule, une galerie surélevée dans une église, une structure avec gradins et un article d'opinion publié dans un journal ?",
+          "answer": "Tribune",
+          "type": "Bleu"
+        },
+        {
+          "question": "Comment épelez-vous correctement le mot « quiconque » ?",
+          "answer": "Q-U-I-C-O-N-Q-U-E",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quelles sont les trois couleurs primaires ?",
+          "answer": "Bleu, jaune et rouge",
+          "type": "Blanche"
+        },
+        {
+          "question": "Sous quel autre nom connaît-on le chifumi ?",
+          "answer": "Pierre-feuille-ciseaux",
+          "type": "Blanche"
+        },
+        {
+          "question": "Convertissez en pourcentage la fraction 1/20.",
+          "answer": "5 %",
+          "type": "Rouge"
+        },
+        {
+          "question": "À partir de l'extrait de chanson diffusé, reconnaissez-vous le chanteur : Oxmo Puccino, Damso ou Orelsan ?",
+          "answer": "Orelsan",
+          "type": "Repêchage"
+        },
+        {
+          "question": "Quelle fonction Louis Napoléon Bonaparte a-t-il été le premier à occuper en France entre 1848 et 1852 ?",
+          "answer": "Président de la République",
+          "type": "Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-03-04",
+      "source_id": "34665f0f-cd5e-448e-bf95-3d9f796da811",
+      "title": "à Nexon | spécial jeunes",
+      "questions": [
+        {
+          "question": "Quel est le nom du directeur de Poudlard, l'école de sorcellerie dans Harry Potter ?",
+          "answer": "Dumbledore",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est le nom du fleuve qui traverse la ville de Londres ?",
+          "answer": "La Tamise",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel proverbe faut-il compléter : « Quand le chat n'est pas là... » ?",
+          "answer": "Les souris dansent",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel animal est élevé sur des bouchots ?",
+          "answer": "Les moules",
+          "type": "Blanche"
+        },
+        {
+          "question": "Que signifie l'acronyme USA ?",
+          "answer": "United States of America (États-Unis d'Amérique)",
+          "type": "Blanche"
+        },
+        {
+          "question": "À quelle famille de mammifères appartiennent les chiens ?",
+          "answer": "Les canidés",
+          "type": "Rouge"
+        },
+        {
+          "question": "Question de cinéma : un homme demande à ajouter une garantie à son assurance pour un ours ; de quel film provient cet extrait ?",
+          "answer": "Paddington",
+          "type": "Repêchage"
+        },
+        {
+          "question": "Dans la mythologie grecque, quel dieu était le dieu de la mer, des séismes et des chevaux ?",
+          "answer": "Poséidon",
+          "type": "Banco"
+        },
+        {
+          "question": "Quel animal est le symbole du Fonds mondial pour la nature (WWF) ?",
+          "answer": "Un panda",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-02-25",
+      "source_id": "89cf0998-da30-4388-9002-06165455c954",
+      "title": "à La-Chartre-sur-le-Loir | jeunes",
+      "questions": [
+        {
+          "question": "Comment appelle-t-on une piste destinée aux courses de chevaux ?",
+          "answer": "Un hippodrome.",
+          "type": "Bleu"
+        },
+        {
+          "question": "En degrés, combien fait un angle droit ?",
+          "answer": "90 degrés.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Sous quel nom connaît-on mieux le dramaturge et auteur dramatique français Jean-Baptiste Poquelin ?",
+          "answer": "Molière.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Dans la mythologie égyptienne, quel personnage représentant un lion à tête humaine gardait les nécropoles ?",
+          "answer": "Le sphinx.",
+          "type": "Blanche"
+        },
+        {
+          "question": "À côté de quelle ville se trouve le Futuroscope ?",
+          "answer": "Poitiers.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel est l'auteur de la célèbre phrase « Être ou ne pas être, telle est la question » ?",
+          "answer": "Shakespeare.",
+          "type": "Rouge"
+        },
+        {
+          "question": "Citez un exemple de mégalithe.",
+          "answer": "Un ménir.",
+          "type": "Banco"
+        },
+        {
+          "question": "À quel infra-ordre de mammifères appartiennent les animaux qui peuvent respirer en surface grâce à un évent ?",
+          "answer": "Les cétacés.",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-02-18",
+      "source_id": "8434d616-e351-43a2-a258-426b5bf8c69d",
+      "title": "à Saint-Clément | spécial jeunes",
+      "questions": [
+        {
+          "question": "À quel moment de l'année déguste-t-on en Provence les 13 desserts ?",
+          "answer": "À Noël, lors du réveillon de Noël, le 24 décembre au soir.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est le nom de ce scientifique né à Dole, dans le département du Jura, à qui l'on doit notamment la découverte du vaccin contre la rage ?",
+          "answer": "Louis Pasteur.",
+          "type": "Bleu"
+        },
+        {
+          "question": "De quelle chaîne de montagne le pic de l'Aneto est-il le point culminant ?",
+          "answer": "Les Pyrénées.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel mot désigne une durée de 10 ans ?",
+          "answer": "Une décennie.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quelle est la faute dans la phrase suivante : « Pour me protéger de l'averse, je me suis abrité dans un espèce de cabanon » ?",
+          "answer": "Il faut dire « une espèce de cabanon » : « espèce » est toujours féminin.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel est le pays d'origine du chihuahua ?",
+          "answer": "Le Mexique.",
+          "type": "Rouge"
+        },
+        {
+          "question": "Sur une pendule en chiffres romains, pour faire un tour complet de cadran, combien de fois la grande aiguille passe-t-elle devant un X (un 10) ?",
+          "answer": "4 fois.",
+          "type": "Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-02-11",
+      "source_id": "6bab2f96-09e7-4bda-bce2-f6339513530b",
+      "title": "à Volx | spécial jeunes",
+      "questions": [
+        {
+          "question": "Quel est l'ingrédient principal d'un gratin dauphinois ?",
+          "answer": "La pomme de terre",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est le nom du département français dont le chef-lieu est Lille et qui est aussi le nom d'un point cardinal ?",
+          "answer": "Le Nord",
+          "type": "Bleu"
+        },
+        {
+          "question": "De quel pays la ville d'Ankara est-elle la capitale ?",
+          "answer": "La Turquie",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est ce grand vautour américain d'environ 3 mètres d'envergure, dont une espèce vit dans les Andes et l'autre dans les montagnes du sud de la Californie ?",
+          "answer": "Le condor",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel nom est donné à la salle où l'on pratique les arts martiaux ?",
+          "answer": "Le dojo",
+          "type": "Blanche"
+        },
+        {
+          "question": "Qu'utilisent les golfeurs pour frapper la balle ?",
+          "answer": "Un club",
+          "type": "Rouge"
+        },
+        {
+          "question": "Dans quel pays se trouve l'Aconcagua, le plus haut sommet d'Amérique du Sud, point culminant de la cordillère des Andes ?",
+          "answer": "L'Argentine",
+          "type": "Banco"
+        },
+        {
+          "question": "Quelle personnalité repose dans le cimetière de Colombey-les-Deux-Églises, en Haute-Marne, depuis 1970 ?",
+          "answer": "Charles de Gaulle",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-02-04",
+      "source_id": "bb4e23a2-0f62-4174-bac6-bc23da15b849",
+      "title": "à Monteux | spécial jeunes",
+      "questions": [
+        {
+          "question": "Quel élément représente environ 60 % du poids total du corps humain ?",
+          "answer": "L'eau",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est le nom du fleuve qui traverse 11 pays africains, mesure plus de 6 600 kilomètres et est considéré comme le plus long fleuve du monde selon certaines sources ?",
+          "answer": "Le Nil",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est ce palmipède pourvu d'un long bec et d'une poche sous le bec lui permettant d'emmagasiner une réserve de poissons ?",
+          "answer": "Le pélican",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel résultat obtient-on en multipliant tous les chiffres d'un clavier ?",
+          "answer": "Zéro",
+          "type": "Blanche"
+        },
+        {
+          "question": "Dans quelle ville se situe la Villa Médicis ?",
+          "answer": "Rome",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel est le nom de cette course à la voile prestigieuse autour du monde qui se déroule tous les quatre ans, en solitaire et sans escale, qui commence et se termine aux Sables-d'Olonne et suit un parcours de près de 24 000 milles nautiques en passant par les Trois Caps et l'Antarctique ?",
+          "answer": "Le Vendée Globe",
+          "type": "Rouge"
+        },
+        {
+          "question": "Quand j'avais 10 ans, ma sœur avait la moitié de mon âge. Aujourd'hui, j'ai 90 ans. Quel est l'âge de ma sœur ?",
+          "answer": "85 ans",
+          "type": "Banco"
+        },
+        {
+          "question": "Quel est le nom de cette ville traversée par la Loire, où se situe le château des ducs de Bretagne, connue pour ses îles et pour ses Machines de l'île, notamment un grand éléphant, et qui est le chef-lieu de la Loire-Atlantique ?",
+          "answer": "Nantes",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-01-28",
+      "source_id": "5e15eddb-c0ee-44e4-b7d5-82601b20fd78",
+      "title": "à Bagnols-sur-Cèze | jeunes",
+      "questions": [
+        {
+          "question": "Quel est l'organe du corps humain qui filtre le sang et qui produit l'urine ?",
+          "answer": "Les reins",
+          "type": "Bleu"
+        },
+        {
+          "question": "Qu'est-ce qui caractérise une personne polyglotte ?",
+          "answer": "Elle parle plusieurs langues",
+          "type": "Bleu"
+        },
+        {
+          "question": "Sous quel nom est plus connu le roi Charles le Grand ?",
+          "answer": "Charlemagne",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quelle expression incluant des noms de membres du corps humain signifie abandonner ou renoncer face à une situation difficile ?",
+          "answer": "Baisser les bras",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quelle est la capitale de la Suède ?",
+          "answer": "Stockholm",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel est le nom du peintre à qui l'on doit Guernica ?",
+          "answer": "Picasso",
+          "type": "Rouge"
+        },
+        {
+          "question": "Quel est l'intrus dans cette liste d'animaux : anguilles, raies, milan, sole, perche ?",
+          "answer": "Le milan, un rapace, alors que les autres sont des poissons",
+          "type": "Banco"
+        },
+        {
+          "question": "Parmi ces trois célébrités — Verdi, Gauguin et Rodin — qui est musicien, qui est peintre et qui est sculpteur ?",
+          "answer": "Verdi est musicien, Gauguin est peintre et Rodin est sculpteur",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-01-21",
+      "source_id": "a5b1f695-2035-46fd-a459-722156e95810",
+      "title": "à Herbignac | jeunes",
+      "questions": [
+        {
+          "question": "Dans quelle ville du monde peut-on visiter la Cité interdite ?",
+          "answer": "Pékin",
+          "type": "Bleu"
+        },
+        {
+          "question": "Qui a peint une série de Tournesols ?",
+          "answer": "Vincent Van Gogh",
+          "type": "Bleu"
+        },
+        {
+          "question": "Sous quel nom connaît-on le personnage de dessin animé qui était nommé à l'origine Mortimer ?",
+          "answer": "Mickey Mouse",
+          "type": "Bleu"
+        },
+        {
+          "question": "De quelle célèbre statue installée dans le port de Copenhague en 1913 s'agit-il ?",
+          "answer": "La Petite Sirène",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel est l'auteur qui a imaginé un sous-marin nommé le Nautilus ?",
+          "answer": "Jules Verne",
+          "type": "Blanche"
+        },
+        {
+          "question": "À l'instar d'« anglophone », quel mot emploie-t-on pour désigner quelqu'un qui parle espagnol ?",
+          "answer": "Hispanophone",
+          "type": "Rouge"
+        },
+        {
+          "question": "Que permet de mesurer l'échelle de Beaufort ?",
+          "answer": "La vitesse du vent",
+          "type": "Banco"
+        },
+        {
+          "question": "Quel est le nom d'une ancienne ville de Turquie, aujourd'hui Ankara, qui a donné son nom à une race de chats, de chèvres et de lapins à poils longs et soyeux ?",
+          "answer": "Angora",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-01-14",
+      "source_id": "b3daac6a-a2f6-4b77-926b-eb34af10d626",
+      "title": "à Saint-Gelais | jeunes",
+      "questions": [
+        {
+          "question": "Quel est le nom du cheval de Lucky Luke ?",
+          "answer": "Jolly Jumper",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quelle est la nature du mot « vite » dans la phrase « Je cours vite » ?",
+          "answer": "Un adverbe",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel instrument permet de voir ou de lire la pression atmosphérique ?",
+          "answer": "Un baromètre",
+          "type": "Bleu"
+        },
+        {
+          "question": "Comment s'écrit le mot « grille-pain » au pluriel ?",
+          "answer": "« grille-pain », sans S : le mot est invariable",
+          "type": "Blanche"
+        },
+        {
+          "question": "Pouvez-vous citer un fromage à pâte persillée ?",
+          "answer": "Le roquefort",
+          "type": "Blanche"
+        },
+        {
+          "question": "Comment épelle-t-on le mot « consensus » ?",
+          "answer": "C-O-N-S-E-N-S-U-S",
+          "type": "Rouge"
+        },
+        {
+          "question": "En 1931, l'ingénieur américain Charles Darrow, alors au chômage, a inventé un jeu de société en s'inspirant d'un jeu qui existait, le jeu du propriétaire foncier. Quel est le nom de ce jeu ?",
+          "answer": "Le Monopoly",
+          "type": "Banco"
+        },
+        {
+          "question": "Il existe une île qui s'appelle la Tasmanie ; elle se trouve au sud-sud-est d'un pays-continent. Lequel ?",
+          "answer": "L'Australie",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2026-01-07",
+      "source_id": "fd642b6a-5784-4126-82ad-17d6bb7cba21",
+      "title": "à Fontaine-le-Comte | jeunes",
+      "questions": [
+        {
+          "question": "Où travaillent les députés ?",
+          "answer": "Principalement à l'Assemblée nationale, et aussi dans leur circonscription.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est le nom scientifique de notre espèce, nous les humains ?",
+          "answer": "Homo sapiens.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Dans quelle œuvre trouve-t-on Aragog ?",
+          "answer": "Dans Harry Potter.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Qu'est-ce qui produit le phénomène de l'éclipse solaire ?",
+          "answer": "La Lune passe entre le Soleil et la Terre et se place devant le Soleil.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Comment appelle-t-on le petit du lapin ?",
+          "answer": "Un lapereau.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Où sont inhumés Victor Hugo, Jean Moulin et Robert Badinter ?",
+          "answer": "Au Panthéon, à Paris.",
+          "type": "Rouge"
+        },
+        {
+          "question": "Qu'est-ce qu'un insecte hématophage ?",
+          "answer": "Un insecte qui se nourrit de sang.",
+          "type": "Banco"
+        }
+      ]
+    },
+    {
+      "date": "2025-12-31",
+      "source_id": "75069bb1-a8c1-4bbd-afe8-23dbb43edf78",
+      "title": "à Dortan | spécial jeunes",
+      "questions": [
+        {
+          "question": "Que signifie l'adjectif « nippon » ? Quel est son synonyme ?",
+          "answer": "Japonais",
+          "type": "Bleu"
+        },
+        {
+          "question": "Comment s'appelle la danse de couple à trois temps qui se danse en tournant sur soi-même et que l'on associe notamment à Vienne ?",
+          "answer": "La valse",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est le nom d'un collectionneur de timbres ?",
+          "answer": "Philatéliste",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quelle ville habitent les Lisboètes ?",
+          "answer": "Lisbonne",
+          "type": "Blanche"
+        },
+        {
+          "question": "Aux échecs, comment s'appelle la pièce qui peut se déplacer d'autant de cases que souhaité, verticalement ou horizontalement, tant qu'aucune autre pièce ne lui fait obstacle ?",
+          "answer": "La tour",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quand le chat n'est pas là…",
+          "answer": "Les souris dansent",
+          "type": "Rouge"
+        },
+        {
+          "question": "En quelle langue est chantée cette chanson ?",
+          "answer": "L'italien",
+          "type": "Repêchage"
+        },
+        {
+          "question": "Quel est le nom des oiseaux que l'on trouve notamment en Camargue, connus pour leurs couleurs et pour leur majesté ?",
+          "answer": "Les flamants roses",
+          "type": "Banco"
+        },
+        {
+          "question": "Quels sont les deux parallèles du globe appelés l'un du Cancer et l'autre du Capricorne ?",
+          "answer": "Les tropiques",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2025-12-17",
+      "source_id": "e4a54c5b-8d83-461e-b266-e76e3ef8f221",
+      "title": "à Saint-Usuge | spécial jeunes",
+      "questions": [
+        {
+          "question": "Je suis une voyelle, je me trouve entre le G et le L, je suis au milieu de la fin et au bout de la paroi. Que suis-je ?",
+          "answer": "Le I.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Combien y a-t-il de R dans le verbe « redémarrer » à l’infinitif ?",
+          "answer": "Quatre.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Dans le corps humain, que représente le nombre 206 ?",
+          "answer": "Le nombre total d’os à l’âge adulte.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel chanteur français décédé en 1981 écrivait des chansons aux textes littéraires, souvent teintées d’ironie, de tendresse et de provocation, et est aussi connu pour avoir mis en musique des poèmes de Villon, Hugo, Verlaine, Aragon, entre autres ?",
+          "answer": "Georges Brassens.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Comment s’écrit la locution latine « ex æquo », qui signifie égalité sur le même rang ?",
+          "answer": "E-X, A-E-Q-U-O : « ex æquo ».",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel est le nom de ce long chemin de randonnée qui part du Puy-en-Velay en Haute-Loire et se termine en Espagne devant une cathédrale ?",
+          "answer": "Le chemin de Saint-Jacques-de-Compostelle.",
+          "type": "Rouge"
+        }
+      ]
+    },
+    {
+      "date": "2025-12-10",
+      "source_id": "5e20f9aa-3d6b-4fc8-9942-1b88ad5c4ca1",
+      "title": "à Anteuil | spécial jeunes",
+      "questions": [
+        {
+          "question": "Que perd-on quand on est atteint de cécité ?",
+          "answer": "La vue.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Papi a fixé près de sa porte un appareil météo comportant un thermomètre et un baromètre. À quoi servent l'un et l'autre ?",
+          "answer": "Le thermomètre indique la température et le baromètre la pression atmosphérique.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Que signifie l'abréviation SPA ?",
+          "answer": "Société protectrice des animaux.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Comment appelle-t-on la cabine dans laquelle l'électeur s'installe pour préparer son bulletin de vote et le mettre dans l'enveloppe ?",
+          "answer": "Un isoloir.",
+          "type": "Blanche"
+        },
+        {
+          "question": "De quoi s'occupe un palefrenier ?",
+          "answer": "Il soigne les chevaux.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Comment s'appelait la physicienne et chimiste d'origine polonaise, double lauréate du prix Nobel, connue pour ses travaux sur la radioactivité ?",
+          "answer": "Marie Curie.",
+          "type": "Rouge"
+        },
+        {
+          "question": "Quel est le plus haut parmi ces monuments : la tour de Pise, la tour Eiffel, la grande pyramide de Gizeh ou la statue de la Liberté de New York ?",
+          "answer": "La tour Eiffel.",
+          "type": "Banco"
+        }
+      ]
+    },
+    {
+      "date": "2025-12-03",
+      "source_id": "d7ec39a7-8c44-4aeb-a725-24a271bbc067",
+      "title": "à Beaucourt | spécial jeunes",
+      "questions": [
+        {
+          "question": "Qu'étudie un ornithologue ?",
+          "answer": "Les oiseaux",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est le nom de la pastille en caoutchouc que l'on applique avec une colle spéciale sur une chambre à air de vélo pour réparer une crevaison ?",
+          "answer": "Rustine",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quels sont les trois mois du calendrier qui commencent systématiquement par un jour férié ?",
+          "answer": "Janvier, mai et novembre",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quelle est la nature grammaticale du mot « peut-être » ?",
+          "answer": "Adverbe",
+          "type": "Blanche"
+        },
+        {
+          "question": "Dans la mythologie grecque, de quoi Déméter est-elle la déesse ?",
+          "answer": "Des moissons et de l'agriculture",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel est le nom du plat traditionnel lyonnais composé d'une pâte faite de farine, d'œufs, de beurre et d'eau, souvent garni de poisson (notamment de brochet), de volaille ou de légumes, poché puis servi avec une sauce béchamel et du beurre d'écrevisse ?",
+          "answer": "Quenelle",
+          "type": "Rouge"
+        },
+        {
+          "question": "Quel est le nom d'un poisson qui est aussi celui d'une partie du cerveau jouant un rôle essentiel dans la mémoire et les repères dans l'espace ?",
+          "answer": "L'hippocampe",
+          "type": "Banco"
+        },
+        {
+          "question": "Quel volcan italien a enseveli la ville de Pompéi, notamment en l'an 79 ?",
+          "answer": "Le Vésuve",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2025-11-26",
+      "source_id": "4e4cbb0b-a2f7-4388-8377-c8bfa3023f4b",
+      "title": "À Morsang-sur-Orge | jeunes",
+      "questions": [
+        {
+          "question": "De quoi se nourrissent essentiellement les koalas ?",
+          "answer": "Des feuilles d'eucalyptus.",
+          "type": "Bleu"
+        },
+        {
+          "question": "À qui doit-on la gelée royale ?",
+          "answer": "Aux abeilles.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Qui est le sélectionneur de l'équipe de France masculine de football depuis 2012 ?",
+          "answer": "Didier Deschamps.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est le nom du tout premier album des aventures d'Astérix et Obélix, paru en 1961 ?",
+          "answer": "Astérix le Gaulois.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Comment appelle-t-on un joueur d'harmonica ?",
+          "answer": "Un harmoniciste.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Citer deux expressions avec le mot « poule ».",
+          "answer": "Avoir la chair de poule ; être une mère poule.",
+          "type": "Rouge"
+        },
+        {
+          "question": "Quel est le titre du film dont est extrait l'audio : « Mayday », « Les dents de la mer » ou « Godzilla » ?",
+          "answer": "Les dents de la mer.",
+          "type": "Repêchage"
+        },
+        {
+          "question": "Combien de pattes a une libellule ?",
+          "answer": "6 pattes.",
+          "type": "Banco"
+        },
+        {
+          "question": "Les Bouches de Bonifacio sont un détroit séparant deux îles : la Corse et quelle autre île ?",
+          "answer": "La Sardaigne.",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2025-11-19",
+      "source_id": "a5e6de1f-a5b4-4f23-88eb-d2ed8b1bfee1",
+      "title": "à Serres-Castet | jeunes",
+      "questions": [
+        {
+          "question": "Si je donne 10 coups de ciseaux dans un morceau de ficelle, combien aurai-je de morceaux ?",
+          "answer": "11 morceaux.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Comment nomme-t-on en poésie un vers de 12 syllabes ?",
+          "answer": "Un alexandrin.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Que signifie l'abréviation VTT ?",
+          "answer": "Vélo tout terrain.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est ce sport d'hiver qui combine le ski de fond (ski nordique) et le tir à la carabine ?",
+          "answer": "Le biathlon.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Citez trois noms de la langue française qui, au singulier, se terminent par un X.",
+          "answer": "Trois noms au singulier se terminant par X, par exemple : prix, houx, noix.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel est l'événement qui a été inauguré Porte de Versailles à Paris le 9 mars 1964 et qui a connu plus de 300 000 visiteurs ?",
+          "answer": "Le Salon de l'Agriculture (le premier Salon international de l'Agriculture).",
+          "type": "Rouge"
+        },
+        {
+          "question": "Quelle est cette musique ? Est-ce la musique du Mondial de football de 1998, du Téléthon ou des Jeux olympiques de Paris 2024 ?",
+          "answer": "La musique des Jeux olympiques de Paris 2024.",
+          "type": "Repêchage"
+        },
+        {
+          "question": "Quel nombre de paires de pattes obtient-on en additionnant celles d'un insecte et d'un canidé, moins celles d'une araignée ?",
+          "answer": "1 paire de pattes.",
+          "type": "Banco"
+        },
+        {
+          "question": "Le Groenland, malgré son côté insulaire, n'est pas un État indépendant. À quel pays, à quel État est-il officiellement rattaché ?",
+          "answer": "Au Danemark.",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2025-11-12",
+      "source_id": "354ebf36-a79a-49c7-8e9a-7eb5d0e4714d",
+      "title": "à Odos | jeunes",
+      "questions": [
+        {
+          "question": "Comment écrit-on le participe passé dans la phrase « Les cerises que j'ai cueillies étaient très bonnes » ?",
+          "answer": "Cueillies, avec la terminaison -ies (I-E-S).",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quels sont les quatre ingrédients qui constituent le gâteau quatre-quarts ?",
+          "answer": "Les œufs, la farine, le beurre et le sucre.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est le nom de cette sauce blanche préparée avec de la farine et du beurre, cuits avec du lait ?",
+          "answer": "La sauce béchamel.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Dans quel manga célèbre trouve-t-on le personnage de Luffy, Luffy au chapeau de paille ?",
+          "answer": "One Piece.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Au Moyen Âge et jusqu'à la Révolution française, quels étaient les trois ordres en lesquels la population était divisée ?",
+          "answer": "Le clergé, la noblesse et le tiers État.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Comment s'appelle la chaîne de montagne qui borde l'ouest de l'Alsace et qui est aussi le nom d'un département ?",
+          "answer": "Les Vosges (le massif des Vosges).",
+          "type": "Rouge"
+        },
+        {
+          "question": "À qui doit-on la bande dessinée dont Esther est l'héroïne, entre autres ?",
+          "answer": "Riad Sattouf.",
+          "type": "Banco"
+        },
+        {
+          "question": "Combien y a-t-il d'heures dans une semaine ?",
+          "answer": "168 heures.",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2025-11-05",
+      "source_id": "12e15a96-5bd8-4369-ad32-175c683121ed",
+      "title": "à Villeneuve-Tolosane | jeunes",
+      "questions": [
+        {
+          "question": "Combien y a-t-il de jours dans une année bissextile ?",
+          "answer": "366 jours",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel pays a quitté l'Union européenne officiellement le 31 janvier 2020 ?",
+          "answer": "Le Royaume-Uni",
+          "type": "Bleu"
+        },
+        {
+          "question": "Que signifie la fumée blanche au Vatican ?",
+          "answer": "Qu'un pape a été élu",
+          "type": "Bleu"
+        },
+        {
+          "question": "De quelle région de l'est de la France le baeckeoffe est-il un plat traditionnel ?",
+          "answer": "L'Alsace",
+          "type": "Blanche"
+        },
+        {
+          "question": "Arsenal, Chelsea et Tottenham sont trois clubs de football de quelle ville ?",
+          "answer": "Londres",
+          "type": "Blanche"
+        },
+        {
+          "question": "Qu'est-ce que la ronchopathie ?",
+          "answer": "Le ronflement pathologique, le fait de ronfler de manière pathologique",
+          "type": "Rouge"
+        },
+        {
+          "question": "Combien y a-t-il de mois de 31 jours dans une année ?",
+          "answer": "7 mois",
+          "type": "Banco"
+        },
+        {
+          "question": "Quel est le nom de l'ensemble des trois membranes qui enveloppent et protègent le cerveau et le système nerveux central ?",
+          "answer": "Les méninges : la dure-mère, l'arachnoïde et la pie-mère",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2025-10-29",
+      "source_id": "c95a7d5f-0293-4037-bc70-500d16d954ef",
+      "title": "à Saint-Bardoux | spécial jeunes",
+      "questions": [
+        {
+          "question": "Quel fruit appelle-t-on parfois melon d'eau ?",
+          "answer": "La pastèque.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est le nom du résultat d'une division en mathématiques ?",
+          "answer": "Le quotient.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel animal était autrefois nommé le goupil au Moyen Âge ?",
+          "answer": "Le renard.",
+          "type": "Bleu"
+        },
+        {
+          "question": "On dit qu'ils ont inventé le cinéma ; quel est leur nom ?",
+          "answer": "Les frères Lumière.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel est le plus grand océan du monde en superficie ?",
+          "answer": "L'océan Pacifique.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel personnage au comportement enfantin et drôle a été interprété à la télévision par le Britannique Rowan Atkinson ?",
+          "answer": "M. Bean.",
+          "type": "Rouge"
+        },
+        {
+          "question": "Combien de mètres carrés comporte un hectare ?",
+          "answer": "10 000 mètres carrés.",
+          "type": "Banco"
+        }
+      ]
+    },
+    {
+      "date": "2025-10-22",
+      "source_id": "337c1719-43b0-4a2e-a564-dad4c9530e2c",
+      "title": "à la Frette | spécial jeunes",
+      "questions": [
+        {
+          "question": "Quel chiffre correspond au tiers de la moitié de 12 ?",
+          "answer": "2",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quelle particularité a un triangle équilatéral ?",
+          "answer": "Il a trois côtés de même longueur.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est ce plat provençal fabriqué à base de courgettes, d'aubergines, de tomates et d'oignons avec de l'huile d'olive ?",
+          "answer": "La ratatouille.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Qu'est-ce qu'un palindrome ?",
+          "answer": "Un mot dont la lecture est identique dans les deux sens, de gauche à droite et de droite à gauche.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel est ce personnage sonneur de cloche qui apparaît dans un roman de Victor Hugo ?",
+          "answer": "Quasimodo, dans Notre-Dame de Paris.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quelle relation unit les nombres 0, 1, 2, 3, 5, 8 et 13 ?",
+          "answer": "Chaque nombre est la somme des deux nombres précédents, il s'agit de la suite de Fibonacci.",
+          "type": "Rouge"
+        },
+        {
+          "question": "Quelle commune des Alpes-Maritimes, proche de la principauté de Monaco, porte le nom d'une partie du visage ?",
+          "answer": "Menton.",
+          "type": "Banco"
+        },
+        {
+          "question": "De quoi souffre-t-on quand on est atteint d'anosmie ?",
+          "answer": "D'une perte partielle ou totale de l'odorat.",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2025-10-15",
+      "source_id": "e7669474-389b-40dd-9b50-82ccdbd163f8",
+      "title": "à Albertville | spécial jeunes",
+      "questions": [
+        {
+          "question": "En français, par quelle expression signifiant « il y a longtemps de cela » de nombreux contes commencent-ils ?",
+          "answer": "Il était une fois",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel était le premier prénom de Mozart, le compositeur ?",
+          "answer": "Wolfgang",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel nom est donné à un mandat de cinq ans, par exemple pour le président de la République ?",
+          "answer": "Quinquennat",
+          "type": "Bleu"
+        },
+        {
+          "question": "Que veut dire l'expression « je m'en mords les doigts » ?",
+          "answer": "Je regrette d'avoir dit ou fait quelque chose",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel jeu de plateau, adapté à différents pays et différentes villes, a été inventé en 1935 par l'Américain Charles Darrow ?",
+          "answer": "Le Monopoly",
+          "type": "Blanche"
+        },
+        {
+          "question": "Pourquoi les cuisiniers ont-ils un fusil dans leur tiroir ?",
+          "answer": "Le fusil sert à aiguiser les couteaux de cuisine",
+          "type": "Rouge"
+        }
+      ]
+    },
+    {
+      "date": "2025-10-08",
+      "source_id": "24bd31aa-d15d-42ff-9028-fcfd5ca44699",
+      "title": "à Dardilly | spécial jeunes",
+      "questions": [
+        {
+          "question": "Qu'ont inventé Louis et Auguste Lumière en 1895 ?",
+          "answer": "Le cinéma",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel était le prénom du concepteur de la tour Eiffel ?",
+          "answer": "Gustave",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quelle est la date précise de l'armistice qui a mis fin à la Première Guerre mondiale ?",
+          "answer": "11 novembre 1918",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel phénomène peut être partiel ou annulaire ?",
+          "answer": "Une éclipse",
+          "type": "Blanche"
+        },
+        {
+          "question": "À la frontière de quels pays se trouve l'Everest ?",
+          "answer": "Le Népal et la Chine",
+          "type": "Blanche"
+        },
+        {
+          "question": "À quoi font référence les noms suivants : Utah, Omaha, Sword, Gold, Juno ?",
+          "answer": "Aux noms de code des plages du débarquement en Normandie",
+          "type": "Rouge"
+        },
+        {
+          "question": "Combien de pattes possède l'araignée ?",
+          "answer": "Huit pattes",
+          "type": "Banco"
+        },
+        {
+          "question": "De quoi un ferrovipathe est-il passionné ?",
+          "answer": "Des chemins de fer et du ferroviaire",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2025-10-01",
+      "source_id": "fe4635e9-66fd-439e-8124-5bfe3315f9d7",
+      "title": "à Aurec-sur-Loire | spécial jeunes",
+      "questions": [
+        {
+          "question": "En équitation, qu'y a-t-il après le pas et le trot ?",
+          "answer": "Le galop",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quelle ville française appelle-t-on parfois la cité phocéenne ?",
+          "answer": "Marseille",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quelle est la couleur de la peau de l'ours polaire ?",
+          "answer": "Noire",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est l'autre surnom de la planète Vénus ?",
+          "answer": "L'étoile du berger",
+          "type": "Blanche"
+        },
+        {
+          "question": "De la même manière que l'on qualifie le français de langue de Molière, quel est le surnom de la langue anglaise ?",
+          "answer": "La langue de Shakespeare",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel acteur a le premier rôle des films Top Gun et Mission Impossible ?",
+          "answer": "Tom Cruise",
+          "type": "Rouge"
+        },
+        {
+          "question": "Quel est le résultat obtenu en divisant 20 par 0,2 ?",
+          "answer": "100",
+          "type": "Banco"
+        }
+      ]
+    },
+    {
+      "date": "2025-09-24",
+      "source_id": "8c0256ad-6d52-4dff-899a-0344772dd054",
+      "title": "à Pontgibaud | spécial jeunes",
+      "questions": [
+        {
+          "question": "Quel est le nom de ce détective de fiction inventé par Conan Doyle ?",
+          "answer": "Sherlock Holmes",
+          "type": "Bleu"
+        },
+        {
+          "question": "Un enregistrement sur CD dure 60 minutes pour 12 chansons. Si chaque chanson dure le même temps, quelle est la durée de chaque chanson ?",
+          "answer": "5 minutes",
+          "type": "Bleu"
+        },
+        {
+          "question": "Comment appelle-t-on la substance dure et blanche qui recouvre la couronne des dents, la couche extérieure visible ?",
+          "answer": "L'émail",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel mot désigne le plus jeune membre d'une famille ?",
+          "answer": "Le benjamin",
+          "type": "Blanche"
+        },
+        {
+          "question": "Combien de pattes a un cheval ?",
+          "answer": "Zéro, car un cheval a des jambes",
+          "type": "Blanche"
+        },
+        {
+          "question": "À qui fait-on allusion en parlant du petit Julien, très célèbre dans son pays ?",
+          "answer": "Le Manneken-Pis",
+          "type": "Rouge"
+        },
+        {
+          "question": "Quelle est la somme de deux faces opposées d'un dé standard ?",
+          "answer": "7",
+          "type": "Banco"
+        },
+        {
+          "question": "Si j'ai couru 8 hectomètres et 15 décamètres, quelle distance ai-je parcourue en mètres ?",
+          "answer": "950 mètres",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2025-09-17",
+      "source_id": "db6e453e-4868-4194-990f-be272ecd59d0",
+      "title": "aux Rousses | spécial jeunes",
+      "questions": [
+        {
+          "question": "Quelle est cette roche très dure que les hommes préhistoriques taillaient pour se fabriquer des armes et des outils ?",
+          "answer": "Du silex",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quelle est cette grande ville, qui n'est pas la capitale officielle de son pays et qui est la seule au monde à s'étendre sur deux continents ?",
+          "answer": "Istanbul",
+          "type": "Bleu"
+        },
+        {
+          "question": "De quelle larve est issue la grenouille ?",
+          "answer": "Du têtard",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quelle expression comportant les noms de deux animaux désigne la tombée du jour ?",
+          "answer": "Entre chien et loup",
+          "type": "Blanche"
+        },
+        {
+          "question": "Sur une montre ou une horloge, comment se nomme l'aiguille qui indique les secondes ?",
+          "answer": "La trotteuse",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel personnage de la mythologie grecque donne son nom, d'après la légende, à un phénomène sonore ou acoustique ?",
+          "answer": "Écho",
+          "type": "Rouge"
+        },
+        {
+          "question": "Quel est le nom de cette chanteuse : Line Renaud, Juliette Gréco ou Édith Piaf ?",
+          "answer": "Édith Piaf",
+          "type": "Repêchage"
+        },
+        {
+          "question": "La punaise de lit, le pou de tête, la tique et le moustique se nourrissent de sang, mais laquelle de ces petites bêtes n'est pas un insecte ?",
+          "answer": "La tique",
+          "type": "Banco"
+        },
+        {
+          "question": "Quel nom donne-t-on à une figure géométrique à cinq côtés ?",
+          "answer": "Un pentagone",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2025-09-03",
+      "source_id": "ed250ec7-4b48-4f4c-ba64-cefac5e32b28",
+      "title": "au Conquet | spécial jeunes",
+      "questions": [
+        {
+          "question": "Quelle est la langue officielle commune au Brésil, à l'Angola et au Mozambique ?",
+          "answer": "Le portugais",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel fruit est produit par le cognassier ?",
+          "answer": "Le coing",
+          "type": "Bleu"
+        },
+        {
+          "question": "Que fait un polyglotte ?",
+          "answer": "Il parle plusieurs langues",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est le nom de ce préfet de Paris qui s'est rendu célèbre à la fin du XIXe siècle pour sa lutte pour améliorer l'hygiène des rues de la capitale ?",
+          "answer": "Eugène Poubelle",
+          "type": "Blanche"
+        },
+        {
+          "question": "Je peux être nonnette, bleue ou charbonnière, et je suis toujours très mignonne à regarder. Que suis-je ?",
+          "answer": "La mésange",
+          "type": "Blanche"
+        },
+        {
+          "question": "À Dallas, dans le Texas, aux États-Unis, quel président a été assassiné le 22 novembre 1963 ?",
+          "answer": "John Fitzgerald Kennedy",
+          "type": "Rouge"
+        },
+        {
+          "question": "Quel nom, utilisé au Moyen Âge et sous l'Ancien Régime pour désigner une décision royale à portée générale ayant valeur de loi, est aussi employé dans le domaine médical ?",
+          "answer": "L'ordonnance",
+          "type": "Banco"
+        },
+        {
+          "question": "Comment appelle-t-on les pluies torrentielles et les vents forts associés qui inondent les rues en Inde de juin à septembre-octobre ?",
+          "answer": "La mousson",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2025-08-27",
+      "source_id": "cdd7a9be-daad-448d-982d-a3ee3e4411ec",
+      "title": "à Erquy | spécial jeunes",
+      "questions": [
+        {
+          "question": "Quand on parle du billet vert, de quoi parle-t-on ?",
+          "answer": "Le billet vert est le dollar américain.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quels noms portent les embarcations qui circulent sur les canaux de Venise ?",
+          "answer": "Les gondoles.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Un célèbre naufrage a eu lieu en 1912 lors du voyage inaugural d'un paquebot considéré comme insubmersible. Quel était le nom de ce navire ?",
+          "answer": "Le Titanic.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quand un Caennais rencontre un Cannois, de quelles villes viennent-ils ?",
+          "answer": "De Caen et de Cannes.",
+          "type": "Blanche"
+        },
+        {
+          "question": "J'investis 100 euros dans un placement qui rapporte 10 % par an. Combien aurai-je dans deux ans, en sachant que les intérêts acquis comptent pour le calcul ?",
+          "answer": "121 euros.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Une imprimante sort 6 pages à la minute. Combien peut-elle en sortir en trois quarts d'heure ?",
+          "answer": "270 pages.",
+          "type": "Rouge"
+        },
+        {
+          "question": "Lequel de ces chats est le plus grand : le British Shorthair, le Maine Coon ou le Chartreux ?",
+          "answer": "Le Maine Coon.",
+          "type": "Banco"
+        },
+        {
+          "question": "Trouvez l'intrus parmi ces aliments, lequel n'est pas un fromage : cheddar, feta, gouda, vacherin ou miso ?",
+          "answer": "Le miso.",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2025-08-20",
+      "source_id": "1db1b076-2c24-420e-9084-167575bfb405",
+      "title": "à Charpey | spécial jeunes",
+      "questions": [
+        {
+          "question": "Si l'on écrase du raisin et qu'on le laisse fermenter, on obtient du vin. Si l'on procède de la même façon avec des pommes, qu'obtient-on ?",
+          "answer": "Du cidre.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quelle étendue couvre une partie de ces dix pays : Maroc, Algérie, Niger, Mauritanie, Libye, Tunisie, Mali, Tchad, Égypte et Soudan ?",
+          "answer": "Le désert du Sahara.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Comment appelle-t-on une figure géométrique ayant six côtés ?",
+          "answer": "Un hexagone.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Que voit-on au centre du drapeau national canadien ?",
+          "answer": "Une feuille d'érable.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel personnage important est appelé de nos jours souverain pontife ?",
+          "answer": "Le pape.",
+          "type": "Blanche"
+        },
+        {
+          "question": "On cherche un objet. Le premier est apparu en France en 1849 et mettait à l'honneur Cérès, déesse romaine des moissons et de l'agriculture. De quel objet s'agit-il ?",
+          "answer": "Le timbre-poste.",
+          "type": "Rouge"
+        },
+        {
+          "question": "Qu'étudie-t-on si l'on fait de l'arachnologie ?",
+          "answer": "Les arachnides, notamment les araignées, les scorpions, les tiques et les acariens.",
+          "type": "Banco"
+        },
+        {
+          "question": "En cas de décès, de démission ou d'empêchement du président de la République française, qui occupe ses fonctions par intérim ?",
+          "answer": "Le président du Sénat.",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2025-08-13",
+      "source_id": "a309ee10-ef38-4dcd-9012-696998ec7d82",
+      "title": "à Nevers | spécial jeunes",
+      "questions": [
+        {
+          "question": "Quel département français, situé en Normandie, correspond à une partie d'un vêtement ?",
+          "answer": "La Manche",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel nom est donné aux joueurs de tennis de table ?",
+          "answer": "Pongiste",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est le nom de la méthode d'apprentissage de la musique faite d'exercices de lecture et d'audition musicale ?",
+          "answer": "Le solfège",
+          "type": "Bleu"
+        },
+        {
+          "question": "Comment dit-on « Royaume-Uni » en anglais ?",
+          "answer": "United Kingdom",
+          "type": "Blanche"
+        },
+        {
+          "question": "Qu'est-ce qui se cache derrière le terme AZERTY ?",
+          "answer": "Les premières lettres du clavier français utilisé habituellement en France, sur un ordinateur ou un smartphone",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quelle est cette comédie sortie en 1979, tournée à Val-d'Isère, qui met en scène entre autres une technique de ski, le planté de bâton, évoque une liqueur de crapaud et une histoire de télésiège bloqué, et dans laquelle on entend « Quand te reverrai-je ? » ?",
+          "answer": "Les Bronzés font du ski",
+          "type": "Rouge"
+        },
+        {
+          "question": "Cet extrait est-il issu de La Grande Vadrouille, du Grand Restaurant ou de Jo ?",
+          "answer": "La Grande Vadrouille",
+          "type": "Repêchage"
+        },
+        {
+          "question": "Quel est le véritable nom de l'animal commun et inoffensif surnommé « serpent de verre » ?",
+          "answer": "L'orvet (O-R-V-E-T)",
+          "type": "Banco"
+        }
+      ]
+    },
+    {
+      "date": "2025-08-06",
+      "source_id": "374ff4cd-c894-42c4-bc08-4e50c21ab7fc",
+      "title": "à Barberaz | spécial jeunes",
+      "questions": [
+        {
+          "question": "À quelle couleur fait allusion l'adjectif cramoisi ?",
+          "answer": "Rouge (rouge foncé tirant sur le violet).",
+          "type": "Bleu"
+        },
+        {
+          "question": "Comment nomme-t-on un journal qui paraît chaque semaine ?",
+          "answer": "Un hebdomadaire.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quels sont les noms des cinq doigts de la main ?",
+          "answer": "Le pouce, l'index, le majeur, l'annulaire et l'auriculaire.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quelle est la différence entre un champ et un pré ?",
+          "answer": "Le champ est cultivé pour les récoltes ; le pré est laissé en pâture pour les animaux.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel légume sec est la spécialité du Puy-en-Velay, en Haute-Loire ?",
+          "answer": "La lentille verte du Puy.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quelle particularité permettait au dieu romain Janus de regarder en même temps derrière et devant lui ?",
+          "answer": "Il avait deux têtes, ou deux visages.",
+          "type": "Rouge"
+        },
+        {
+          "question": "Comment écrivez-vous 550 en chiffres romains, sans vous tromper ?",
+          "answer": "DL (D pour 500 et L pour 50).",
+          "type": "Banco"
+        },
+        {
+          "question": "Que mesure un hygromètre ?",
+          "answer": "L'humidité de l'air.",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2025-07-30",
+      "source_id": "998e3ba4-31bb-4afa-87ab-9601a10f6c53",
+      "title": "à La Trinité | spécial jeunes",
+      "questions": [
+        {
+          "question": "Quel est le mont le plus haut du monde ?",
+          "answer": "Le mont Everest",
+          "type": "Bleu"
+        },
+        {
+          "question": "Comment appelle-t-on les cinq enfants nés en même temps de la même mère ?",
+          "answer": "Des quintuplés",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quelle spécialité italienne peut se décliner sous les noms Reine, Margherita, Calzone ou hawaïenne ?",
+          "answer": "La pizza",
+          "type": "Bleu"
+        },
+        {
+          "question": "Épeler correctement le mot « méditerranéen » en 30 secondes, sans erreur.",
+          "answer": "M-É-D-I-T-E-R-R-A-N-É-E-N",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel nom, terme anglo-saxon, est donné à la cabine de pilotage d'un avion ?",
+          "answer": "Le cockpit",
+          "type": "Blanche"
+        },
+        {
+          "question": "Comment appelle-t-on le registre qui inscrit la situation d'une personne concernant son nom, sa date et son lieu de naissance, sa filiation, sa nationalité et son domicile ?",
+          "answer": "L'état civil",
+          "type": "Rouge"
+        },
+        {
+          "question": "Épeler sans erreur le mot « coccyx », nom de l'os qui se termine en pointe vers le bas de la colonne vertébrale.",
+          "answer": "C-O-C-C-Y-X",
+          "type": "Banco"
+        },
+        {
+          "question": "Comment écrire 2023 en chiffres romains ?",
+          "answer": "MMXXIII",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2025-07-23",
+      "source_id": "a68d128a-1132-4b63-9942-d3fc2086efe3",
+      "title": "à Alençon | spécial jeunes",
+      "questions": [
+        {
+          "question": "Quel lieu de pouvoir français est situé à l'adresse du 55 rue du Faubourg-Saint-Honoré à Paris ?",
+          "answer": "Le palais de l'Élysée.",
+          "type": "Bleu"
+        },
+        {
+          "question": "De quoi veut-on parler quand on évoque la planète bleue ?",
+          "answer": "La Terre.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quelle ville habitent les Stambouliotes ?",
+          "answer": "Istanbul.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Dans une course cycliste, que signifie l'apparition de la flamme rouge ?",
+          "answer": "Elle indique que c'est le dernier kilomètre.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Sous la voûte céleste, quel est le nom que l'on donne à un groupe d'étoiles proches les unes des autres, formant une ligne plus ou moins précise ?",
+          "answer": "Une constellation.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Comment sont appelés les habitants et les habitantes de la Principauté de Monaco ?",
+          "answer": "Les Monégasques.",
+          "type": "Rouge"
+        },
+        {
+          "question": "Un groupe de 48 enfants va visiter Venise en gondole. Le gondolier accueille 3 enfants par gondole. Combien de gondoles devra-t-il mettre à disposition pour cette visite ?",
+          "answer": "16 gondoles.",
+          "type": "Banco"
+        },
+        {
+          "question": "Combien y a-t-il de minutes dans une journée de 24 heures ?",
+          "answer": "1 440 minutes.",
+          "type": "Super Banco"
+        },
+        {
+          "question": "Qui a écrit Le Comte de Monte-Cristo ?",
+          "answer": "Alexandre Dumas.",
+          "type": "Banco"
+        }
+      ]
+    },
+    {
+      "date": "2025-07-16",
+      "source_id": "32880122-e713-450a-a969-62c85bf81615",
+      "title": "à Limogne-en-Quercy | jeunes",
+      "questions": [
+        {
+          "question": "Quel pays a un drapeau dont les couleurs sont, dans l'ordre, vert, blanc et rouge ?",
+          "answer": "L'Italie",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est l'animal qui produit la laine de Cachemire ?",
+          "answer": "La chèvre, notamment la chèvre cachemire ou chèvre du Tibet",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est cet instrument médical d'auscultation qui permet d'écouter les sons internes du corps ?",
+          "answer": "Le stéthoscope",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est le nom donné à la mascotte officielle des Jeux Olympiques et Paralympiques de Paris 2024 ?",
+          "answer": "La Phryge",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quelle est cette ville allemande qui a donné son nom à un célèbre sandwich ?",
+          "answer": "Hambourg",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel est ce sport cycliste extrême, physique et spectaculaire, dans lequel on réalise des figures impressionnantes ?",
+          "answer": "Le BMX",
+          "type": "Rouge"
+        },
+        {
+          "question": "Quel pays, parfois surnommé le pays des mille lacs, a pour capitale Helsinki ?",
+          "answer": "La Finlande",
+          "type": "Banco"
+        },
+        {
+          "question": "Qu'est-ce qui caractérise une zone sismique ?",
+          "answer": "Elle se situe entre deux plaques tectoniques et subit des secousses liées à l'énergie de leur jonction, avec un fort risque de séisme, c'est-à-dire de tremblement de terre",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2025-07-09",
+      "source_id": "725d135c-d5c0-49b4-b760-8da91ef9c285",
+      "title": "à Dijon | spécial jeunes",
+      "questions": [
+        {
+          "question": "La laie est la femelle d'un animal. Lequel ?",
+          "answer": "Le sanglier",
+          "type": "Bleu"
+        },
+        {
+          "question": "Comment se nomme la chouette d'Harry Potter ?",
+          "answer": "Edwige",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel département français a pour sous-préfectures Mauriac et Saint-Flour et a donné son nom à un fromage ?",
+          "answer": "Le Cantal",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel mot désigne à la fois celui qui reçoit et celui qui est reçu ?",
+          "answer": "L'hôte",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel est le nom du département dont la préfecture est Nevers ?",
+          "answer": "La Nièvre",
+          "type": "Blanche"
+        },
+        {
+          "question": "Au XVIIIe siècle, Rousseau, Montesquieu et Voltaire ont voulu éclairer l'esprit des gens en tentant de les délivrer de leur ignorance, de la tradition et de l'autorité, en remettant en question les privilèges et en réclamant l'abolition de l'esclavage. Quel nom a-t-on donné à ce mouvement à la fois littéraire, philosophique et culturel ?",
+          "answer": "Le siècle des Lumières",
+          "type": "Rouge"
+        },
+        {
+          "question": "Quel nom donne-t-on à un amas de matières organiques qui se transforme en terreau lors de sa décomposition ?",
+          "answer": "Le compost",
+          "type": "Banco"
+        },
+        {
+          "question": "Comment appelle-t-on les moteurs dont l'énergie est fournie par la combustion d'essence, de gasoil ou de gaz ?",
+          "answer": "Le moteur thermique",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2025-07-02",
+      "source_id": "7b101ef7-7898-4d9e-a562-40371ce668fe",
+      "title": "sur l'île de Groix | spécial jeunes",
+      "questions": [
+        {
+          "question": "Comment appelle-t-on une course de vitesse entre plusieurs voiliers ?",
+          "answer": "Une régate",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel dieu de la mythologie grecque a donné son nom aux grandes machines qui captent l'énergie d'une certaine façon ?",
+          "answer": "Éole",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est le rôle de Panoramix, le sage et intelligent personnage du village gaulois dans les aventures d'Astérix ?",
+          "answer": "Druide",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quelle est la spécialité culinaire de la ville de Mortagne-au-Perche ?",
+          "answer": "Le boudin noir",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel pays a accordé l'indépendance à l'Inde en 1947 ?",
+          "answer": "Le Royaume-Uni",
+          "type": "Blanche"
+        },
+        {
+          "question": "À qui doit-on l'autoportrait à l'oreille bandée ?",
+          "answer": "Vincent Van Gogh",
+          "type": "Rouge"
+        },
+        {
+          "question": "Qui était le Premier ministre du Royaume-Uni au moment de l'appel du 18 juin 1940 du général de Gaulle ?",
+          "answer": "Winston Churchill",
+          "type": "Banco"
+        },
+        {
+          "question": "Qui a peint Impression, Soleil levant ?",
+          "answer": "Claude Monet",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2025-06-25",
+      "source_id": "fb6cb52c-2cde-4360-83d3-5acd810d3538",
+      "title": "au Touquet | jeunes",
+      "questions": [
+        {
+          "question": "Comment appelle-t-on le phénomène économique où la demande dépasse largement l'offre, entraînant une hausse généralisée des prix ?",
+          "answer": "L'inflation",
+          "type": "Bleu"
+        },
+        {
+          "question": "Aphrodite est la déesse de l'amour et de la beauté dans la mythologie grecque. Quel est son nom en mythologie romaine ?",
+          "answer": "Vénus",
+          "type": "Bleu"
+        },
+        {
+          "question": "Pourquoi Yuri Gagarin est-il entré dans l'histoire ? Qu'a-t-il réalisé ?",
+          "answer": "Il a été le premier homme dans l'espace, à bord de Vostok 1.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel nom porte l'enveloppe recouverte de piquants du marron et de la châtaigne ?",
+          "answer": "La bogue",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel instrument permet de mesurer la pression atmosphérique ?",
+          "answer": "Le baromètre",
+          "type": "Blanche"
+        },
+        {
+          "question": "Dans quel sport peut-on faire un spare ou un strike ?",
+          "answer": "Le bowling",
+          "type": "Rouge"
+        },
+        {
+          "question": "Quel est le résultat de l'opération 24 multipliée par 25 ?",
+          "answer": "600",
+          "type": "Banco"
+        }
+      ]
+    },
+    {
+      "date": "2025-06-18",
+      "source_id": "75e66c22-b717-45d0-8a1a-5598703c893a",
+      "title": "à Parmain | jeunes",
+      "questions": [
+        {
+          "question": "Que signifie l'expression « marcher à pas de loup » ?",
+          "answer": "Marcher très discrètement, tout doucement pour être discret.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est le nom scientifique de l'espèce humaine moderne à laquelle nous appartenons ?",
+          "answer": "Homo sapiens.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel être vivant peut s'élever à 100 fois sa taille en hauteur ?",
+          "answer": "La puce.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Il était préfet de la Seine et a donné son nom à un objet utilisé quotidiennement. Quel est le nom de cet objet ?",
+          "answer": "La poubelle.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel dessin est visible en rouge au centre du drapeau du Canada ?",
+          "answer": "Une feuille d'érable.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Comment appelle-t-on un polygone à cinq côtés ?",
+          "answer": "Un pentagone.",
+          "type": "Rouge"
+        },
+        {
+          "question": "Dans une fable de La Fontaine, que porte Perrette sur sa tête ?",
+          "answer": "Un pot au lait.",
+          "type": "Banco"
+        }
+      ]
+    },
+    {
+      "date": "2025-06-11",
+      "source_id": "08f4fe86-302f-470a-a151-b94e9133d49d",
+      "title": "à Bussang | jeunes",
+      "questions": [
+        {
+          "question": "Combien de côtés possède un hexagone ?",
+          "answer": "Six",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quelle bataille Vercingétorix a-t-il remportée en 52 avant Jésus-Christ ?",
+          "answer": "Gergovie",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est le fleuve qui traverse Londres ?",
+          "answer": "La Tamise",
+          "type": "Bleu"
+        },
+        {
+          "question": "Paris n'est jumelé qu'avec une seule ville. Laquelle ?",
+          "answer": "Rome",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel est ce palais emblématique et historique de Pékin, qu'on appelle parfois palais ancien ou musée du palais ?",
+          "answer": "La Cité interdite",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel alphabet est utilisé dans les langues slaves, en particulier le russe, l'ukrainien et le serbe ?",
+          "answer": "L'alphabet cyrillique",
+          "type": "Rouge"
+        },
+        {
+          "question": "Quel est le nom donné à un recueil, livre de magie ou de sorcellerie comprenant habituellement des instructions sur la façon de lancer des sorts, créer des enchantements, se livrer à la divination, fabriquer des objets magiques ou encore invoquer des entités surnaturelles ?",
+          "answer": "Un grimoire",
+          "type": "Banco"
+        }
+      ]
+    },
+    {
+      "date": "2025-06-04",
+      "source_id": "460aad28-46f9-4588-b4e7-22542c3a3645",
+      "title": "à La Suze-sur-Sarthe | jeunes",
+      "questions": [
+        {
+          "question": "De quel animal la laie est-elle la femelle ?",
+          "answer": "Le sanglier.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est ce terme nautique qui désigne la partie arrière d'un bateau ou d'un voilier ?",
+          "answer": "La poupe.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est le nom d'un rongeur qu'on appelle parfois le roi des dormeurs, qui a l'habitude d'entrer en léthargie à partir du mois d'octobre et d'y rester jusqu'au printemps ?",
+          "answer": "Le loir (le loir gris).",
+          "type": "Bleu"
+        },
+        {
+          "question": "Dans quelle ville peut-on visiter le musée du Prado ?",
+          "answer": "Madrid.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quels sont les principaux métiers de la justice ? (en citer trois)",
+          "answer": "Magistrats, avocats et greffiers.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Que signifie ou que désigne le terme apatride à propos d'une personne ?",
+          "answer": "Une personne qui n'a pas de nationalité.",
+          "type": "Rouge"
+        },
+        {
+          "question": "Comment s'appellent les petits hommes de 6 pouces que Gulliver rencontre ?",
+          "answer": "Les Lilliputiens.",
+          "type": "Banco"
+        }
+      ]
+    },
+    {
+      "date": "2025-05-28",
+      "source_id": "8feaa4bd-bbd6-498c-809b-612212bf21c5",
+      "title": "à Amfreville-la-Mi-Voie | jeunes",
+      "questions": [
+        {
+          "question": "De quel pays vient le karaté ?",
+          "answer": "Le Japon",
+          "type": "Bleu"
+        },
+        {
+          "question": "René Goscinny et Jean-Jacques Sempé ont donné vie dans les années 1950 à un petit garçon à l'air innocent, au sourire malicieux et aux bêtises légendaires. Quel est le nom de ce personnage ?",
+          "answer": "Le Petit Nicolas",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est le nom d'une ville qui est à la fois le nom d'un fruit et d'une couleur ?",
+          "answer": "Orange",
+          "type": "Bleu"
+        },
+        {
+          "question": "Si le son se déplace à environ 300 mètres par seconde, combien de temps met-il pour parcourir 1800 mètres ?",
+          "answer": "6 secondes",
+          "type": "Blanche"
+        },
+        {
+          "question": "Bleu, noir, charbonnière, nonnette ou huppée : à quelle famille d'oiseaux s'associent ces qualificatifs ?",
+          "answer": "Les mésanges",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quelle locution latine est l'opposé de « a posteriori » ?",
+          "answer": "A priori",
+          "type": "Rouge"
+        },
+        {
+          "question": "Certaines plages ont une forme inverse de celle des plages concaves et s'avancent en arc de cercle vers l'océan. Comment appelle-t-on ce type de plage ?",
+          "answer": "Convexe",
+          "type": "Banco"
+        }
+      ]
+    },
+    {
+      "date": "2025-05-21",
+      "source_id": "9f8abca3-41e3-4d0b-9410-39778dc56982",
+      "title": "à Ervy-le-Châtel | spécial jeunes",
+      "questions": [
+        {
+          "question": "Citer trois expressions qui contiennent le mot « chien » en langue française.",
+          "answer": "Un temps de chien, un mal de chien (ou être malade comme un chien), une vie de chien.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quelle planète du système solaire est surnommée la planète rouge ?",
+          "answer": "Mars.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quelle femme écrivaine britannique a créé le personnage d'Hercule Poirot ?",
+          "answer": "Agatha Christie.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est le nom d'une étendue marine ou côtière couverte par une couche de glace ?",
+          "answer": "La banquise.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Comment épelez-vous le mot « essaim » ?",
+          "answer": "E, S, S, A, I, M.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Un TGV part de la gare de l'Est à Paris à 7h48 et met 2h30 pour se rendre à Strasbourg. À quelle heure arrive-t-il à Strasbourg ?",
+          "answer": "10h18.",
+          "type": "Rouge"
+        },
+        {
+          "question": "Quel est le nom du cri de l'éléphant et du rhinocéros ?",
+          "answer": "Le barrissement.",
+          "type": "Banco"
+        },
+        {
+          "question": "Sur une montre traditionnelle à aiguilles, combien de tours de cadran la trotteuse effectue-t-elle en 3h30 ?",
+          "answer": "210 tours.",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2025-05-14",
+      "source_id": "148199fb-4a9c-4170-835c-22867a6b07e2",
+      "title": "à Sézanne | spécial jeunes",
+      "questions": [
+        {
+          "question": "Comment s'appelle le chien d'Astérix et Obélix ?",
+          "answer": "Idéfix",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel peintre espagnol célèbre a révolutionné l'histoire de l'art en cofondant le cubisme ?",
+          "answer": "Pablo Picasso",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel animal était considéré comme une créature diabolique au Moyen Âge et a été fortement maltraité, surtout s'il était noir ?",
+          "answer": "Le chat",
+          "type": "Bleu"
+        },
+        {
+          "question": "De quel pays La Brabançonne est-elle l'hymne national ?",
+          "answer": "La Belgique",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel jeune nageur français a remporté cinq médailles olympiques, dont quatre en or, et est multiple champion de France, d'Europe et du monde ?",
+          "answer": "Léon Marchand",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel est le point commun entre les appellations Nice-Côte d'Azur, Lyon-Saint-Exupéry, Toulouse-Blagnac et Marseille-Provence ?",
+          "answer": "Ce sont des noms d'aéroports",
+          "type": "Rouge"
+        },
+        {
+          "question": "Quelle chanteuse, en duo avec Jay-Z dans l'extrait diffusé, faut-il reconnaître parmi Beyoncé, Madonna et Taylor Swift ?",
+          "answer": "Beyoncé",
+          "type": "Repêchage"
+        },
+        {
+          "question": "Combien y a-t-il de lettres L dans le mot « parallélépipède » ?",
+          "answer": "Trois L",
+          "type": "Banco"
+        },
+        {
+          "question": "Une petite boîte de marrons glacés coûtait 8,99 €. Combien coûtent neuf boîtes ?",
+          "answer": "80,91 €",
+          "type": "Super Banco"
+        }
+      ]
+    },
+    {
+      "date": "2025-05-07",
+      "source_id": "16a9bfac-3de1-47c1-a2e0-46f3456593d8",
+      "title": "à Jouars-Pontchartrain | jeunes",
+      "questions": [
+        {
+          "question": "Qu'est-ce qui caractérise les animaux ovipares ?",
+          "answer": "Ils pondent des œufs.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Qui a été le tout premier président de la Ve République en France ?",
+          "answer": "Charles de Gaulle.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est ce scientifique français, né dans le Jura en 1822, considéré comme le père de la microbiologie et qui a développé le procédé de conservation des aliments ?",
+          "answer": "Louis Pasteur.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel nom donne-t-on aux petits des lapins ?",
+          "answer": "Les lapereaux.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quelles sont les deux seules lettres que l'on ne trouve qu'une fois dans le mot « anniversaire » ?",
+          "answer": "Le V et le S.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Au Jeu des 1000 euros, si deux candidats répondent correctement aux six premières questions (trois bleues, deux blanches et une rouge) mais refusent d'aller au Banco, quel sera leur gain ?",
+          "answer": "150 euros.",
+          "type": "Rouge"
+        },
+        {
+          "question": "Épeler sans erreur, sans buter et sans bafouiller le mot « labyrinthe ».",
+          "answer": "L-A-B-Y-R-I-N-T-H-E.",
+          "type": "Banco"
+        }
+      ]
+    },
+    {
+      "date": "2025-04-30",
+      "source_id": "652f4d16-2947-4c2e-b06f-12f576525c88",
+      "title": "à Lodève | spécial jeunes",
+      "questions": [
+        {
+          "question": "Quel est le chiffre des dizaines dans 3 490 ?",
+          "answer": "Neuf.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Comment est appelée la tour principale, la tour la plus haute d'un château fort ?",
+          "answer": "Le donjon.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Dans quelle ville peut-on voir le Colisée ?",
+          "answer": "Rome.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est le prénom du majordome du capitaine Haddock, le maître d'hôtel de Moulinsart ?",
+          "answer": "Nestor.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel est le nom du programme qui a transporté les premiers humains sur la Lune ?",
+          "answer": "Le programme Apollo.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel est le nom de l'animal qui semble être un mélange de zèbres et de girafes, qui vit en Afrique, surtout en République démocratique du Congo, avec des pattes zébrées et une tête qui ressemble un peu à celle d'une girafe ?",
+          "answer": "L'okapi.",
+          "type": "Rouge"
+        },
+        {
+          "question": "Quel est le plus petit nombre de quatre chiffres, sans mettre un zéro au tout début, que l'on peut écrire en utilisant une seule fois chacun des chiffres ?",
+          "answer": "1023.",
+          "type": "Banco"
+        }
+      ]
+    },
+    {
+      "date": "2025-04-23",
+      "source_id": "012573f0-7991-4137-99dc-95af3cc16ccd",
+      "title": "à Entraygues-sur-Truyère | jeunes",
+      "questions": [
+        {
+          "question": "Quel est le plat préféré du chat Garfield ?",
+          "answer": "Les lasagnes",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est cet instrument de musique composé d'une lamelle que l'on actionne avec le doigt et dont la bouche du musicien sert de cavité de résonance ?",
+          "answer": "La guimbarde",
+          "type": "Bleu"
+        },
+        {
+          "question": "Qui sont les parents de Flore, d'Isabelle, de Pomme et d'Alexandre ?",
+          "answer": "Babar et Céleste",
+          "type": "Bleu"
+        },
+        {
+          "question": "Sur quelle marchandise était appliquée la taxe appelée la gabelle ?",
+          "answer": "Le sel",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel est le participe passé du verbe choir ?",
+          "answer": "Chu",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quelle mer borde notamment la ville italienne de Venise et constitue un bras de la Méditerranée ?",
+          "answer": "La mer Adriatique",
+          "type": "Rouge"
+        }
+      ]
+    },
+    {
+      "date": "2025-04-16",
+      "source_id": "ee806932-dc4f-490c-9768-cef4ebc14e1a",
+      "title": "à Mauriac | spécial jeunes",
+      "questions": [
+        {
+          "question": "Quel est l'autre nom donné à la journée du 31 décembre, c'est-à-dire qui fête-t-on ce jour-là ?",
+          "answer": "La Saint-Sylvestre",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel est le titre du premier long-métrage d'animation entièrement réalisé en images de synthèse, sorti en 1995 ?",
+          "answer": "Toy Story",
+          "type": "Bleu"
+        },
+        {
+          "question": "En musique, quel terme désigne un ensemble de cinq lignes horizontales et de quatre interlignes permettant de représenter les hauteurs des notes ?",
+          "answer": "La portée",
+          "type": "Bleu"
+        },
+        {
+          "question": "Dans un proverbe fameux, qu'est-ce qui porte conseil ?",
+          "answer": "La nuit",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel est le surnom donné à la Corse ?",
+          "answer": "L'île de beauté",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quel est l'auteur et réalisateur français d'origine syrienne et bretonne à qui l'on doit les neuf tomes de la bande dessinée Les Cahiers d'Esther ?",
+          "answer": "Riad Sattouf",
+          "type": "Rouge"
+        }
+      ]
+    },
+    {
+      "date": "2025-04-09",
+      "source_id": "c165199a-f567-4af0-8f05-3e910b14a1eb",
+      "title": "à Thourotte | spécial jeunes",
+      "questions": [
+        {
+          "question": "Chez le hibou, où trouve-t-on les aigrettes ?",
+          "answer": "Sur la tête.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Quel chiffre correspond au tiers de la moitié de 12 ?",
+          "answer": "2 (deux).",
+          "type": "Bleu"
+        },
+        {
+          "question": "Dans quelle ville se trouve Notre-Dame-de-la-Garde ?",
+          "answer": "Marseille.",
+          "type": "Bleu"
+        },
+        {
+          "question": "Comment appelle-t-on les dents des baleines qui leur servent à filtrer le plancton ?",
+          "answer": "Les fanons.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Quelle partie de l'œil bien visible porte le nom d'une fleur ?",
+          "answer": "L'iris.",
+          "type": "Blanche"
+        },
+        {
+          "question": "Dans Vingt mille lieues sous les mers de Jules Verne, quel est le nom du sous-marin du capitaine Nemo ?",
+          "answer": "Le Nautilus.",
+          "type": "Rouge"
+        },
+        {
+          "question": "Quel film d'animation est à reconnaître dans cet extrait mettant en scène Riley ?",
+          "answer": "Vice-versa.",
+          "type": "Repêchage"
+        },
+        {
+          "question": "Conjuguez le verbe « conclure » à la première personne du pluriel de l'imparfait de l'indicatif.",
+          "answer": "Nous concluions.",
+          "type": "Banco"
+        },
+        {
+          "question": "Combien y a-t-il de S dans la phrase « Les six cents saucissons sont secs » ?",
+          "answer": "10 (dix).",
+          "type": "Super Banco"
+        }
+      ]
+    }
+  ]
+}
