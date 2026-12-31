@@ -9,6 +9,7 @@ import mille_euros_transcript.workflow as workflow
 from mille_euros_transcript.main import EXIT_QUOTA_EXCEEDED, main
 from mille_euros_transcript.openapi import OpenApiAuthError
 from mille_euros_transcript.quota import QuotaExceededError, QuotaStatus
+from mille_euros_transcript.transcripts import TranscriptFetchError
 
 
 def test_default_command_runs_daily_workflow(monkeypatch):
@@ -158,3 +159,20 @@ def test_openapi_auth_error_returns_failure(monkeypatch):
     monkeypatch.setattr(workflow, "run", fail_run)
 
     assert main([]) == 1
+
+
+def test_transcript_fetch_error_returns_failure(monkeypatch):
+    def fail_run(config_path):
+        raise TranscriptFetchError("Radio France transcript request returned HTTP 503.")
+
+    monkeypatch.setattr(workflow, "run", fail_run)
+
+    assert main([]) == 1
+
+
+@pytest.mark.parametrize("command", ["batch", "download-models"])
+def test_removed_commands_are_rejected(command):
+    with pytest.raises(SystemExit) as error:
+        main([command])
+
+    assert error.value.code == 2

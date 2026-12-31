@@ -8,7 +8,7 @@ from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Any
 
-from .config import DEFAULT_CONFIG_PATH, load_config
+from .config import DEFAULT_CONFIG_PATH
 
 
 EXIT_QUOTA_EXCEEDED = 75
@@ -17,77 +17,13 @@ EXIT_QUOTA_EXCEEDED = 75
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="mille-euros-transcript",
-        description="Fetch, transcribe, and extract Le Jeu des 1000 euros questions into a JSON file.",
+        description="Fetch transcripts and extract Le Jeu des 1000 euros questions into a JSON file.",
     )
     parser.add_argument(
         "--config",
         type=Path,
         default=DEFAULT_CONFIG_PATH,
         help="Path to the JSON configuration file.",
-    )
-
-    return parser
-
-
-def _build_batch_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(
-        prog="mille-euros-transcript batch",
-        description=(
-            "Transcribe and extract a manifest of episodes with resumable SQLite state."
-        ),
-    )
-    parser.add_argument("manifest", type=Path, help="Episode manifest (JSON or JSONL).")
-    parser.add_argument(
-        "--config",
-        type=Path,
-        default=DEFAULT_CONFIG_PATH,
-        help="Path to the JSON configuration file.",
-    )
-    parser.add_argument(
-        "--state",
-        type=Path,
-        default=None,
-        help="SQLite state path (default: <output_dir>/batch-state.sqlite3).",
-    )
-    parser.add_argument(
-        "--limit",
-        type=int,
-        default=None,
-        help="Only process the first N manifest entries.",
-    )
-    parser.add_argument(
-        "--download-workers",
-        type=int,
-        default=4,
-        help="Concurrent downloads and ffmpeg decodes (default: 4).",
-    )
-    parser.add_argument(
-        "--extract-workers",
-        type=int,
-        default=4,
-        help="Concurrent OpenCode Go extraction requests (default: 4).",
-    )
-    parser.add_argument(
-        "--max-attempts",
-        type=int,
-        default=3,
-        help="Maximum attempts per episode and stage (default: 3).",
-    )
-    parser.add_argument(
-        "--skip-extraction",
-        action="store_true",
-        help="Only transcribe; keep transcripts in the state database for later extraction.",
-    )
-    parser.add_argument(
-        "--no-export",
-        action="store_true",
-        help="Do not update the aggregated questions JSON file.",
-    )
-    parser.add_argument(
-        "--export-path",
-        type=Path,
-        default=None,
-        help="Aggregated questions JSON path (default: <output_dir>/questions-reponses.json).",
     )
 
     return parser
@@ -128,7 +64,7 @@ def _build_backfill_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--dry-run",
         action="store_true",
-        help="List the episodes that would be processed without downloading or transcribing.",
+        help="List the episodes that would be processed without extracting questions.",
     )
 
     return parser
@@ -151,36 +87,8 @@ def _build_quota_status_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def _build_download_models_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(
-        prog="mille-euros-transcript download-models",
-        description="Download local transcription GGUF models from Hugging Face.",
-    )
-    parser.add_argument(
-        "models",
-        nargs="*",
-        help="Model names to download (default: cohere-transcribe-2.0-nano, cohere-transcribe-2.0).",
-    )
-    parser.add_argument(
-        "--dest",
-        type=Path,
-        default=Path("models"),
-        help="Destination directory (default: models).",
-    )
-    parser.add_argument(
-        "--force",
-        action="store_true",
-        help="Download again even when a file with the expected size exists.",
-    )
-
-    return parser
-
-
 def main(argv: Sequence[str] | None = None) -> int:
     arguments = list(sys.argv[1:] if argv is None else argv)
-
-    if arguments and arguments[0] == "batch":
-        return _run_batch_command(arguments[1:])
 
     if arguments and arguments[0] == "backfill":
         return _run_backfill_command(arguments[1:])
@@ -188,26 +96,24 @@ def main(argv: Sequence[str] | None = None) -> int:
     if arguments and arguments[0] == "quota-status":
         return _run_quota_status_command(arguments[1:])
 
-    if arguments and arguments[0] == "download-models":
-        return _run_download_models_command(arguments[1:])
-
     args = build_parser().parse_args(arguments)
 
     from .workflow import run
 
-    return _handle_openapi_errors(lambda: run(args.config))
+    return _handle_command_errors(lambda: run(args.config))
 
 
-def _handle_openapi_errors(action: Callable[[], Any]) -> int:
+def _handle_command_errors(action: Callable[[], Any]) -> int:
     from .openapi import OpenApiError
     from .quota import QuotaExceededError
+    from .transcripts import TranscriptFetchError
 
     try:
         action()
     except QuotaExceededError as exc:
         logging.warning("%s", exc)
         return EXIT_QUOTA_EXCEEDED
-    except OpenApiError as exc:
+    except (OpenApiError, TranscriptFetchError) as exc:
         logging.error("%s", exc)
         return 1
 
@@ -227,7 +133,7 @@ def _run_backfill_command(arguments: Sequence[str]) -> int:
 
     from .workflow import backfill
 
-    return _handle_openapi_errors(
+    return _handle_command_errors(
         lambda: backfill(
             args.config,
             limit=args.limit,
@@ -271,53 +177,6 @@ def _parse_date(value: str) -> dt.date:
         return dt.date.fromisoformat(value)
     except ValueError as exc:
         raise argparse.ArgumentTypeError("must use YYYY-MM-DD format") from exc
-
-
-def _run_batch_command(arguments: Sequence[str]) -> int:
-    from .batch import run_batch
-    from .logging_config import configure_logging
-
-    args = _build_batch_parser().parse_args(list(arguments))
-    config = load_config(args.config)
-    configure_logging(config.paths.log_dir)
-
-    state_path = args.state or config.paths.output_dir / "batch-state.sqlite3"
-    export_path = None
-
-    if not args.no_export:
-        export_path = args.export_path or config.paths.output_dir / "questions-reponses.json"
-
-    summary = run_batch(
-        config,
-        args.manifest,
-        state_path=state_path,
-        limit=args.limit,
-        download_workers=args.download_workers,
-        extract_workers=args.extract_workers,
-        max_attempts=args.max_attempts,
-        skip_extraction=args.skip_extraction,
-        export_path=export_path,
-    )
-
-    return 1 if summary.failed_transcriptions or summary.failed_extractions else 0
-
-
-def _run_download_models_command(arguments: Sequence[str]) -> int:
-    from .models import DEFAULT_MODEL_NAMES, download_model
-
-    args = _build_download_models_parser().parse_args(list(arguments))
-    logging.basicConfig(
-        level=logging.INFO,
-        format="%(message)s",
-        handlers=[logging.StreamHandler(sys.stdout)],
-        force=True,
-    )
-    names = args.models or list(DEFAULT_MODEL_NAMES)
-
-    for name in names:
-        download_model(name, args.dest, force=args.force)
-
-    return 0
 
 
 if __name__ == "__main__":

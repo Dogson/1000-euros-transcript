@@ -5,14 +5,6 @@ import logging
 from pathlib import Path
 from typing import Any
 
-from openai import OpenAI
-
-from .audio import (
-    download_audio_file,
-    get_audio_file_suffix,
-    transcribe_audio_file,
-    transcribe_audio_file_with_openai,
-)
 from .config import (
     DEFAULT_CONFIG_PATH,
     AppConfig,
@@ -20,7 +12,6 @@ from .config import (
     load_quota_settings,
 )
 from .extraction import create_opencode_go_client, extract_questions_and_answers
-from .local_asr import transcribe_audio_file_with_transcribe_cpp
 from .logging_config import configure_logging
 from .openapi import PARIS_TIMEZONE, CatalogEpisode, RadioFranceOpenApiClient
 from .output import (
@@ -39,7 +30,7 @@ from .transcripts import fetch_radiofrance_transcript
 
 
 class EpisodeUnavailableError(RuntimeError):
-    """Raised when an episode has neither an audio URL nor a transcript."""
+    """Raised when an episode has no usable Radio France transcript."""
 
 
 def run(config_path: Path = DEFAULT_CONFIG_PATH) -> int:
@@ -164,7 +155,7 @@ def backfill(
             try:
                 _process_episode(episode, config, config.paths.output_dir)
             except EpisodeUnavailableError as exc:
-                logging.warning("Skipping episode %s: %s", episode.source_id, exc)
+                logging.warning("%s", exc)
                 continue
 
             processed_source_ids.add(episode.source_id)
@@ -252,34 +243,16 @@ def _process_episode(
         config.request_timeout_seconds,
     )
 
-    if transcription is not None:
-        logging.info(
-            "Using Radio France transcript for episode %s (%d characters).",
-            episode.source_id,
-            len(transcription),
-        )
-    else:
-        if not episode.audio_url:
-            raise EpisodeUnavailableError(
-                f"Episode {episode.source_id} has no audio URL and no Radio France transcript."
-            )
-
-        audio_path = config.paths.output_dir / (
-            f"episode_{episode.source_id}{get_audio_file_suffix(episode.audio_url)}"
+    if transcription is None:
+        raise EpisodeUnavailableError(
+            f"Episode {episode.source_id} has no usable Radio France transcript."
         )
 
-        try:
-            logging.info("Downloading audio file for episode %s.", episode.source_id)
-            download_audio_file(
-                episode.audio_url,
-                audio_path,
-                config.request_timeout_seconds,
-            )
-            transcription = _transcribe_audio(audio_path, config)
-        finally:
-            if audio_path.exists():
-                audio_path.unlink()
-                logging.info("Temporary audio file removed.")
+    logging.info(
+        "Using Radio France transcript for episode %s (%d characters).",
+        episode.source_id,
+        len(transcription),
+    )
 
     questions = _extract_questions(transcription, config)
     published_at_paris = episode.published_at.astimezone(PARIS_TIMEZONE)
@@ -303,46 +276,6 @@ def _process_episode(
         episode.source_id,
         output_path,
     )
-
-
-def _transcribe_audio(audio_path: Path, config: AppConfig) -> str:
-    if config.transcription_provider == "openai":
-        if not config.openai_api_key:
-            raise ValueError(
-                "Missing OPENAI_API_KEY environment variable for OpenAI transcription."
-            )
-
-        openai_client = OpenAI(api_key=config.openai_api_key)
-        logging.info(
-            "Transcribing audio with OpenAI model %s.",
-            config.openai_transcription_model,
-        )
-        return transcribe_audio_file_with_openai(
-            audio_path,
-            config.openai_transcription_model,
-            openai_client,
-        )
-
-    if config.local_transcription.engine == "transcribe_cpp":
-        logging.info(
-            "Transcribing audio with local transcribe.cpp model %s.",
-            config.local_transcription.primary_model,
-        )
-        result = transcribe_audio_file_with_transcribe_cpp(
-            audio_path,
-            config.local_transcription,
-        )
-
-        if result.used_fallback:
-            logging.info("Local fallback model used: %s.", result.model_path)
-
-        return result.text
-
-    logging.info(
-        "Transcribing audio with local Whisper model %s.",
-        config.whisper_model,
-    )
-    return transcribe_audio_file(audio_path, config.whisper_model)
 
 
 def _extract_questions(

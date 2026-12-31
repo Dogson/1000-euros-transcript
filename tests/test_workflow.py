@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import logging
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
@@ -9,13 +10,10 @@ from typing import Any
 import pytest
 
 import mille_euros_transcript.workflow as workflow
-from mille_euros_transcript.config import (
-    AppConfig,
-    LocalTranscriptionConfig,
-    RuntimePaths,
-)
+from mille_euros_transcript.config import AppConfig, RuntimePaths
 from mille_euros_transcript.openapi import CatalogEpisode
 from mille_euros_transcript.quota import QuotaExceededError
+from mille_euros_transcript.transcripts import TranscriptFetchError
 
 
 PUBLISHED_AT = dt.datetime(2026, 7, 25, 12, 45, tzinfo=dt.timezone.utc)
@@ -24,19 +22,14 @@ SOURCE_ID = "11111111-1111-1111-1111-111111111111"
 
 def _make_config(
     tmp_path: Path,
-    provider: str = "openai",
     **overrides: Any,
 ) -> AppConfig:
     values: dict[str, Any] = {
         "opencode_api_key": "opencode-key",
-        "openai_api_key": "openai-key" if provider == "openai" else None,
         "radiofrance_api_key": "radiofrance-key",
         "radiofrance_show_url": "https://example.com/show",
         "openapi_page_size": 25,
         "openapi_call_budget": 900,
-        "transcription_provider": provider,
-        "whisper_model": "base",
-        "openai_transcription_model": "gpt-4o-transcribe",
         "opencode_model": "deepseek-v4.1-flash",
         "request_timeout_seconds": 60,
         "extraction_timeout_seconds": 300,
@@ -55,14 +48,12 @@ def _make_episode(
     *,
     published_at: dt.datetime = PUBLISHED_AT,
     title: str = "Episode location",
-    audio_url: str | None = "https://example.com/episode.mp3",
 ) -> CatalogEpisode:
     return CatalogEpisode(
         source_id=source_id,
         diffusion_id=f"{source_id}_5",
         title=title,
         published_at=published_at,
-        audio_url=audio_url,
     )
 
 
@@ -101,18 +92,12 @@ def _patch_common_dependencies(
     monkeypatch: pytest.MonkeyPatch,
     config: AppConfig,
 ) -> SimpleNamespace:
-    openai_client = object()
     opencode_client = object()
     calls: dict[str, Any] = {
-        "openai": [],
         "opencode": [],
         "extract": [],
         "transcripts": [],
     }
-
-    def fake_openai(**kwargs: Any) -> object:
-        calls["openai"].append(kwargs)
-        return openai_client
 
     def fake_opencode_go_client(
         api_key: str,
@@ -155,7 +140,6 @@ def _patch_common_dependencies(
 
     monkeypatch.setattr(workflow, "load_config", lambda config_path: config)
     monkeypatch.setattr(workflow, "configure_logging", lambda log_dir: None)
-    monkeypatch.setattr(workflow, "OpenAI", fake_openai)
     monkeypatch.setattr(
         workflow,
         "create_opencode_go_client",
@@ -173,7 +157,6 @@ def _patch_common_dependencies(
     )
 
     return SimpleNamespace(
-        openai=openai_client,
         opencode=opencode_client,
         calls=calls,
     )
@@ -193,15 +176,6 @@ def test_run_uses_radio_france_transcript_and_writes_output(
         ],
     )
 
-    def fail_download(*args: Any, **kwargs: Any) -> None:
-        pytest.fail("Audio must not be downloaded when a transcript is available.")
-
-    def fail_openai(**kwargs: Any) -> object:
-        pytest.fail("OpenAI must not be used when a transcript is available.")
-
-    monkeypatch.setattr(workflow, "download_audio_file", fail_download)
-    monkeypatch.setattr(workflow, "OpenAI", fail_openai)
-
     assert workflow.run(tmp_path / "config.json") == 1
 
     assert api_client.calls == [
@@ -210,7 +184,6 @@ def test_run_uses_radio_france_transcript_and_writes_output(
     assert clients.calls["transcripts"] == [
         {"source_id": SOURCE_ID, "timeout_seconds": 60}
     ]
-    assert clients.calls["openai"] == []
     assert clients.calls["opencode"] == [
         {"api_key": "opencode-key", "timeout_seconds": 300}
     ]
@@ -331,11 +304,6 @@ def test_run_skips_episode_already_present_by_source_id(tmp_path, monkeypatch):
         }
     )
     output_path.write_text(existing_content, encoding="utf-8")
-
-    def fail_download(*args: Any, **kwargs: Any) -> None:
-        pytest.fail("The audio must not be downloaded for a processed episode.")
-
-    monkeypatch.setattr(workflow, "download_audio_file", fail_download)
     monkeypatch.setattr(
         workflow,
         "fetch_radiofrance_transcript",
@@ -372,127 +340,6 @@ def test_run_skips_legacy_episode_without_source_id_by_date(tmp_path, monkeypatc
     assert output_path.read_text(encoding="utf-8") == existing_content
 
 
-@pytest.mark.parametrize("provider", ["openai", "local"])
-def test_run_falls_back_to_audio_and_uses_selected_provider(
-    tmp_path,
-    monkeypatch,
-    provider,
-):
-    config = _make_config(tmp_path, provider)
-    clients = _patch_common_dependencies(monkeypatch, config)
-    _install_fake_api(monkeypatch, [_make_episode()])
-    calls = {"openai": 0, "local": 0}
-
-    monkeypatch.setattr(
-        workflow,
-        "fetch_radiofrance_transcript",
-        lambda source_id, timeout_seconds: None,
-    )
-
-    def download(audio_url: str, output_path: Path, timeout_seconds: int) -> None:
-        output_path.write_bytes(b"audio")
-
-    def transcribe_local(audio_path: Path, model_name: str) -> str:
-        calls["local"] += 1
-        assert audio_path.exists()
-        return "Local transcription"
-
-    def transcribe_openai(
-        audio_path: Path,
-        model_name: str,
-        client: object,
-    ) -> str:
-        calls["openai"] += 1
-        assert client is clients.openai
-        return "API transcription"
-
-    monkeypatch.setattr(workflow, "download_audio_file", download)
-    monkeypatch.setattr(workflow, "transcribe_audio_file", transcribe_local)
-    monkeypatch.setattr(
-        workflow,
-        "transcribe_audio_file_with_openai",
-        transcribe_openai,
-    )
-
-    assert workflow.run(tmp_path / "config.json") == 1
-
-    assert calls[provider] == 1
-    assert calls[{"openai": "local", "local": "openai"}[provider]] == 0
-    expected_transcription = (
-        "API transcription" if provider == "openai" else "Local transcription"
-    )
-    assert clients.calls["extract"][0]["transcription"] == expected_transcription
-    expected_openai_calls = [{"api_key": "openai-key"}] if provider == "openai" else []
-    assert clients.calls["openai"] == expected_openai_calls
-    output_path = config.paths.output_dir / "questions-reponses.json"
-    assert json.loads(output_path.read_text(encoding="utf-8")) == {
-        "episodes": [
-            {
-                "date": "2026-07-25",
-                "source_id": SOURCE_ID,
-                "title": "Episode location",
-                "questions": [
-                    {
-                        "question": "Question?",
-                        "answer": "Answer.",
-                        "type": "Bleu",
-                    }
-                ],
-            }
-        ]
-    }
-    assert not (config.paths.output_dir / f"episode_{SOURCE_ID}.mp3").exists()
-
-
-def test_run_uses_local_transcribe_cpp_engine(tmp_path, monkeypatch):
-    config = _make_config(
-        tmp_path,
-        "local",
-        local_transcription=LocalTranscriptionConfig(engine="transcribe_cpp"),
-    )
-    _patch_common_dependencies(monkeypatch, config)
-    _install_fake_api(monkeypatch, [_make_episode()])
-    transcription_calls: list[LocalTranscriptionConfig] = []
-
-    monkeypatch.setattr(
-        workflow,
-        "fetch_radiofrance_transcript",
-        lambda source_id, timeout_seconds: None,
-    )
-    monkeypatch.setattr(
-        workflow,
-        "download_audio_file",
-        lambda audio_url, output_path, timeout_seconds: output_path.write_bytes(b"audio"),
-    )
-
-    def fake_transcribe(audio_path: Path, local_config: LocalTranscriptionConfig):
-        transcription_calls.append(local_config)
-        return SimpleNamespace(
-            text="Transcribed by transcribe.cpp",
-            used_fallback=True,
-            model_path=Path("fallback.gguf"),
-        )
-
-    def fail_whisper(*args: Any, **kwargs: Any) -> str:
-        pytest.fail("Whisper must not be used when the transcribe_cpp engine is selected.")
-
-    monkeypatch.setattr(
-        workflow,
-        "transcribe_audio_file_with_transcribe_cpp",
-        fake_transcribe,
-    )
-    monkeypatch.setattr(workflow, "transcribe_audio_file", fail_whisper)
-
-    assert workflow.run(tmp_path / "config.json") == 1
-
-    assert transcription_calls == [config.local_transcription]
-    output_path = config.paths.output_dir / "questions-reponses.json"
-    assert json.loads(output_path.read_text(encoding="utf-8"))["episodes"][0][
-        "source_id"
-    ] == SOURCE_ID
-    assert not (config.paths.output_dir / f"episode_{SOURCE_ID}.mp3").exists()
-
-
 def test_run_returns_zero_when_no_episodes(tmp_path, monkeypatch):
     config = _make_config(tmp_path)
     _patch_common_dependencies(monkeypatch, config)
@@ -502,55 +349,47 @@ def test_run_returns_zero_when_no_episodes(tmp_path, monkeypatch):
     assert not (config.paths.output_dir / "questions-reponses.json").exists()
 
 
-def test_run_skips_unavailable_episode(tmp_path, monkeypatch):
+def test_run_skips_episode_when_transcript_is_unavailable_and_warns(
+    tmp_path, monkeypatch, caplog
+):
     config = _make_config(tmp_path)
-    _patch_common_dependencies(monkeypatch, config)
-    _install_fake_api(monkeypatch, [_make_episode(audio_url=None)])
-    monkeypatch.setattr(
-        workflow,
-        "fetch_radiofrance_transcript",
-        lambda source_id, timeout_seconds: None,
-    )
+    clients = _patch_common_dependencies(monkeypatch, config)
+    _install_fake_api(monkeypatch, [_make_episode()])
+    transcript_calls: list[dict[str, Any]] = []
 
-    assert workflow.run(tmp_path / "config.json") == 0
+    def fake_transcript(source_id: str, timeout_seconds: int) -> str | None:
+        transcript_calls.append(
+            {"source_id": source_id, "timeout_seconds": timeout_seconds}
+        )
+        return None
+
+    monkeypatch.setattr(workflow, "fetch_radiofrance_transcript", fake_transcript)
+
+    with caplog.at_level(logging.WARNING):
+        assert workflow.run(tmp_path / "config.json") == 0
+
+    assert (
+        f"Episode {SOURCE_ID} has no usable Radio France transcript." in caplog.text
+    )
+    assert transcript_calls == [{"source_id": SOURCE_ID, "timeout_seconds": 60}]
+    assert clients.calls["extract"] == []
     assert not (config.paths.output_dir / "questions-reponses.json").exists()
 
 
-def test_run_cleans_audio_when_transcription_fails(tmp_path, monkeypatch):
+def test_run_fails_on_transcript_fetch_error(tmp_path, monkeypatch):
     config = _make_config(tmp_path)
     _patch_common_dependencies(monkeypatch, config)
     _install_fake_api(monkeypatch, [_make_episode()])
-    audio_path = config.paths.output_dir / f"episode_{SOURCE_ID}.mp3"
 
-    monkeypatch.setattr(
-        workflow,
-        "fetch_radiofrance_transcript",
-        lambda source_id, timeout_seconds: None,
-    )
-    monkeypatch.setattr(
-        workflow,
-        "download_audio_file",
-        lambda audio_url, output_path, timeout_seconds: output_path.write_bytes(b"audio"),
-    )
+    def fail_fetch(source_id: str, timeout_seconds: int) -> str | None:
+        raise TranscriptFetchError(
+            f"Radio France transcript request for episode {source_id} returned HTTP 503."
+        )
 
-    def fail_transcription(
-        audio_path: Path,
-        model_name: str,
-        client: object,
-    ) -> str:
-        raise RuntimeError("Transcription failed")
+    monkeypatch.setattr(workflow, "fetch_radiofrance_transcript", fail_fetch)
 
-    monkeypatch.setattr(
-        workflow,
-        "transcribe_audio_file_with_openai",
-        fail_transcription,
-    )
-
-    with pytest.raises(RuntimeError, match="Transcription failed"):
+    with pytest.raises(TranscriptFetchError, match="HTTP 503"):
         workflow.run(tmp_path / "config.json")
-
-    assert not audio_path.exists()
-    assert not (config.paths.output_dir / "questions-reponses.json").exists()
 
 
 def test_run_propagates_quota_error(tmp_path, monkeypatch):
@@ -732,24 +571,55 @@ def test_backfill_dry_run_does_not_process(tmp_path, monkeypatch):
     assert not (config.paths.output_dir / "questions-reponses.json").exists()
 
 
-def test_backfill_skips_unavailable_episode_and_continues(tmp_path, monkeypatch):
+def test_backfill_skips_episode_when_transcript_is_unavailable_and_continues(
+    tmp_path, monkeypatch, caplog
+):
     config = _make_config(tmp_path)
     _patch_common_dependencies(monkeypatch, config)
-    episodes = [
-        _make_episode("id-missing", title="Missing", audio_url=None),
-        _make_episode("id-ok", title="Available"),
-    ]
-    _install_fake_api(monkeypatch, episodes)
+    _install_fake_api(
+        monkeypatch,
+        [
+            _make_episode("id-missing", title="Missing"),
+            _make_episode("id-ok", title="Available"),
+            _make_episode("id-later", title="Later"),
+        ],
+    )
+
+    transcript_calls: list[dict[str, Any]] = []
 
     def fake_transcript(source_id: str, timeout_seconds: int) -> str | None:
+        transcript_calls.append(
+            {"source_id": source_id, "timeout_seconds": timeout_seconds}
+        )
         return None if source_id == "id-missing" else "Transcription"
 
     monkeypatch.setattr(workflow, "fetch_radiofrance_transcript", fake_transcript)
 
-    assert workflow.backfill(tmp_path / "config.json", limit=1) == 1
+    with caplog.at_level(logging.WARNING):
+        assert workflow.backfill(tmp_path / "config.json", limit=1) == 1
+
+    assert "Episode id-missing has no usable Radio France transcript." in caplog.text
     output_path = config.paths.output_dir / "questions-reponses.json"
     output = json.loads(output_path.read_text(encoding="utf-8"))
     assert [episode["source_id"] for episode in output["episodes"]] == ["id-ok"]
+    assert [call["source_id"] for call in transcript_calls] == [
+        "id-missing",
+        "id-ok",
+    ]
+
+
+def test_backfill_fails_on_transcript_fetch_error(tmp_path, monkeypatch):
+    config = _make_config(tmp_path)
+    _patch_common_dependencies(monkeypatch, config)
+    _install_fake_api(monkeypatch, [_make_episode("id-missing")])
+
+    def fail_fetch(source_id: str, timeout_seconds: int) -> str | None:
+        raise TranscriptFetchError("transcript request returned HTTP 503")
+
+    monkeypatch.setattr(workflow, "fetch_radiofrance_transcript", fail_fetch)
+
+    with pytest.raises(TranscriptFetchError, match="HTTP 503"):
+        workflow.backfill(tmp_path / "config.json", limit=1)
 
 
 def test_backfill_stops_on_quota_error_after_saving_progress(tmp_path, monkeypatch):

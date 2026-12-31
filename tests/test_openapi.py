@@ -77,8 +77,6 @@ def _edge(
     *,
     cursor: str | None = None,
     title: str = "Episode title",
-    audio_url: str | None = "https://example.com/audio.mp3",
-    podcast_title: str = "Podcast title",
 ) -> dict[str, Any]:
     node: dict[str, Any] = {
         "id": episode_id,
@@ -86,12 +84,6 @@ def _edge(
         "url": f"https://example.com/{episode_id}",
         "published_date": _timestamp(published_at),
     }
-    if audio_url is not None or podcast_title:
-        node["podcastEpisode"] = {
-            "title": podcast_title,
-            "url": audio_url,
-            "playerUrl": "https://example.com/player",
-        }
     edge: dict[str, Any] = {"node": node}
     if cursor is not None:
         edge["cursor"] = cursor
@@ -166,7 +158,6 @@ def test_iter_episodes_paginates_deduplicates_and_sends_token_header():
     ]
     assert [episode.title for episode in episodes] == ["First", "Second", "Third"]
     assert episodes[0].published_at == first
-    assert episodes[0].audio_url == "https://example.com/audio.mp3"
     assert len(session.calls) == 3
     assert [call["url"] for call in session.calls] == [OPENAPI_URL] * 3
     assert session.calls[0]["json"]["variables"] == {
@@ -235,12 +226,10 @@ def test_iter_episodes_stops_on_repeated_cursor():
     assert len(session.calls) == 2
 
 
-def test_iter_episodes_parses_string_timestamp_and_falls_back_to_podcast_title():
+def test_iter_episodes_parses_string_timestamp_and_defaults_missing_title():
     node = {
         "id": "episode-id_12",
-        "title": "",
         "published_date": "1782900000",
-        "podcastEpisode": {"title": "Podcast title", "url": "  "},
     }
     session = FakeSession(
         [
@@ -262,8 +251,7 @@ def test_iter_episodes_parses_string_timestamp_and_falls_back_to_podcast_title()
     assert len(episodes) == 1
     assert episodes[0].source_id == "episode-id"
     assert episodes[0].diffusion_id == "episode-id_12"
-    assert episodes[0].title == "Podcast title"
-    assert episodes[0].audio_url is None
+    assert episodes[0].title == ""
     assert episodes[0].published_at == dt.datetime.fromtimestamp(
         1782900000, tz=dt.timezone.utc
     )
@@ -307,7 +295,6 @@ def test_catalog_episode_published_date_uses_paris_timezone(
         diffusion_id="uuid_1",
         title="Title",
         published_at=published_at,
-        audio_url="https://example.com/audio.mp3",
     )
 
     assert episode.published_date == expected_date

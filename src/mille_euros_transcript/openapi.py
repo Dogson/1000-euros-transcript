@@ -34,11 +34,6 @@ query GetDiffusions($url: String!, $first: Int!, $after: String) {
         title
         url
         published_date
-        podcastEpisode {
-          title
-          url
-          playerUrl
-        }
       }
     }
   }
@@ -64,7 +59,6 @@ class CatalogEpisode:
     diffusion_id: str
     title: str
     published_at: dt.datetime
-    audio_url: str | None
 
     @property
     def published_date(self) -> dt.date:
@@ -122,18 +116,7 @@ def _parse_episode(node: Any) -> CatalogEpisode | None:
         )
         return None
 
-    podcast_episode = node.get("podcastEpisode")
-    if not isinstance(podcast_episode, dict):
-        podcast_episode = {}
-
-    raw_audio_url = podcast_episode.get("url")
-    audio_url = (
-        raw_audio_url.strip()
-        if isinstance(raw_audio_url, str) and raw_audio_url.strip()
-        else None
-    )
-
-    raw_title = node.get("title") or podcast_episode.get("title") or ""
+    raw_title = node.get("title") or ""
     title = raw_title.strip() if isinstance(raw_title, str) else ""
 
     return CatalogEpisode(
@@ -141,7 +124,6 @@ def _parse_episode(node: Any) -> CatalogEpisode | None:
         diffusion_id=diffusion_id,
         title=title,
         published_at=published_at,
-        audio_url=audio_url,
     )
 
 

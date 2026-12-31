@@ -1,7 +1,6 @@
 x-task: &task
   build:
     context: .
-    target: ${DOCKER_TARGET:-runtime-api}
   image: mille-euros-transcript:local
   init: true
   user: "${DOCKER_UID:-1000}:${DOCKER_GID:-1000}"
@@ -26,10 +25,6 @@ x-task: &task
     - type: bind
       source: ./.docker-cache
       target: /cache
-    - type: bind
-      source: ./models
-      target: /app/models
-      read_only: true
   restart: "no"
 
 services:

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "mille-euros-transcript"
 version = "0.1.0"
-description = "Fetches, transcribes, and extracts Le Jeu des 1000 euros questions into a JSON file."
+description = "Fetches transcripts and extracts Le Jeu des 1000 euros questions into a JSON file."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "GPL-3.0-only" }
@@ -17,15 +17,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-local = [
-    "openai-whisper",
-]
-transcribe = [
-    "numpy>=1.26",
-    "transcribe-cpp>=0.6.0",
-]
 dev = [
-    "numpy>=1.26",
     "pytest>=8.0.0",
 ]
 

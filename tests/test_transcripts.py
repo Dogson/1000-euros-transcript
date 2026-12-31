@@ -6,7 +6,10 @@ import pytest
 import requests
 
 import mille_euros_transcript.transcripts as transcripts_module
-from mille_euros_transcript.transcripts import fetch_radiofrance_transcript
+from mille_euros_transcript.transcripts import (
+    TranscriptFetchError,
+    fetch_radiofrance_transcript,
+)
 
 
 class FakeResponse:
@@ -76,21 +79,40 @@ def test_fetch_transcript_returns_none_when_unavailable(monkeypatch):
     assert fetch_radiofrance_transcript("abc", timeout_seconds=5) is None
 
 
-def test_fetch_transcript_returns_none_on_http_error(monkeypatch):
+def test_fetch_transcript_raises_on_http_error(monkeypatch):
     monkeypatch.setattr(
         transcripts_module.requests,
         "get",
         lambda *args, **kwargs: FakeResponse(status_code=503),
     )
 
-    assert fetch_radiofrance_transcript("abc", timeout_seconds=5) is None
+    with pytest.raises(TranscriptFetchError, match="HTTP 503"):
+        fetch_radiofrance_transcript("abc", timeout_seconds=5)
 
 
-def test_fetch_transcript_returns_none_on_request_exception(monkeypatch):
+def test_fetch_transcript_raises_on_request_exception(monkeypatch):
     def fail_get(*args: Any, **kwargs: Any) -> FakeResponse:
         raise requests.ConnectionError("network down")
 
     monkeypatch.setattr(transcripts_module.requests, "get", fail_get)
+
+    with pytest.raises(TranscriptFetchError, match="network down"):
+        fetch_radiofrance_transcript("abc", timeout_seconds=5)
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        {"transcript": []},
+        {"transcript": [{"text": "   "}]},
+    ],
+)
+def test_fetch_transcript_returns_none_for_empty_transcripts(monkeypatch, payload):
+    monkeypatch.setattr(
+        transcripts_module.requests,
+        "get",
+        lambda *args, **kwargs: FakeResponse(payload=payload),
+    )
 
     assert fetch_radiofrance_transcript("abc", timeout_seconds=5) is None
 
@@ -103,15 +125,14 @@ def test_fetch_transcript_returns_none_on_request_exception(monkeypatch):
         [],
         {},
         {"transcript": "not-a-list"},
-        {"transcript": []},
-        {"transcript": [{"text": "   "}]},
     ],
 )
-def test_fetch_transcript_returns_none_for_invalid_payloads(monkeypatch, payload):
+def test_fetch_transcript_raises_for_invalid_payloads(monkeypatch, payload):
     monkeypatch.setattr(
         transcripts_module.requests,
         "get",
         lambda *args, **kwargs: FakeResponse(payload=payload),
     )
 
-    assert fetch_radiofrance_transcript("abc", timeout_seconds=5) is None
+    with pytest.raises(TranscriptFetchError):
+        fetch_radiofrance_transcript("abc", timeout_seconds=5)

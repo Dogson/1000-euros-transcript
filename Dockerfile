@@ -1,4 +1,4 @@
-FROM python:3.12-slim AS runtime-api
+FROM python:3.12-slim
 
 ENV HOME=/cache \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
@@ -17,15 +17,3 @@ RUN mkdir -p /app/config /app/logs /app/output /cache
 
 ENTRYPOINT ["mille-euros-transcript"]
 CMD ["--config", "/app/config/config.json"]
-
-
-FROM runtime-api AS runtime-local
-
-RUN apt-get update \
-    && apt-get install --yes --no-install-recommends ffmpeg \
-    && rm -rf /var/lib/apt/lists/*
-
-RUN python -m pip install ".[transcribe]"
-
-
-FROM runtime-api AS runtime

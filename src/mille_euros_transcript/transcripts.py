@@ -12,11 +12,18 @@ TRANSCRIPT_URL_TEMPLATE = (
 )
 
 
+class TranscriptFetchError(RuntimeError):
+    """Raised when a Radio France transcript request fails or is invalid."""
+
+
 def fetch_radiofrance_transcript(
     source_id: str,
     timeout_seconds: int,
 ) -> str | None:
-    """Return the Radio France transcript text when available, otherwise None."""
+    """Return the transcript text, or None when no transcript exists.
+
+    Raises TranscriptFetchError when the request fails or the response is invalid.
+    """
     transcript_url = TRANSCRIPT_URL_TEMPLATE.format(
         source_id=quote(source_id, safe=""),
     )
@@ -28,49 +35,35 @@ def fetch_radiofrance_transcript(
             timeout=timeout_seconds,
         )
     except requests.RequestException as exc:
-        logging.warning(
-            "Could not fetch Radio France transcript for episode %s (%s); "
-            "falling back to audio transcription.",
-            source_id,
-            exc,
-        )
-        return None
+        raise TranscriptFetchError(
+            f"Could not fetch Radio France transcript for episode {source_id}: {exc}"
+        ) from exc
 
     if response.status_code == 404:
         logging.info(
-            "No Radio France transcript available for episode %s; "
-            "falling back to audio transcription.",
+            "No Radio France transcript available for episode %s.",
             source_id,
         )
         return None
 
     if response.status_code != 200:
-        logging.warning(
-            "Could not fetch Radio France transcript for episode %s (HTTP %s); "
-            "falling back to audio transcription.",
-            source_id,
-            response.status_code,
+        raise TranscriptFetchError(
+            f"Radio France transcript request for episode {source_id} "
+            f"returned HTTP {response.status_code}."
         )
-        return None
 
     try:
         payload: Any = response.json()
-    except ValueError:
-        logging.warning(
-            "Radio France transcript for episode %s is not valid JSON; "
-            "falling back to audio transcription.",
-            source_id,
-        )
-        return None
+    except ValueError as exc:
+        raise TranscriptFetchError(
+            f"Radio France transcript for episode {source_id} is not valid JSON."
+        ) from exc
 
     transcript = payload.get("transcript") if isinstance(payload, dict) else None
     if not isinstance(transcript, list):
-        logging.warning(
-            "Radio France transcript for episode %s has an unexpected format; "
-            "falling back to audio transcription.",
-            source_id,
+        raise TranscriptFetchError(
+            f"Radio France transcript for episode {source_id} has an unexpected format."
         )
-        return None
 
     segments: list[str] = []
     for segment in transcript:
@@ -83,8 +76,7 @@ def fetch_radiofrance_transcript(
 
     if not segments:
         logging.warning(
-            "Radio France transcript for episode %s is empty; "
-            "falling back to audio transcription.",
+            "Radio France transcript for episode %s is empty.",
             source_id,
         )
         return None
