@@ -266,7 +266,7 @@ def _load_special_episodes(raw_config: dict[str, Any]) -> SpecialEpisodesConfig:
 def _load_question_types(raw_config: dict[str, Any]) -> list[str]:
     raw_question_types = raw_config.get(
         "question_types",
-        ["Bleu", "Blanche", "Rouge", "Repêchage", "Banco", "Super Banco"],
+        ["Bleu", "Blanche", "Rouge", "Banco", "Super Banco"],
     )
 
     if not isinstance(raw_question_types, list) or not raw_question_types:

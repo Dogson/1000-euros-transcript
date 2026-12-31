@@ -4,6 +4,7 @@ import json
 import logging
 import os
 import re
+import unicodedata
 import uuid
 from typing import Any
 
@@ -67,23 +68,24 @@ def extract_questions_and_answers(
                 "two Blanche, and one Rouge.\n"
                 "- After those six have first been asked, the host may ask again any main-"
                 "round question that the candidates did not answer correctly. This is a "
-                "second attempt at the same question, not a new question and never a "
-                "Repêchage. Merge all readings and attempts into one item, keep its original "
-                "Bleu, Blanche, or Rouge type, and retain only the answer ultimately confirmed "
-                "as correct by the host. Discard rejected candidate guesses.\n"
-                "- A Repêchage is a new, separate question that can occur only after the main "
+                "second attempt at the same question, not a new question. Merge all "
+                "readings and attempts into one item, keep its original Bleu, Blanche, or "
+                "Rouge type, and retain only the answer ultimately confirmed as correct by "
+                "the host. Discard rejected candidate guesses.\n"
+                "- A Repêchage is a separate question that can occur only after the main "
                 "round and its second attempts, when the candidates have answered exactly "
                 "five of the six main-round questions correctly. It is commonly explicitly "
                 "introduced as the question de repêchage and often offers three choices or "
-                "uses an audio excerpt. There can be at most one Repêchage in an episode. "
-                "Do not infer Repêchage merely because a question is repeated, reformulated, "
-                "or answered more than once. If the stage is not unambiguous from the "
-                "transcription, preserve the question's main-round type instead.\n"
+                "uses an audio excerpt. Ignore every Repêchage question completely: never "
+                "include it in the output, and never relabel it as Bleu, Blanche, or Rouge. "
+                "Do not mistake a repeated, reformulated, or re-asked main-round question "
+                "for a Repêchage; merge those attempts into the original question as "
+                "described above.\n"
                 "- The show may then continue with Banco and Super Banco. Include every "
                 "distinct question that was actually asked, but do not invent a stage that "
                 "did not occur.\n\n"
                 "Before returning, verify that no question appears more than once and that "
-                "there is no more than one Repêchage. Verify that every question has a "
+                "no Repêchage question is included. Verify that every question has a "
                 "non-empty 'question', 'answer', and 'type' string; never emit empty strings "
                 "or blank placeholder entries. Do not answer the questions yourself or "
                 "challenge the answer confirmed by the host. Correct obvious transcription, "
@@ -275,6 +277,9 @@ def _parse_extraction_response(
                 f"Invalid field(s): {details}"
             )
 
+        if _is_repechage_type(question_type):
+            continue
+
         if question_type not in allowed_types:
             allowed = ", ".join(question_types)
             raise ValueError(
@@ -291,6 +296,14 @@ def _parse_extraction_response(
         )
 
     return {"questions": questions}
+
+
+def _is_repechage_type(question_type: str) -> bool:
+    decomposed = unicodedata.normalize("NFKD", question_type.casefold())
+    normalized = "".join(
+        character for character in decomposed if not unicodedata.combining(character)
+    )
+    return normalized.strip() == "repechage"
 
 
 def _opencode_api_key_from_environment() -> str:

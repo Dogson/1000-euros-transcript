@@ -75,7 +75,7 @@ def test_extraction_prompt_requires_processing_all_game_stages():
     assert "Banco and Super Banco" in system_prompt
 
 
-def test_extraction_prompt_distinguishes_repeated_questions_from_repechage():
+def test_extraction_prompt_ignores_repechage_questions():
     client = FakeOpenAIClient()
 
     extract_questions_and_answers(
@@ -88,11 +88,47 @@ def test_extraction_prompt_distinguishes_repeated_questions_from_repechage():
     assert client.completions.create_kwargs is not None
     system_prompt = client.completions.create_kwargs["messages"][0]["content"]
     assert "second attempt at the same question" in system_prompt
-    assert "never a Repêchage" in system_prompt
-    assert "answered exactly five of the six main-round questions correctly" in system_prompt
-    assert "at most one Repêchage" in system_prompt
+    assert "Ignore every Repêchage question completely" in system_prompt
+    assert "never include it in the output" in system_prompt
+    assert "never relabel it as Bleu, Blanche, or Rouge" in system_prompt
+    assert "no Repêchage question is included" in system_prompt
     assert "no question appears more than once" in system_prompt
     assert "retain only the answer ultimately confirmed as correct by the host" in system_prompt
+
+
+def test_extraction_drops_repechage_questions():
+    content = json.dumps(
+        {
+            "questions": [
+                {
+                    "question": "Question de repêchage ?",
+                    "answer": "Réponse de repêchage.",
+                    "type": "Repêchage",
+                },
+                {
+                    "question": "Question ?",
+                    "answer": "Réponse.",
+                    "type": "Bleu",
+                },
+            ]
+        },
+        ensure_ascii=False,
+    )
+    client = FakeOpenAIClient(content)
+
+    result = extract_questions_and_answers(
+        "Transcription.",
+        "deepseek-v4.1-flash",
+        ["Bleu", "Blanche", "Rouge", "Repêchage", "Banco", "Super Banco"],
+        client,
+    )
+
+    assert result == {
+        "questions": [
+            {"question": "Question ?", "answer": "Réponse.", "type": "Bleu"}
+        ]
+    }
+    assert len(client.completions.create_calls) == 1
 
 
 def test_extraction_uses_model_and_generates_session_header():

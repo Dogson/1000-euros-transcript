@@ -36,7 +36,7 @@ def test_load_config_applies_defaults(tmp_path):
     assert config.radiofrance_show_url == "https://example.com/show"
     assert config.openapi_page_size == 25
     assert config.openapi_call_budget == 900
-    assert "Banco" in config.question_types
+    assert config.question_types == ["Bleu", "Blanche", "Rouge", "Banco", "Super Banco"]
     assert config.special_episodes.title_keywords == ("jeunes", "enfants")
     assert (
         config.special_episodes.output_file
